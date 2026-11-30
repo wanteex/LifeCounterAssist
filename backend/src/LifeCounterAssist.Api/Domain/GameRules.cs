@@ -217,6 +217,7 @@ public static partial class GameRules
     public static void AdjustLife(GameState state, string actor, string target, int delta, DateTimeOffset now)
     {
         EnsureInProgress(state);
+        EnsureCanEdit(state, actor, target);
         var player = GetPlayer(state, target);
         if (delta == 0) return;
         player.Life += delta;
@@ -239,6 +240,7 @@ public static partial class GameRules
         GameState state, string actor, string target, string source, int delta, DateTimeOffset now)
     {
         EnsureInProgress(state);
+        EnsureCanEdit(state, actor, target);
         if (delta == 0) return;
         if (target == source) throw new DomainException("invalid_commander_source");
         var player = GetPlayer(state, target);
@@ -264,6 +266,7 @@ public static partial class GameRules
     public static void AdjustPoison(GameState state, string actor, string target, int delta, DateTimeOffset now)
     {
         EnsureInProgress(state);
+        EnsureCanEdit(state, actor, target);
         var player = GetPlayer(state, target);
         var after = Math.Max(0, player.Poison + delta);
         var applied = after - player.Poison;
@@ -282,6 +285,7 @@ public static partial class GameRules
     public static void ToggleConcede(GameState state, string actor, string target, DateTimeOffset now)
     {
         EnsureInProgress(state);
+        EnsureCanEdit(state, actor, target);
         var player = GetPlayer(state, target);
         player.Conceded = !player.Conceded;
         AddLog(state, new GameLogEntry(now, actor, player.Conceded ? "conceded" : "unconceded", target), now);
@@ -364,6 +368,12 @@ public static partial class GameRules
     {
         state.PendingWinnerPlayerId = null;
         state.PendingFinishAt = null;
+    }
+
+    // Anyone keeps their own counters; only the host may correct someone else's.
+    private static void EnsureCanEdit(GameState state, string actor, string target)
+    {
+        if (actor != target && actor != state.HostPlayerId) throw new ForbiddenException("host_only");
     }
 
     private static PlayerState GetPlayer(GameState state, string playerId) =>

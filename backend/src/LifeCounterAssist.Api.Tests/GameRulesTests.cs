@@ -490,4 +490,49 @@ public class GameRulesTests
         Assert.Equal("host_only", ex.Code);
         Assert.Equal(GameStatus.InProgress, s.Status);
     }
+
+    [Fact]
+    public void AdjustLife_OtherPlayer_ByNonHost_Forbidden()
+    {
+        var s = Started(3);
+        var ex = Assert.Throws<ForbiddenException>(() => GameRules.AdjustLife(s, "p2", "p3", -3, Now));
+        Assert.Equal("host_only", ex.Code);
+        Assert.Equal(40, s.FindPlayer("p3")!.Life);
+    }
+
+    [Fact]
+    public void AdjustLife_OtherPlayer_ByHost_Allowed()
+    {
+        var s = Started(3);
+        GameRules.AdjustLife(s, "p1", "p2", -3, Now);
+        Assert.Equal(37, s.FindPlayer("p2")!.Life);
+    }
+
+    [Fact]
+    public void AdjustLife_Self_ByNonHost_Allowed()
+    {
+        var s = Started(3);
+        GameRules.AdjustLife(s, "p2", "p2", -3, Now);
+        Assert.Equal(37, s.FindPlayer("p2")!.Life);
+    }
+
+    [Fact]
+    public void AdjustPoison_OtherPlayer_ByNonHost_Forbidden() =>
+        Assert.Equal("host_only", Assert.Throws<ForbiddenException>(() => GameRules.AdjustPoison(Started(3), "p2", "p3", 1, Now)).Code);
+
+    [Fact]
+    public void ToggleConcede_OtherPlayer_ByNonHost_Forbidden() =>
+        Assert.Equal("host_only", Assert.Throws<ForbiddenException>(() => GameRules.ToggleConcede(Started(3), "p2", "p3", Now)).Code);
+
+    [Fact]
+    public void CommanderDamage_Received_ByNonHost_Allowed()
+    {
+        var s = Started(3);
+        GameRules.AdjustCommanderDamage(s, "p2", "p2", "p3", 2, Now);
+        Assert.Equal(2, s.FindPlayer("p2")!.CommanderDamage["p3"]);
+    }
+
+    [Fact]
+    public void CommanderDamage_OnOther_ByNonHost_Forbidden() =>
+        Assert.Equal("host_only", Assert.Throws<ForbiddenException>(() => GameRules.AdjustCommanderDamage(Started(3), "p2", "p3", "p2", 2, Now)).Code);
 }

@@ -68,8 +68,9 @@ public class TurnRulesTests
     [InlineData(30, 2, 45)]
     [InlineData(30, 3, 68)]
     [InlineData(15, 2, 23)]
-    [InlineData(60, 5, 300)]
-    [InlineData(30, 9, 300)]
+    [InlineData(60, 3, 135)]
+    [InlineData(60, 4, 180)]
+    [InlineData(30, 9, 180)]
     public void TurnLimitSeconds_GrowsAndCaps(int baseSeconds, int round, int expected) =>
         Assert.Equal(expected, GameRules.TurnLimitSeconds(baseSeconds, round));
 

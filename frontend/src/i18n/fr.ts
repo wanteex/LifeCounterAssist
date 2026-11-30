@@ -37,7 +37,7 @@ const fr: Translation = {
     modeBlitz: 'Blitz',
     blitzBase: 'Temps du premier tour',
     blitzPenalty: 'Pénalité : −1 PV par seconde de dépassement',
-    blitzHint: '×1,5 à chaque tour de table, max 5 min',
+    blitzHint: '×1,5 à chaque tour de table, max 3 min',
     create: 'Créer la partie',
   },
   game: {

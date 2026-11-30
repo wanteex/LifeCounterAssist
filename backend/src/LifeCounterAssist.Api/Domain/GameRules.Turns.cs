@@ -7,7 +7,7 @@ public static partial class GameRules
     public const double BlitzGrowth = 1.5;
 
     /// <summary>Longest Blitz turn limit, in seconds.</summary>
-    public const int BlitzMaxSeconds = 300;
+    public const int BlitzMaxSeconds = 180;
 
     /// <summary>Delay before the turn of an eliminated active player passes.</summary>
     public static readonly TimeSpan TurnSkipDelay = TimeSpan.FromSeconds(5);

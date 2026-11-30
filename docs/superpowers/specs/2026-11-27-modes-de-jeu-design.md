@@ -46,8 +46,8 @@ Réussite : à l'écran de salle et sur chaque téléphone on voit d'un coup d'�
 - `GameState.Mode` : enum `GameMode { Normal, Blitz }`, défaut `Normal`.
 - `GameState.Blitz` : `BlitzSettings? ` (null en Normal) — record `BlitzSettings(int BaseSeconds, bool Penalty)`.
   - `BaseSeconds` ∈ {15, 30, 60}, défaut 30 *(choix de l'assistant)*.
-  - Croissance et plafond **constants** *(choix de l'assistant)* : `BlitzGrowth = 1.5`, `BlitzMaxSeconds = 300`.
-  - Limite du tour de table `r` (1-based) : `min(300, round(BaseSeconds × 1.5^(r−1)))` → 30, 45, 68, 101, 152, 228, 300…
+  - Croissance et plafond **constants** *(choix de l'assistant)* : `BlitzGrowth = 1.5`, `BlitzMaxSeconds = 180`.
+  - Limite du tour de table `r` (1-based) : `min(180, round(BaseSeconds × 1.5^(r−1)))` → 30, 45, 68, 101, 152, 180…
 - `GameState.Turn` : `TurnState?`, null en salon, posé au lancement :
   - `ActivePlayerId`
   - `Round` (tour de table, 1-based)
@@ -107,7 +107,7 @@ Réussite : à l'écran de salle et sur chaque téléphone on voit d'un coup d'�
 
 ## Choix de l'assistant (à corriger si besoin)
 
-- Croissance par **tour de table** (pas par tour individuel), ×1,5, plafond 5 min ; seul le temps de départ est réglable (15/30/60 s, défaut 30).
+- Croissance par **tour de table** (pas par tour individuel), ×1,5, plafond 3 min ; seul le temps de départ est réglable (15/30/60 s, défaut 30).
 - Pénalité décochée par défaut.
 - Premier joueur = place 1.
 - Combat et pause : Blitz uniquement ; pause réservée à l'hôte ; l'hôte peut aussi passer le tour et gérer le combat.

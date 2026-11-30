@@ -160,7 +160,9 @@ export function GamePage() {
           onStart={() => void run((tk) => gameHub.startGame(id, tk))}
           onCancel={() => void run((tk) => gameHub.cancelGame(id, tk))}
           onLeave={() => void leave()}
-          onMove={(pid, offset) => void run((tk) => gameHub.movePlayer(id, tk, pid, offset))}
+          onSwap={(a, b) => void run((tk) => gameHub.swapSeats(id, tk, a, b))}
+          onSetFirst={(pid) => void run((tk) => gameHub.setFirstPlayer(id, tk, pid))}
+          onDraw={() => void run((tk) => gameHub.drawFirstPlayer(id, tk))}
         />
         {!me && <Button onClick={() => setSheetOpen(true)}>{t('home.join')}</Button>}
       </>

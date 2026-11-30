@@ -64,6 +64,8 @@ export interface GameState {
   mode: GameMode
   blitz?: BlitzSettings | null
   turn?: TurnState | null
+  /** Player who takes the first turn; null means seat I. */
+  firstPlayerId?: string | null
   /** Server clock when this copy was sent. */
   serverTime: string
   startingLife: number

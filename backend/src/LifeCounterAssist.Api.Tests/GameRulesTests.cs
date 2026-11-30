@@ -418,69 +418,6 @@ public class GameRulesTests
         Assert.All(s.Players, p => Assert.Equal(0, p.AckSeq));
     }
 
-    private static string[] Order(GameState s) => s.Players.Select(p => p.PlayerId).ToArray();
-
-    [Fact]
-    public void MovePlayer_Down_SwapsWithNextSeat()
-    {
-        var s = NewGame(3);
-        GameRules.MovePlayer(s, "p1", "p1", 1, Now);
-        Assert.Equal(["p2", "p1", "p3"], Order(s));
-    }
-
-    [Fact]
-    public void MovePlayer_Up_SwapsWithPreviousSeat()
-    {
-        var s = NewGame(3);
-        GameRules.MovePlayer(s, "p1", "p3", -1, Now);
-        Assert.Equal(["p1", "p3", "p2"], Order(s));
-    }
-
-    [Theory]
-    [InlineData("p1", -1)]
-    [InlineData("p3", 1)]
-    public void MovePlayer_PastTheEnds_DoesNothing(string player, int offset)
-    {
-        var s = NewGame(3);
-        var version = s.Version;
-        GameRules.MovePlayer(s, "p1", player, offset, Now);
-        Assert.Equal(["p1", "p2", "p3"], Order(s));
-        Assert.Equal(version, s.Version);
-    }
-
-    [Fact]
-    public void MovePlayer_ByNonHost_IsForbidden()
-    {
-        var s = NewGame(3);
-        var ex = Assert.Throws<ForbiddenException>(() => GameRules.MovePlayer(s, "p2", "p3", -1, Now));
-        Assert.Equal("host_only", ex.Code);
-    }
-
-    [Fact]
-    public void MovePlayer_AfterStart_IsRejected()
-    {
-        var s = Started(3);
-        var ex = Assert.Throws<DomainException>(() => GameRules.MovePlayer(s, "p1", "p2", 1, Now));
-        Assert.Equal("game_already_started", ex.Code);
-    }
-
-    [Fact]
-    public void MovePlayer_UnknownPlayer_IsRejected()
-    {
-        var s = NewGame(3);
-        var ex = Assert.ThrowsAny<DomainException>(() => GameRules.MovePlayer(s, "p1", "zz", 1, Now));
-        Assert.Equal("player_not_found", ex.Code);
-    }
-
-    [Theory]
-    [InlineData(0)]
-    [InlineData(2)]
-    [InlineData(-2)]
-    public void MovePlayer_OnlyMovesOneSeat(int offset)
-    {
-        var s = NewGame(3);
-        Assert.Throws<DomainException>(() => GameRules.MovePlayer(s, "p1", "p2", offset, Now));
-    }
 
     [Fact]
     public void Finish_ByNonHost_Forbidden()
@@ -535,4 +472,39 @@ public class GameRulesTests
     [Fact]
     public void CommanderDamage_OnOther_ByNonHost_Forbidden() =>
         Assert.Equal("host_only", Assert.Throws<ForbiddenException>(() => GameRules.AdjustCommanderDamage(Started(3), "p2", "p3", "p2", 2, Now)).Code);
+
+    private static string Order(GameState s) => string.Join(",", s.Players.Select(p => p.PlayerId));
+
+    [Fact]
+    public void SwapSeats_ExchangesPositions()
+    {
+        var s = NewGame(4);
+        GameRules.SwapSeats(s, "p1", "p2", "p4", Now);
+        Assert.Equal("p1,p4,p3,p2", Order(s));
+        Assert.Equal("seats_swapped", s.Log[^1].Message);
+    }
+
+    [Fact]
+    public void SwapSeats_NonHost_Forbidden() =>
+        Assert.Equal("host_only", Assert.Throws<ForbiddenException>(() => GameRules.SwapSeats(NewGame(3), "p2", "p2", "p3", Now)).Code);
+
+    [Fact]
+    public void SwapSeats_AfterStart_Throws() =>
+        Assert.Equal("game_already_started", Assert.Throws<DomainException>(() => GameRules.SwapSeats(Started(3), "p1", "p2", "p3", Now)).Code);
+
+    [Fact]
+    public void SwapSeats_SamePlayer_Throws()
+    {
+        var s = NewGame(3);
+        Assert.Equal("invalid_move", Assert.Throws<DomainException>(() => GameRules.SwapSeats(s, "p1", "p2", "p2", Now)).Code);
+        Assert.Equal("p1,p2,p3", Order(s));
+    }
+
+    [Fact]
+    public void SwapSeats_UnknownPlayer_Throws()
+    {
+        var s = NewGame(3);
+        Assert.Equal("player_not_found", Assert.ThrowsAny<DomainException>(() => GameRules.SwapSeats(s, "p1", "p2", "zz", Now)).Code);
+        Assert.Equal("p1,p2,p3", Order(s));
+    }
 }

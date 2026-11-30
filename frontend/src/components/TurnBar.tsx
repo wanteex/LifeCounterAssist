@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { GameState } from '../api/types'
 import { clockText, useTurnClock } from '../hooks/useTurnClock'
 import { roman } from '../roman'
-import { IconPause, IconSwords } from './Icons'
+import { IconPause, IconPlay, IconSwords } from './Icons'
 import { Button } from './ui'
 
 /** Whose turn it is, the turn clock, and the turn buttons for the active player and the host. */
@@ -86,7 +86,7 @@ export function TurnBar({
               onClick={onPause}
               aria-label={turn.paused ? t('turn.resume') : t('turn.pause')}
             >
-              <IconPause />
+              {turn.paused ? <IconPlay /> : <IconPause />}
             </Button>
           )}
         </div>

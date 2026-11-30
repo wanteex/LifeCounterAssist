@@ -35,7 +35,7 @@ export function PlayerTile({
       <span className="w-14 text-right font-display text-3xl font-bold">{life}</span>
     </>
   )
-  const cls = `flex min-h-[58px] w-full items-center gap-3 border-b border-dotted border-rule-soft px-1 ${out ? 'text-faint' : 'text-parchment'}`
+  const cls = `flex min-h-[58px] w-full items-center gap-3 border-b border-dotted border-rule-soft px-1 ${out ? 'text-muted' : 'text-parchment'}`
   return onClick ? (
     <button type="button" onClick={onClick} className={`${cls} active:bg-ink-raised`}>
       {body}

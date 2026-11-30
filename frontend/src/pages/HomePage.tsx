@@ -145,7 +145,7 @@ export function HomePage() {
         )}
       </section>
 
-      <p className="mt-auto text-center text-sm italic text-faint">{t('home.screenHint')}</p>
+      <p className="mt-auto text-center text-sm italic text-muted">{t('home.screenHint')}</p>
 
       <Sheet open={target !== null} onClose={() => setTarget(null)} title={target ? t('home.gameOf', { name: target.hostName }) : ''}>
         <form className="flex flex-col gap-3" onSubmit={submit}>

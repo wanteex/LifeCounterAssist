@@ -64,8 +64,13 @@ export const IconDrop = (p: IconProps) => (
     <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />
   </Icon>
 )
+export const IconPlay = (p: IconProps) => (
+  <Icon strokeWidth={2} data-icon="play" {...p}>
+    <path d="M7 5l12 7-12 7z" />
+  </Icon>
+)
 export const IconPause = (p: IconProps) => (
-  <Icon strokeWidth={2} {...p}>
+  <Icon strokeWidth={2} data-icon="pause" {...p}>
     <path d="M9 5v14M15 5v14" />
   </Icon>
 )

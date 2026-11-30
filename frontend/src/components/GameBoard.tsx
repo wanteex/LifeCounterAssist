@@ -9,7 +9,7 @@ import { CountersSheet, maxCommanderDamage, type CounterActions } from './Player
 import { PlayerTile } from './PlayerTile'
 import { Button, SectionRule } from './ui'
 
-const bigBtn = 'relative flex h-[68px] w-[68px] items-center justify-center rounded-full border border-rule bg-ink/40 text-[32px] active:bg-ink-active'
+const bigBtn = 'relative flex h-[68px] shrink-0 w-[68px] items-center justify-center rounded-full border border-rule bg-ink/40 text-[32px] active:bg-ink-active'
 
 /** In-progress board: my life in large over my commander art, my other counters in a sheet, the others below. */
 export function GameBoard({
@@ -43,7 +43,7 @@ export function GameBoard({
     <div className="flex flex-col gap-5">
       <FinishCountdown game={game} onCancel={me ? onCancelFinish : undefined} />
 
-      {me && <MyLife game={game} me={me} actions={actions} busy={busy} onOpenCounters={() => setDetailsId(me.playerId)} />}
+      {me && <MyLife game={game} me={me} actions={actions} recent={recent[me.playerId]} busy={busy} onOpenCounters={() => setDetailsId(me.playerId)} />}
 
       <section className="flex flex-col">
         <SectionRule className="mb-1">{t('game.aroundTable')}</SectionRule>
@@ -114,32 +114,48 @@ function MyLife({
   game,
   me,
   actions,
+  recent,
   busy,
   onOpenCounters,
 }: {
   game: GameState
   me: PlayerState
   actions: CounterActions
+  /** Server-confirmed recent change; my unconfirmed taps are added on top. */
+  recent?: number
   busy: boolean
   onOpenCounters: () => void
 }) {
   const { t } = useTranslation()
   const out = me.isEliminated || me.conceded
   const step = (d: number) => actions.adjustLife(me.playerId, d)
+  const pending = actions.pendingLife(me.playerId)
+  const delta = (recent ?? 0) + pending
   return (
     <section className="relative -mx-5 flex flex-col items-center gap-2 overflow-hidden px-5 pt-5 pb-4">
       <CommanderBackdrop commander={me.commander} tone={out ? 'grey' : 'brown'} credit="text-[0.65rem]" />
-      <div className="relative flex w-full items-baseline justify-between">
+      <div className="relative flex h-9 w-full items-center justify-between">
         <h2 className={`font-display text-2xl font-bold ${out ? 'line-through' : ''}`}>{me.displayName}</h2>
-        <span className="text-xs uppercase tracking-[0.18em] text-parchment-2">
-          {out ? (me.conceded ? t('game.conceded') : t('game.eliminated')) : t('game.lifeLabel')}
-        </span>
+        {/* While my life just changed, the running +x / −x replaces the label: readable without looking at the room screen. */}
+        {delta !== 0 && !out ? (
+          <span
+            data-testid="my-life-delta"
+            aria-live="polite"
+            className={`font-display text-3xl leading-8 font-black drop-shadow ${delta > 0 ? 'text-parchment' : 'text-ember'}`}
+          >
+            {delta > 0 ? `+${delta}` : `−${-delta}`}
+          </span>
+        ) : (
+          <span className="text-xs uppercase tracking-[0.18em] text-parchment-2">
+            {out ? (me.conceded ? t('game.conceded') : t('game.eliminated')) : t('game.lifeLabel')}
+          </span>
+        )}
       </div>
       <div className="relative flex w-full items-center justify-between">
         <HoldButton small={-1} big={-10} onStep={step} className={bigBtn} aria-label={`${t('game.lifeLabel')} −`}>
           −
         </HoldButton>
-        <span className="font-display text-[132px] leading-[0.95] font-black">{me.life + actions.pendingLife(me.playerId)}</span>
+        <span className="font-display text-[clamp(96px,34vw,132px)] leading-[0.95] font-black">{me.life + pending}</span>
         <HoldButton small={1} big={10} onStep={step} className={bigBtn} aria-label={`${t('game.lifeLabel')} +`}>
           +
         </HoldButton>

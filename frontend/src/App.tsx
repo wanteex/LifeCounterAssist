@@ -1,4 +1,3 @@
-import { useTranslation } from 'react-i18next'
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { CreateGamePage } from './pages/CreateGamePage'
 import { GamePage } from './pages/GamePage'
@@ -22,13 +21,9 @@ export default function App() {
 }
 
 function Shell() {
-  const { t } = useTranslation()
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col">
-      <header className="px-4 pt-4 pb-2">
-        <span className="text-lg font-black text-amber-400">❤️ {t('app.name')}</span>
-      </header>
-      <main className="flex-1 px-4 pb-8">
+      <main className="flex-1 px-5 pt-10 pb-8">
         <Outlet />
       </main>
     </div>

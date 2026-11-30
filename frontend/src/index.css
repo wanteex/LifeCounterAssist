@@ -1,19 +1,47 @@
 @import 'tailwindcss';
 
+/* Grimoire palette and type (docs/superpowers/specs/2026-11-30-grimoire-design.md). */
+@theme {
+  --color-ink: #17130f;
+  --color-ink-raised: #1f1a14;
+  --color-ink-active: #241d15;
+  --color-ink-deep: #0d0b08;
+  --color-rule: #5a4a33;
+  --color-rule-soft: #3a3024;
+  --color-rule-faint: #2a231b;
+  --color-parchment: #efe6d6;
+  --color-parchment-2: #cdbfa6;
+  --color-muted: #a8977a;
+  --color-faint: #7d6e57;
+  --color-brass: #d9a441;
+  --color-ember: #d0573c;
+  --color-felt: #24301f;
+  --color-felt-rim: #3a2c1c;
+  --color-felt-text: #b9c4a8;
+
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+}
+
 :root {
   color-scheme: dark;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
 }
 
 html,
 body {
-  background-color: var(--color-slate-950);
-  color: var(--color-slate-100);
+  background-color: var(--color-ink);
+  color: var(--color-parchment);
   overscroll-behavior: none;
 }
 
 body {
   margin: 0;
   padding-top: env(safe-area-inset-top);
+}
+
+/* Numbers line up when they change. */
+.font-display {
+  font-variant-numeric: tabular-nums;
 }

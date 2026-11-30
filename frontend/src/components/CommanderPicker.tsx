@@ -12,7 +12,7 @@ type Status = 'idle' | 'loading' | 'done' | 'error'
 /** Card art thumbnail that disappears instead of showing a broken image. */
 function Thumb({ url, className }: { url: string; className: string }) {
   const [failed, setFailed] = useState(false)
-  if (failed) return <span aria-hidden className={`${className} bg-slate-700`} />
+  if (failed) return <span aria-hidden className={`${className} bg-rule-soft`} />
   return <img src={url} alt="" loading="lazy" className={`${className} object-cover`} onError={() => setFailed(true)} />
 }
 
@@ -58,12 +58,12 @@ export function CommanderPicker({ value, onChange }: { value: Commander | null; 
   }
 
   return (
-    <div role="group" aria-labelledby={labelId} className="flex flex-col gap-2 text-sm text-slate-300">
+    <div role="group" aria-labelledby={labelId} className="flex flex-col gap-2 text-sm text-parchment-2">
       <span id={labelId}>{t('commander.label')}</span>
       {value ? (
-        <div className="flex items-center gap-3 rounded-xl bg-slate-900 p-2">
-          <Thumb url={value.artUrl} className="h-12 w-16 shrink-0 rounded-lg" />
-          <span className="min-w-0 flex-1 truncate font-semibold text-slate-100">{value.name}</span>
+        <div className="flex items-center gap-3 rounded bg-ink-raised border border-rule p-2">
+          <Thumb url={value.artUrl} className="h-12 w-16 shrink-0 rounded-sm" />
+          <span className="min-w-0 flex-1 truncate font-display text-lg text-parchment">{value.name}</span>
           <Button variant="secondary" onClick={() => onChange(null)} aria-label={t('commander.changeLabel', { name: value.name })}>
             {t('commander.change')}
           </Button>
@@ -85,9 +85,9 @@ export function CommanderPicker({ value, onChange }: { value: Commander | null; 
             }}
           />
           <div aria-live="polite">
-            {status === 'loading' && <p className="text-slate-400">{t('common.loading')}</p>}
-            {status === 'error' && <p className="text-amber-300">{t('commander.unavailable')}</p>}
-            {status === 'done' && results.length === 0 && <p className="text-slate-400">{t('commander.noResults')}</p>}
+            {status === 'loading' && <p className="text-muted">{t('common.loading')}</p>}
+            {status === 'error' && <p className="text-brass">{t('commander.unavailable')}</p>}
+            {status === 'done' && results.length === 0 && <p className="text-muted">{t('commander.noResults')}</p>}
             {status === 'done' && results.length > 0 && <p className="sr-only">{t('commander.resultsCount', { count: results.length })}</p>}
           </div>
           {status === 'done' && results.length > 0 && (
@@ -97,10 +97,10 @@ export function CommanderPicker({ value, onChange }: { value: Commander | null; 
                   <button
                     type="button"
                     onClick={() => pick(c)}
-                    className="flex w-full items-center gap-3 rounded-xl bg-slate-900 p-2 text-left hover:bg-slate-700"
+                    className="flex w-full items-center gap-3 rounded bg-ink-raised border border-rule p-2 text-left hover:bg-ink-active"
                   >
                     <Thumb url={c.artUrl} className="h-10 w-14 shrink-0 rounded-md" />
-                    <span className="min-w-0 flex-1 truncate text-slate-100">{c.name}</span>
+                    <span className="min-w-0 flex-1 truncate text-parchment">{c.name}</span>
                   </button>
                 </li>
               ))}

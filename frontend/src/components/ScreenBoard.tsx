@@ -2,8 +2,10 @@ import { useTranslation } from 'react-i18next'
 import type { GameState, PlayerState } from '../api/types'
 import { useRecentLifeChanges } from '../hooks/useOptimistic'
 import { clockText, useTurnClock, type TurnClock } from '../hooks/useTurnClock'
+import { roman } from '../roman'
 import { CommanderBackdrop } from './CommanderBackdrop'
 import { FinishCountdown } from './FinishCountdown'
+import { IconDrop } from './Icons'
 
 /**
  * Grid cell of each seat so the screen mirrors the table: the first half of the seats runs left to
@@ -28,16 +30,22 @@ export function ScreenBoard({ game }: { game: GameState }) {
   const turnState = turn?.skipAt ? t('turn.skipping') : turn?.paused ? t('turn.paused') : turn?.combat ? t('turn.inCombat') : null
 
   return (
-    <div className="flex h-dvh flex-col gap-3 p-3">
+    <div className="flex h-dvh flex-col gap-4 px-6 pt-5 pb-6">
       <FinishCountdown game={game} />
       {turn && (
-        <p className="text-center text-[clamp(1rem,3vh,2rem)] font-bold text-slate-300">
-          {t('turn.round', { n: turn.round })}
-          {game.mode === 'Blitz' && <span className="ml-3 text-amber-400">Blitz</span>}
-        </p>
+        <header className="flex items-center gap-4 text-[clamp(0.9rem,2.2vh,1.4rem)] uppercase tracking-[0.2em] text-muted">
+          <span aria-hidden className="h-px flex-1 bg-rule-soft" />
+          <span>
+            <span className="font-display text-[clamp(1.3rem,3.2vh,2.2rem)] tracking-[0.08em] normal-case text-parchment">
+              {t('turn.round', { n: roman(turn.round) })}
+            </span>
+            {game.mode === 'Blitz' && ' · Blitz'}
+          </span>
+          <span aria-hidden className="h-px flex-1 bg-rule-soft" />
+        </header>
       )}
       <div
-        className="grid min-h-0 flex-1 gap-3"
+        className="grid min-h-0 flex-1 gap-4"
         style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
       >
         {game.players.map((p, i) => (
@@ -48,7 +56,9 @@ export function ScreenBoard({ game }: { game: GameState }) {
             names={names}
             cell={cells[i]}
             clock={turn?.activePlayerId === p.playerId ? clock : null}
+            limitSeconds={turn?.limitSeconds ?? null}
             turnState={turnState}
+            isHost={p.playerId === game.hostPlayerId}
           />
         ))}
       </div>
@@ -62,7 +72,9 @@ function Tile({
   names,
   cell,
   clock,
+  limitSeconds,
   turnState,
+  isHost,
 }: {
   player: PlayerState
   recent?: number
@@ -70,46 +82,79 @@ function Tile({
   cell: { row: number; col: number }
   /** Turn clock when this player is the active one. */
   clock: TurnClock | null
+  limitSeconds: number | null
   turnState: string | null
+  isHost: boolean
 }) {
   const { t } = useTranslation()
   const out = player.isEliminated || player.conceded
   const overtime = !!clock?.overtime && !clock.frozen
   const damage = Object.entries(player.commanderDamage).filter(([, v]) => v > 0)
+  const left = clock && clock.remainingMs !== null && limitSeconds ? Math.max(0, Math.min(1, clock.remainingMs / (limitSeconds * 1000))) : null
+  const frame = clock
+    ? overtime
+      ? 'animate-pulse border-[3px] border-ember shadow-[0_0_0_6px_rgba(208,87,60,0.18)]'
+      : 'border-[3px] border-brass shadow-[0_0_0_6px_rgba(217,164,65,0.14)]'
+    : out
+      ? 'border border-rule-faint'
+      : 'border border-rule-soft'
   return (
     <div
-      className={`relative flex min-h-0 flex-col items-center justify-center overflow-hidden rounded-3xl p-2 ${
-        out ? 'bg-slate-900/50 text-slate-500 opacity-50' : 'bg-slate-800 text-slate-100'
-      } ${clock ? (overtime ? 'animate-pulse ring-8 ring-red-500' : 'ring-8 ring-amber-400') : out ? 'ring-1 ring-slate-800' : 'ring-1 ring-slate-700'}`}
+      className={`relative flex min-h-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-md p-2 ${
+        out ? 'bg-ink text-faint' : 'bg-ink-raised text-parchment'
+      } ${frame}`}
       style={{ gridRow: cell.row, gridColumn: cell.col }}
     >
-      <CommanderBackdrop commander={player.commander} credit="text-[clamp(0.7rem,1.6vh,1rem)]" />
-      <p className="relative max-w-full truncate text-[clamp(1.25rem,4vh,3rem)] font-bold drop-shadow">{player.displayName}</p>
-      <p className="relative font-black leading-none tabular-nums text-[clamp(4rem,15vh,12rem)] drop-shadow-lg">{player.life}</p>
+      <CommanderBackdrop commander={player.commander} tone={out ? 'grey' : 'brown'} credit="text-[clamp(0.7rem,1.6vh,1rem)]" />
+      <p
+        className={`relative max-w-full truncate font-display text-[clamp(1.25rem,4vh,2.4rem)] drop-shadow ${
+          clock ? 'font-bold text-brass' : ''
+        } ${out ? 'line-through' : ''}`}
+      >
+        {player.displayName}
+        {isHost && !out && <span className="ml-2 font-sans text-[clamp(0.8rem,2vh,1.1rem)] italic text-brass">{t('game.host')}</span>}
+      </p>
+      <p className="relative font-display text-[clamp(4rem,17vh,12rem)] leading-[0.95] font-black drop-shadow-lg">{player.life}</p>
       {recent ? (
-        <span className={`absolute right-4 top-3 text-[clamp(1.5rem,5vh,4rem)] font-black ${recent > 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+        <span
+          className={`absolute top-3 right-4 font-display text-[clamp(1.5rem,5vh,4rem)] font-black ${recent > 0 ? 'text-parchment' : 'text-ember'}`}
+        >
           {recent > 0 ? `+${recent}` : recent}
         </span>
       ) : null}
-      <div className="relative flex flex-wrap justify-center gap-x-4 text-[clamp(1rem,3vh,2rem)] font-semibold">
-        {player.poison > 0 && <span className="text-emerald-400">☠ {player.poison}</span>}
+      {clock && (
+        <div className="relative flex w-[72%] items-center gap-4">
+          <span
+            className={`font-display text-[clamp(1.5rem,5.5vh,3.5rem)] font-medium ${clock.frozen ? 'text-muted' : overtime ? 'text-ember' : ''}`}
+          >
+            {clockText(clock)}
+          </span>
+          {left !== null && (
+            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-rule-soft">
+              <span className={`block h-1.5 ${overtime ? 'bg-ember' : 'bg-brass'}`} style={{ width: `${overtime ? 100 : left * 100}%` }} />
+            </span>
+          )}
+          {turnState && <span className="text-[clamp(0.9rem,2.4vh,1.6rem)] italic text-parchment-2">{turnState}</span>}
+        </div>
+      )}
+      <div className="relative flex flex-wrap justify-center gap-x-5 text-[clamp(0.9rem,2.6vh,1.6rem)] text-parchment-2">
+        {player.poison > 0 && (
+          <span className="flex items-center gap-1.5">
+            <IconDrop width="1em" height="1em" />
+            {player.poison}
+          </span>
+        )}
         {damage.map(([source, value]) => (
-          <span key={source} className="text-amber-300">
-            ⚔ {names[source] ?? '?'} {value}
+          <span key={source}>
+            {t('game.from', { name: names[source] ?? '?' })} <span className="font-display">{value}</span>
           </span>
         ))}
       </div>
-      {clock && (
-        <p
-          className={`relative font-mono font-black tabular-nums text-[clamp(1.5rem,6vh,4.5rem)] drop-shadow ${
-            clock.frozen ? 'text-slate-400' : overtime ? 'text-red-300' : 'text-amber-300'
-          }`}
-        >
-          {clockText(clock)}
-          {turnState && <span className="ml-3 text-[clamp(1rem,3vh,2rem)] font-sans font-bold">{turnState}</span>}
+      {out && (
+        <p className="relative font-display text-[clamp(1rem,3vh,2rem)] italic text-parchment-2">
+          {player.conceded ? t('game.conceded') : t('game.eliminated')}
         </p>
       )}
-      {out && <p className="relative text-[clamp(1rem,3vh,2rem)] text-rose-400">{player.conceded ? t('game.conceded') : t('game.eliminated')}</p>}
     </div>
   )
 }

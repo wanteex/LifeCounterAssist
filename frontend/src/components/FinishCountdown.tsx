@@ -21,8 +21,8 @@ export function FinishCountdown({ game, onCancel }: { game: GameState; onCancel?
   const seconds = Math.max(0, Math.ceil((at - now) / 1000))
 
   return (
-    <div role="status" className="flex items-center justify-between gap-3 rounded-2xl bg-amber-500/20 px-4 py-3 text-amber-100 ring-1 ring-amber-500/60">
-      <span className="font-semibold">{t('game.countdown', { name: winner?.displayName ?? '', seconds })}</span>
+    <div role="status" className="flex items-center justify-between gap-3 rounded-md border border-brass bg-ink-active px-4 py-3 text-parchment">
+      <span className="font-display text-lg font-bold text-brass">{t('game.countdown', { name: winner?.displayName ?? '', seconds })}</span>
       {onCancel && (
         <Button variant="secondary" onClick={onCancel}>
           {t('game.cancelCountdown')}

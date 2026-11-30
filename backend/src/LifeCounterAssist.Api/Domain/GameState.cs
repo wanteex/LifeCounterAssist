@@ -84,6 +84,9 @@ public sealed class GameState
     /// <summary>Gets or sets the Blitz options, or <see langword="null"/> in normal mode.</summary>
     public BlitzSettings? Blitz { get; set; }
 
+    /// <summary>Gets or sets the player who takes the first turn, or <see langword="null"/> for seat I.</summary>
+    public string? FirstPlayerId { get; set; }
+
     /// <summary>Gets or sets the turn tracking, or <see langword="null"/> before the game starts.</summary>
     public TurnState? Turn { get; set; }
 

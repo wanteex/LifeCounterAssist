@@ -3,11 +3,15 @@ import { useTranslation } from 'react-i18next'
 import type { GameState, PlayerState } from '../api/types'
 import { CommanderBackdrop } from './CommanderBackdrop'
 import { FinishCountdown } from './FinishCountdown'
-import { PlayerCounters, PlayerDetails, type CounterActions } from './PlayerDetails'
+import { HoldButton } from './HoldButton'
+import { IconChevronRight } from './Icons'
+import { CountersSheet, maxCommanderDamage, type CounterActions } from './PlayerDetails'
 import { PlayerTile } from './PlayerTile'
-import { Button, Card } from './ui'
+import { Button, SectionRule } from './ui'
 
-/** In-progress board: my counters in large, others compact, finish countdown and end menu. */
+const bigBtn = 'relative flex h-[68px] w-[68px] items-center justify-center rounded-full border border-rule bg-ink/40 text-[32px] active:bg-ink-active'
+
+/** In-progress board: my life in large over my commander art, my other counters in a sheet, the others below. */
 export function GameBoard({
   game,
   me,
@@ -36,43 +40,32 @@ export function GameBoard({
   const details = game.players.find((p) => p.playerId === detailsId) ?? null
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <FinishCountdown game={game} onCancel={me ? onCancelFinish : undefined} />
 
-      {me && (
-        <Card className={`relative overflow-hidden ${me.isEliminated || me.conceded ? 'opacity-70' : ''}`}>
-          <CommanderBackdrop commander={me.commander} />
-          <div className="relative">
-            <div className="mb-3 flex items-baseline justify-between gap-2">
-              <h2 className="truncate text-xl font-black">{me.displayName}</h2>
-              {(me.isEliminated || me.conceded) && <span className="text-sm text-rose-400">{me.conceded ? t('game.conceded') : t('game.eliminated')}</span>}
-            </div>
-            <PlayerCounters large game={game} player={me} actions={actions} />
-            <Button className="mt-4 w-full" variant="secondary" onClick={onToggleConcede} disabled={busy}>
-              {me.conceded ? t('game.unconcede') : t('game.concede')}
-            </Button>
-          </div>
-        </Card>
-      )}
+      {me && <MyLife game={game} me={me} actions={actions} busy={busy} onOpenCounters={() => setDetailsId(me.playerId)} />}
 
-      <ul className="flex flex-col gap-2">
-        {others.map((p) => (
-          <li key={p.playerId}>
-            <PlayerTile
-              player={p}
-              life={p.life + actions.pendingLife(p.playerId)}
-              recent={recent[p.playerId]}
-              isHost={p.playerId === game.hostPlayerId}
-              onClick={me ? () => setDetailsId(p.playerId) : undefined}
-            />
-          </li>
-        ))}
-      </ul>
+      <section className="flex flex-col">
+        <SectionRule className="mb-1">{t('game.aroundTable')}</SectionRule>
+        <ul className="flex flex-col">
+          {others.map((p) => (
+            <li key={p.playerId}>
+              <PlayerTile
+                player={p}
+                life={p.life + actions.pendingLife(p.playerId)}
+                recent={recent[p.playerId]}
+                isHost={p.playerId === game.hostPlayerId}
+                onClick={isHost ? () => setDetailsId(p.playerId) : undefined}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {me &&
         (confirming ? (
-          <Card>
-            <p className="mb-3 text-slate-200">{t('game.finishConfirm')}</p>
+          <div className="flex flex-col gap-3 rounded-md border border-rule-soft bg-ink-raised p-4">
+            <p className="text-parchment-2">{t('game.finishConfirm')}</p>
             <div className="flex gap-2">
               <Button variant="danger" className="flex-1" disabled={busy} onClick={onFinish}>
                 {t('common.confirm')}
@@ -81,12 +74,17 @@ export function GameBoard({
                 {t('common.cancel')}
               </Button>
             </div>
-          </Card>
+          </div>
         ) : (
-          // Only the host can end the game; anyone else gets an answer instead.
-          <Button variant="ghost" onClick={() => (isHost ? setConfirming(true) : setNope(true))}>
-            {t('game.finish')}
-          </Button>
+          <div className="flex justify-between">
+            <Button variant="ghost" className="px-0" onClick={onToggleConcede} disabled={busy}>
+              {me.conceded ? t('game.unconcede') : t('game.concede')}
+            </Button>
+            {/* Only the host can end the game; anyone else gets an answer instead. */}
+            <Button variant="ghost" className="px-0" onClick={() => (isHost ? setConfirming(true) : setNope(true))}>
+              {t('game.finish')}
+            </Button>
+          </div>
         ))}
 
       {nope && (
@@ -100,8 +98,62 @@ export function GameBoard({
         </button>
       )}
 
-      <PlayerDetails game={game} player={details} actions={actions} onClose={() => setDetailsId(null)} />
+      <CountersSheet
+        game={game}
+        player={details}
+        actions={actions}
+        withLife={!!details && details.playerId !== me?.playerId}
+        onClose={() => setDetailsId(null)}
+      />
     </div>
+  )
+}
+
+/** My life over my commander art, with the summary of my other counters. */
+function MyLife({
+  game,
+  me,
+  actions,
+  busy,
+  onOpenCounters,
+}: {
+  game: GameState
+  me: PlayerState
+  actions: CounterActions
+  busy: boolean
+  onOpenCounters: () => void
+}) {
+  const { t } = useTranslation()
+  const out = me.isEliminated || me.conceded
+  const step = (d: number) => actions.adjustLife(me.playerId, d)
+  return (
+    <section className="relative -mx-5 flex flex-col items-center gap-2 overflow-hidden px-5 pt-5 pb-4">
+      <CommanderBackdrop commander={me.commander} tone={out ? 'grey' : 'brown'} credit="text-[0.65rem]" />
+      <div className="relative flex w-full items-baseline justify-between">
+        <h2 className={`font-display text-2xl font-bold ${out ? 'line-through' : ''}`}>{me.displayName}</h2>
+        <span className="text-xs uppercase tracking-[0.18em] text-parchment-2">
+          {out ? (me.conceded ? t('game.conceded') : t('game.eliminated')) : t('game.lifeLabel')}
+        </span>
+      </div>
+      <div className="relative flex w-full items-center justify-between">
+        <HoldButton small={-1} big={-10} onStep={step} className={bigBtn} aria-label={`${t('game.lifeLabel')} −`}>
+          −
+        </HoldButton>
+        <span className="font-display text-[132px] leading-[0.95] font-black">{me.life + actions.pendingLife(me.playerId)}</span>
+        <HoldButton small={1} big={10} onStep={step} className={bigBtn} aria-label={`${t('game.lifeLabel')} +`}>
+          +
+        </HoldButton>
+      </div>
+      <button
+        type="button"
+        disabled={busy}
+        onClick={onOpenCounters}
+        className="relative flex min-h-11 items-center gap-3 rounded border border-rule bg-ink/50 px-3.5 text-sm text-parchment-2"
+      >
+        {t('game.counters', { poison: me.poison + actions.pendingPoison(me.playerId), cmd: maxCommanderDamage(game, me, actions) })}
+        <IconChevronRight width={16} height={16} />
+      </button>
+    </section>
   )
 }
 

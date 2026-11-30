@@ -38,7 +38,7 @@ export function NameSheet({ gameId, open, reclaim, onClose, onSeated }: { gameId
     <Sheet open={open} onClose={onClose} title={reclaim ? t('game.reclaim') : t('game.chooseName')}>
       <form className="flex flex-col gap-3" onSubmit={submit}>
         <ErrorBanner code={error} onClose={() => setError(null)} />
-        <label className="flex flex-col gap-1 text-sm text-slate-300">
+        <label className="flex flex-col gap-1 text-sm text-parchment-2">
           {t('home.yourName')}
           <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={MAX_NAME_LENGTH} autoComplete="nickname" autoFocus />
         </label>

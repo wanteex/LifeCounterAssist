@@ -3,23 +3,29 @@ namespace LifeCounterAssist.Api.Domain;
 /// <summary>Turn tracking and the Blitz clock.</summary>
 public static partial class GameRules
 {
-    /// <summary>Turn limit multiplier applied each round in Blitz.</summary>
-    public const double BlitzGrowth = 1.5;
+    /// <summary>Blitz turn limits in seconds: each round climbs one step from the chosen start, up to the last.</summary>
+    private static readonly int[] BlitzLadderSteps = [15, 30, 45, 60, 90, 135, 180];
 
     /// <summary>Longest Blitz turn limit, in seconds.</summary>
-    public const int BlitzMaxSeconds = 180;
+    public static int BlitzMaxSeconds => BlitzLadderSteps[^1];
+
+    /// <summary>Gets the Blitz turn limits in seconds, lowest first.</summary>
+    public static IReadOnlyList<int> BlitzLadder => BlitzLadderSteps;
 
     /// <summary>Delay before the turn of an eliminated active player passes.</summary>
     public static readonly TimeSpan TurnSkipDelay = TimeSpan.FromSeconds(5);
 
     private static readonly int[] AllowedBlitzBaseSeconds = [15, 30, 60];
 
-    /// <summary>Gets the Blitz turn limit of a round.</summary>
-    /// <param name="baseSeconds">Limit of the first round.</param>
+    /// <summary>Gets the Blitz turn limit of a round: the start step of <see cref="BlitzLadder"/>, one step higher each round.</summary>
+    /// <param name="baseSeconds">Limit of the first round; must be a step of <see cref="BlitzLadder"/>.</param>
     /// <param name="round">Round, starting at 1.</param>
     /// <returns>The limit in seconds, capped at <see cref="BlitzMaxSeconds"/>.</returns>
-    public static int TurnLimitSeconds(int baseSeconds, int round) =>
-        (int)Math.Min(BlitzMaxSeconds, Math.Round(baseSeconds * Math.Pow(BlitzGrowth, round - 1), MidpointRounding.AwayFromZero));
+    public static int TurnLimitSeconds(int baseSeconds, int round)
+    {
+        var start = Math.Max(0, Array.IndexOf(BlitzLadderSteps, baseSeconds));
+        return BlitzLadderSteps[Math.Min(BlitzLadderSteps.Length - 1, start + Math.Max(0, round - 1))];
+    }
 
     private static BlitzSettings? NormalizeBlitz(GameMode mode, BlitzSettings? blitz)
     {

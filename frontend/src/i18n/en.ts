@@ -36,7 +36,7 @@ const en = {
     modeBlitz: 'Blitz',
     blitzBase: 'First turn limit',
     blitzPenalty: 'Penalty: −1 life per second over time',
-    blitzHint: '×1.5 every round around the table, up to 5 min',
+    blitzHint: '15 s → 30 s → 45 s → 1 min → 1:30 → 2:15 → 3 min: one step up every round around the table',
     create: 'Create game',
   },
   game: {

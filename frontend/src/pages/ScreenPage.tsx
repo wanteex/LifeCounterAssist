@@ -6,8 +6,8 @@ import { useScreenFeed } from '../hooks/useScreenFeed'
 
 function Qr({ className, url = window.location.origin }: { className: string; url?: string }) {
   return (
-    <div className={`aspect-square rounded-2xl bg-white ${className}`}>
-      <QRCodeSVG value={url} className="h-full w-full" />
+    <div className={`aspect-square rounded bg-parchment ${className}`}>
+      <QRCodeSVG value={url} bgColor="#EFE6D6" fgColor="#17130F" className="h-full w-full" />
     </div>
   )
 }
@@ -17,9 +17,9 @@ function WatchQr({ gameId }: { gameId: string }) {
   const { t } = useTranslation()
   const url = `${window.location.origin}/parties/${encodeURIComponent(gameId)}?spectateur`
   return (
-    <div className="fixed bottom-3 right-3 z-10 flex flex-col items-center gap-1 rounded-2xl bg-slate-950/80 p-2 shadow-lg">
+    <div className="fixed right-3 bottom-3 z-10 flex flex-col items-center gap-1 rounded-md border border-rule-soft bg-ink/90 p-2">
       <Qr className="h-[14vh] p-1.5" url={url} />
-      <span className="text-[clamp(0.75rem,1.8vh,1.25rem)] font-semibold text-slate-200">{t('screen.watch')}</span>
+      <span className="text-[clamp(0.75rem,1.8vh,1.25rem)] italic text-parchment-2">{t('screen.watch')}</span>
     </div>
   )
 }
@@ -30,9 +30,9 @@ export function ScreenPage() {
   const { game, connected } = useScreenFeed()
 
   return (
-    <main className="h-dvh overflow-hidden bg-slate-950 text-slate-100">
+    <main className="h-dvh overflow-hidden bg-ink text-parchment">
       {!connected && (
-        <p className="fixed left-1/2 top-2 z-10 -translate-x-1/2 rounded-full bg-amber-900/80 px-4 py-1 text-sm text-amber-100">
+        <p className="fixed top-2 left-1/2 z-10 -translate-x-1/2 rounded-md border border-brass bg-ink-raised px-4 py-1 text-sm italic text-parchment-2">
           {t('game.reconnecting')}
         </p>
       )}
@@ -52,12 +52,26 @@ export function ScreenPage() {
   )
 }
 
+function Title({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex w-full items-center gap-6 text-[clamp(1rem,2.6vh,1.6rem)] uppercase tracking-[0.2em] text-muted">
+      <span aria-hidden className="h-px flex-1 bg-rule-soft" />
+      {children}
+      <span aria-hidden className="h-px flex-1 bg-rule-soft" />
+    </div>
+  )
+}
+
 function Idle() {
   const { t } = useTranslation()
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-6 p-6">
-      <Qr className="h-[60vh] p-3" />
-      <p className="text-[clamp(2rem,6vh,4rem)] font-black text-amber-400">{t('screen.scan')}</p>
+    <div className="flex h-full flex-col items-center justify-center gap-8 p-8">
+      <Title>{t('home.kicker')}</Title>
+      <Qr className="h-[55vh] p-4" />
+      <p className="font-display text-[clamp(2rem,6vh,4rem)] font-black">
+        {t('home.titleA')} <span className="font-medium italic text-brass">{t('home.titleB')}</span>
+      </p>
+      <p className="text-[clamp(1rem,3vh,2rem)] italic text-parchment-2">{t('screen.scan')}</p>
     </div>
   )
 }
@@ -66,16 +80,15 @@ function Lobby({ game }: { game: GameState }) {
   const { t } = useTranslation()
   const host = game.players.find((p) => p.playerId === game.hostPlayerId)
   return (
-    <div className="relative flex h-full flex-col items-center justify-center gap-8 p-6">
-      <p className="text-[clamp(2rem,6vh,4rem)] font-black text-amber-400">
-        {t('screen.lobbyOf', { name: host?.displayName ?? '', life: game.startingLife })}
-      </p>
-      <ul className="flex flex-wrap justify-center gap-x-12 gap-y-4 text-[clamp(2.5rem,9vh,7rem)] font-black">
+    <div className="relative flex h-full flex-col items-center justify-center gap-10 p-8">
+      <Title>{t('screen.lobbyOf', { name: host?.displayName ?? '', life: game.startingLife })}</Title>
+      <ul className="flex flex-wrap justify-center gap-x-14 gap-y-4 font-display text-[clamp(2.5rem,9vh,7rem)] font-black">
         {game.players.map((p) => (
           <li key={p.playerId}>{p.displayName}</li>
         ))}
       </ul>
-      <Qr className="absolute bottom-6 right-6 h-[25vh] p-3" />
+      <p className="text-[clamp(1rem,3vh,2rem)] italic text-parchment-2">{t('game.onlyHostStarts')}</p>
+      <Qr className="absolute right-8 bottom-8 h-[25vh] p-3" />
     </div>
   )
 }
@@ -84,10 +97,14 @@ function Finished({ game }: { game: GameState }) {
   const { t } = useTranslation()
   const winner = game.players.find((p) => p.playerId === game.winnerPlayerId)
   return (
-    <div className="flex h-full items-center justify-center p-6 text-center">
-      <p className="max-w-full break-words text-[clamp(4rem,20vh,14rem)] font-black leading-tight text-amber-400">
-        {winner ? `🏆 ${winner.displayName}` : t('screen.finished')}
-      </p>
+    <div className="flex h-full flex-col items-center justify-center gap-6 p-8 text-center">
+      <Title>{t('screen.finished')}</Title>
+      {winner && (
+        <>
+          <p className="max-w-full font-display text-[clamp(4rem,20vh,14rem)] leading-tight font-black break-words text-brass">{winner.displayName}</p>
+          <p className="font-display text-[clamp(1.5rem,5vh,3.5rem)] italic text-parchment-2">{t('game.winner', { name: '' }).trim()}</p>
+        </>
+      )}
     </div>
   )
 }

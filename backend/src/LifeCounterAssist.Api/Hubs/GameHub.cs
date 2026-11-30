@@ -58,6 +58,21 @@ public sealed class GameHub(GameService games, TimeProvider clock) : Hub
     public Task SwapSeats(string gameId, string seatToken, string playerA, string playerB) =>
         games.ActAsync(gameId, seatToken, (s, p) => GameRules.SwapSeats(s, p, playerA, playerB, clock.GetUtcNow()));
 
+    /// <summary>Chooses who takes the first turn (host only, lobby only).</summary>
+    /// <param name="gameId">Game identifier.</param>
+    /// <param name="seatToken">Caller's seat token.</param>
+    /// <param name="playerId">Player who starts.</param>
+    /// <returns>A task.</returns>
+    public Task SetFirstPlayer(string gameId, string seatToken, string playerId) =>
+        games.ActAsync(gameId, seatToken, (s, p) => GameRules.SetFirstPlayer(s, p, playerId, clock.GetUtcNow()));
+
+    /// <summary>Draws who takes the first turn at random (host only, lobby only).</summary>
+    /// <param name="gameId">Game identifier.</param>
+    /// <param name="seatToken">Caller's seat token.</param>
+    /// <returns>A task.</returns>
+    public Task DrawFirstPlayer(string gameId, string seatToken) =>
+        games.ActAsync(gameId, seatToken, (s, p) => GameRules.DrawFirstPlayer(s, p, clock.GetUtcNow(), Random.Shared));
+
     /// <summary>Cancels the game.</summary>
     /// <param name="gameId">Game identifier.</param>
     /// <param name="seatToken">Caller's seat token.</param>

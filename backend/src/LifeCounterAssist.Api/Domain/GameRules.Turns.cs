@@ -37,7 +37,10 @@ public static partial class GameRules
 
     private static void StartTurns(GameState state, DateTimeOffset now)
     {
-        var first = state.Players.FirstOrDefault(p => !p.IsEliminated) ?? state.Players[0];
+        var n = state.Players.Count;
+        var start = FirstSeatIndex(state);
+        var first = Enumerable.Range(0, n).Select(k => state.Players[(start + k) % n]).FirstOrDefault(p => !p.IsEliminated)
+            ?? state.Players[start];
         state.Turn = new TurnState
         {
             ActivePlayerId = first.PlayerId,
@@ -75,17 +78,17 @@ public static partial class GameRules
         var n = state.Players.Count;
         var i = state.Players.FindIndex(p => p.PlayerId == turn.ActivePlayerId);
         var next = i;
-        var wrapped = true;
         for (var k = 1; k < n; k++)
         {
-            var candidate = state.Players[(i + k) % n];
-            if (candidate.IsEliminated) continue;
+            if (state.Players[(i + k) % n].IsEliminated) continue;
             next = (i + k) % n;
-            wrapped = i + k >= n;
             break;
         }
 
-        if (wrapped) turn.Round++;
+        // A round ends when play comes back to (or goes past) the player who started.
+        var start = FirstSeatIndex(state);
+        int Rel(int seat) => (seat - start + n) % n;
+        if (Rel(next) <= Rel(i)) turn.Round++;
         turn.ActivePlayerId = state.Players[next].PlayerId;
         turn.ElapsedMs = 0;
         turn.PenaltySeconds = 0;
@@ -193,4 +196,41 @@ public static partial class GameRules
         RefreshPendingFinish(state, now);
         return true;
     }
+
+    /// <summary>Chooses who takes the first turn (host only, lobby only).</summary>
+    /// <param name="state">Game state.</param>
+    /// <param name="actor">Must be the host.</param>
+    /// <param name="playerId">Seated player who starts.</param>
+    /// <param name="now">Current time.</param>
+    /// <exception cref="ForbiddenException">Thrown when the actor is not the host.</exception>
+    /// <exception cref="DomainException">Thrown when the game has started or the player is unknown.</exception>
+    public static void SetFirstPlayer(GameState state, string actor, string playerId, DateTimeOffset now)
+    {
+        EnsureHostInLobby(state, actor);
+        state.FirstPlayerId = GetPlayer(state, playerId).PlayerId;
+        AddLog(state, new GameLogEntry(now, actor, "first_player", playerId), now);
+    }
+
+    /// <summary>Draws who takes the first turn at random (host only, lobby only), so every device sees the same result.</summary>
+    /// <param name="state">Game state.</param>
+    /// <param name="actor">Must be the host.</param>
+    /// <param name="now">Current time.</param>
+    /// <param name="random">Random source.</param>
+    /// <exception cref="ForbiddenException">Thrown when the actor is not the host.</exception>
+    /// <exception cref="DomainException">Thrown when the game has started.</exception>
+    public static void DrawFirstPlayer(GameState state, string actor, DateTimeOffset now, Random random)
+    {
+        EnsureHostInLobby(state, actor);
+        state.FirstPlayerId = state.Players[random.Next(state.Players.Count)].PlayerId;
+        AddLog(state, new GameLogEntry(now, actor, "first_player_drawn", state.FirstPlayerId), now);
+    }
+
+    private static void EnsureHostInLobby(GameState state, string actor)
+    {
+        if (actor != state.HostPlayerId) throw new ForbiddenException("host_only");
+        if (state.Status != GameStatus.Lobby) throw new DomainException("game_already_started");
+    }
+
+    private static int FirstSeatIndex(GameState state) =>
+        Math.Max(0, state.Players.FindIndex(p => p.PlayerId == state.FirstPlayerId));
 }

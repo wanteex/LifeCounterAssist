@@ -149,6 +149,7 @@ public static partial class GameRules
         if (playerId == state.HostPlayerId) throw new DomainException("host_cannot_leave");
         if (state.Players.RemoveAll(p => p.PlayerId == playerId) > 0)
             AddLog(state, new GameLogEntry(now, playerId, "left"), now);
+        if (state.FirstPlayerId == playerId) state.FirstPlayerId = null;
     }
 
     /// <summary>Exchanges the seats of two players around the table (host only, lobby only).</summary>

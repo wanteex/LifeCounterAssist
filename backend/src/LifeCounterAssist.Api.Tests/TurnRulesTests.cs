@@ -447,4 +447,76 @@ public class TurnRulesTests
         GameRules.EndTurn(s, "p1", At(1.1), expectedActivePlayerId: "p1");
         Assert.Equal("p2", s.Turn!.ActivePlayerId);
     }
+
+    // Who starts
+
+    [Fact]
+    public void SetFirstPlayer_StartsWithThem()
+    {
+        var s = NewGame();
+        GameRules.SetFirstPlayer(s, "p1", "p3", Now);
+        Assert.Equal("p3", s.FirstPlayerId);
+        GameRules.Start(s, "p1", Now);
+        Assert.Equal("p3", s.Turn!.ActivePlayerId);
+    }
+
+    [Fact]
+    public void SetFirstPlayer_NonHost_Forbidden() =>
+        Assert.Equal("host_only", Assert.Throws<ForbiddenException>(() => GameRules.SetFirstPlayer(NewGame(), "p2", "p2", Now)).Code);
+
+    [Fact]
+    public void SetFirstPlayer_AfterStart_Throws() =>
+        Assert.Equal("game_already_started", Assert.Throws<DomainException>(() => GameRules.SetFirstPlayer(Started(), "p1", "p2", Now)).Code);
+
+    [Fact]
+    public void DrawFirstPlayer_UsesRandom()
+    {
+        var s = NewGame(4);
+        var expected = s.Players[new Random(42).Next(4)].PlayerId;
+        GameRules.DrawFirstPlayer(s, "p1", Now, new Random(42));
+        Assert.Equal(expected, s.FirstPlayerId);
+        Assert.Equal("first_player_drawn", s.Log[^1].Message);
+    }
+
+    [Fact]
+    public void DrawFirstPlayer_NonHost_Forbidden() =>
+        Assert.Equal("host_only", Assert.Throws<ForbiddenException>(() => GameRules.DrawFirstPlayer(NewGame(), "p2", Now, new Random(1))).Code);
+
+    [Fact]
+    public void FirstPlayerLeaves_ResetsToSeatOne()
+    {
+        var s = NewGame();
+        GameRules.SetFirstPlayer(s, "p1", "p3", Now);
+        GameRules.Leave(s, "p3", Now);
+        Assert.Null(s.FirstPlayerId);
+        GameRules.Start(s, "p1", Now);
+        Assert.Equal("p1", s.Turn!.ActivePlayerId);
+    }
+
+    [Fact]
+    public void Round_CountsFromFirstPlayer()
+    {
+        var s = NewGame();
+        GameRules.SetFirstPlayer(s, "p1", "p2", Now);
+        GameRules.Start(s, "p1", Now);
+        GameRules.EndTurn(s, "p2", At(1));
+        Assert.Equal(("p3", 1), (s.Turn!.ActivePlayerId, s.Turn.Round));
+        GameRules.EndTurn(s, "p3", At(2));
+        Assert.Equal(("p1", 1), (s.Turn.ActivePlayerId, s.Turn.Round));
+        GameRules.EndTurn(s, "p1", At(3));
+        Assert.Equal(("p2", 2), (s.Turn.ActivePlayerId, s.Turn.Round));
+    }
+
+    [Fact]
+    public void Round_FirstPlayerEliminated_StillCounts()
+    {
+        var s = NewGame();
+        GameRules.SetFirstPlayer(s, "p1", "p2", Now);
+        GameRules.Start(s, "p1", Now);
+        GameRules.EndTurn(s, "p2", At(1));
+        GameRules.EndTurn(s, "p3", At(2));
+        Kill(s, "p2", At(3));
+        GameRules.EndTurn(s, "p1", At(4));
+        Assert.Equal(("p3", 2), (s.Turn!.ActivePlayerId, s.Turn.Round));
+    }
 }

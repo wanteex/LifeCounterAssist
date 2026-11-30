@@ -1,36 +1,96 @@
 import { useCallback, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorCode } from '../api/client'
+import { IconClose } from './Icons'
 
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-amber-500 text-slate-950 hover:bg-amber-400',
-  secondary: 'bg-slate-700 text-slate-100 hover:bg-slate-600',
-  danger: 'bg-rose-700 text-white hover:bg-rose-600',
-  ghost: 'bg-transparent text-slate-300 hover:bg-slate-800',
+  primary: 'bg-brass text-ink hover:brightness-110',
+  secondary: 'border border-rule bg-transparent text-parchment hover:bg-ink-raised',
+  danger: 'border border-ember bg-transparent text-ember hover:bg-ember/10',
+  ghost: 'bg-transparent text-muted hover:text-parchment',
 }
 
+/** Grimoire button: brass for the main action, outlined otherwise. `lg` is for the main action of a page. */
 export function Button({
   variant = 'primary',
+  size = 'md',
   className = '',
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: 'md' | 'lg' }) {
   return (
     <button
       type="button"
-      className={`rounded-xl px-4 py-2.5 font-semibold transition active:scale-95 disabled:opacity-50 disabled:active:scale-100 ${variants[variant]} ${className}`}
+      className={`rounded px-4 font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100 ${
+        size === 'lg' ? 'min-h-14 text-[17px]' : 'min-h-11'
+      } ${variants[variant]} ${className}`}
       {...props}
     />
   )
 }
 
+/** Bordered inset box. */
 export function Card({ title, children, className = '' }: { title?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-2xl bg-slate-800/70 p-4 shadow ${className}`}>
-      {title && <h2 className="mb-3 text-lg font-bold text-slate-100">{title}</h2>}
+    <section className={`rounded-md border border-rule-soft bg-ink-raised p-4 ${className}`}>
+      {title && <h2 className="mb-3 font-display text-xl font-bold text-parchment">{title}</h2>}
       {children}
     </section>
+  )
+}
+
+/** Small uppercase label between two hairlines: ─── label ─── */
+export function SectionRule({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={`flex items-center gap-2.5 text-xs uppercase tracking-[0.18em] text-muted ${className}`}>
+      <span aria-hidden className="h-px flex-1 bg-rule-soft" />
+      {children}
+      <span aria-hidden className="h-px flex-1 bg-rule-soft" />
+    </div>
+  )
+}
+
+/** Small uppercase field label. */
+export function FieldLabel({ children, htmlFor }: { children: ReactNode; htmlFor?: string }) {
+  const cls = 'text-xs uppercase tracking-[0.18em] text-muted'
+  return htmlFor ? (
+    <label htmlFor={htmlFor} className={cls}>
+      {children}
+    </label>
+  ) : (
+    <span className={cls}>{children}</span>
+  )
+}
+
+/** One choice among a few, shown as a bordered row; the chosen one is brass. */
+export function Segmented<T extends string | number>({
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  options: { value: T; label: ReactNode }[]
+  value: T
+  onChange: (value: T) => void
+  label?: string
+}) {
+  return (
+    <div role="group" aria-label={label} className="flex overflow-hidden rounded border border-rule">
+      {options.map((o, i) => (
+        <button
+          key={String(o.value)}
+          type="button"
+          aria-pressed={o.value === value}
+          onClick={() => onChange(o.value)}
+          className={`min-h-12 flex-1 font-display text-xl ${i > 0 ? 'border-l border-rule' : ''} ${
+            o.value === value ? 'bg-brass font-bold text-ink' : 'text-parchment'
+          }`}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
   )
 }
 
@@ -38,7 +98,7 @@ export function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
       {...props}
-      className={`w-full rounded-xl border border-slate-600 bg-slate-900 px-3 py-2.5 text-slate-100 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none ${props.className ?? ''}`}
+      className={`min-h-12 w-full rounded border border-rule bg-ink-raised px-3.5 font-display text-xl text-parchment placeholder:font-sans placeholder:text-base placeholder:text-muted focus:border-brass focus:outline-none ${props.className ?? ''}`}
     />
   )
 }
@@ -47,11 +107,11 @@ export function ErrorBanner({ code, onClose }: { code: string | null; onClose?: 
   const { t } = useTranslation()
   if (!code) return null
   return (
-    <div role="alert" className="flex items-start justify-between gap-2 rounded-xl bg-rose-900/80 px-3 py-2 text-sm text-rose-50">
+    <div role="alert" className="flex items-start justify-between gap-2 rounded-md border border-ember bg-ink-raised px-3 py-2 text-sm text-parchment">
       <span>{t(`errors.${code}`, { defaultValue: t('errors.unexpected_error') })}</span>
       {onClose && (
-        <button type="button" aria-label="close" onClick={onClose} className="font-bold">
-          ×
+        <button type="button" aria-label={t('game.close')} onClick={onClose} className="-m-2 p-2 text-muted">
+          <IconClose width={16} height={16} />
         </button>
       )}
     </div>
@@ -60,7 +120,7 @@ export function ErrorBanner({ code, onClose }: { code: string | null; onClose?: 
 
 export function Spinner() {
   const { t } = useTranslation()
-  return <p className="p-6 text-center text-slate-400">{t('common.loading')}</p>
+  return <p className="p-6 text-center italic text-muted">{t('common.loading')}</p>
 }
 
 /** Wraps async actions with a busy flag and a translated error code. */

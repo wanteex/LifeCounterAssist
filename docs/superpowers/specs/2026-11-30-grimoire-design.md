@@ -89,9 +89,9 @@ Pour les polices : **auto-hébergées via `@fontsource`** *(choix de l'assistant
   - Bandeau de tour en encart : « À toi, Cid » ou « Au tour de X » (Fraunces `brass` quand c'est toi), « Tour III », chrono en Fraunces + barre de temps restant `brass` (Blitz) ; boutons Fin de tour (principal) et Combat (secondaire, icône épées) ; Pause pour l'hôte. Dépassement : chrono et barre en `ember`, encart pulsant.
   - PV : libellé « Points de vie », chiffre Fraunces 900 ≈ 130 px, boutons ronds − / + 68 px (appui long conservé). **L'illustration du commandant du joueur est en fond de ce bloc** (bande pleine largeur sous le bandeau de tour), sous un voile brun dégradé qui garde les PV et les boutons lisibles (≥ 4,5:1), crédit « ill. artiste » en petit italique dans un coin. Sans commandant : fond `ink` simple.
   - Ligne résumé touchable (≥ 44 px, bordée) : « Poison n · Commandants m › » (m = plus haute valeur reçue) → ouvre le **panneau poison & commandants** : panneau du bas sur voile `ink-deep`, poignée, titre « Cid · 37 PV », Fermer ; ligne Poison « / 10 » avec − / + ronds 48 px ; séparateur « Dégâts de commandant reçus » ; une ligne par adversaire (« de Bea », nom de son commandant en italique, « n / 21 ») ; note « Un dégât de commandant retire aussi 1 PV ». Valeur en `brass` à partir de 15 (commandant) / 7 (poison), en `ember` au seuil.
-  - Séparateur « Autour de la table », liste des adversaires à partir du voisin suivant : nom Fraunces, « hôte » en italique `brass`, PV Fraunces 700 ; éliminé barré, grisé, mention « Looser » (« a abandonné » pour un abandon). **Hôte seulement** : toucher une ligne ouvre la fiche de ce joueur, même présentation que le panneau **plus une ligne PV avec − / +**, pour corriger ses compteurs. Les autres joueurs ne peuvent pas ouvrir la fiche d'un adversaire.
+  - Séparateur « Autour de la table », liste des adversaires à partir du voisin suivant : nom Fraunces, « hôte » en italique `brass`, PV Fraunces 700 ; éliminé barré, grisé, mention « Loser » (« a abandonné » pour un abandon). **Hôte seulement** : toucher une ligne ouvre la fiche de ce joueur, même présentation que le panneau **plus une ligne PV avec − / +**, pour corriger ses compteurs. Les autres joueurs ne peuvent pas ouvrir la fiche d'un adversaire.
   - Pied : « J'abandonne » et « Terminer la partie » en boutons discrets.
-- **`/ecran`** : en-tête « ─── Tour III · Blitz ─── » ; tuiles disposées comme aujourd'hui (rangée du haut gauche→droite, du bas droite→gauche) ; nom Fraunces 30 px, PV Fraunces 900 ≈ 128 px, ligne d'info (poison, dégâts de commandant) ; **illustration du commandant en fond de tuile** sous un voile brun dégradé assez sombre pour garder les PV lisibles, crédit « ill. artiste » en petit italique dans un coin ; joueur actif : cadre `brass` 3 px + halo léger, chrono et barre de temps sous les PV ; éliminé : tuile `ink` assombrie, illustration en niveaux de gris, nom barré, mention « Looser » (« a abandonné » pour un abandon) ; QR « Scanne pour regarder » dans un emplacement libre ou un coin. Salon de `/ecran` et écran de fin repris dans le même style.
+- **`/ecran`** : en-tête « ─── Tour III · Blitz ─── » ; tuiles disposées comme aujourd'hui (rangée du haut gauche→droite, du bas droite→gauche) ; nom Fraunces 30 px, PV Fraunces 900 ≈ 128 px, ligne d'info (poison, dégâts de commandant) ; **illustration du commandant en fond de tuile** sous un voile brun dégradé assez sombre pour garder les PV lisibles, crédit « ill. artiste » en petit italique dans un coin ; joueur actif : cadre `brass` 3 px + halo léger, chrono et barre de temps sous les PV ; éliminé : tuile `ink` assombrie, illustration en niveaux de gris, nom barré, mention « Loser » (« a abandonné » pour un abandon) ; QR « Scanne pour regarder » dans un emplacement libre ou un coin. Salon de `/ecran` et écran de fin repris dans le même style.
 
 ### Placement à table (salon)
 
@@ -121,7 +121,7 @@ Pour les polices : **auto-hébergées via `@fontsource`** *(choix de l'assistant
 - Choix de qui commence, au toucher ou par tirage au sort.
 - Illustration du commandant conservée en fond sur `/ecran`, et derrière le bloc des PV sur le téléphone.
 - Seul l'hôte peut corriger les compteurs d'un autre joueur (anti-bêtises).
-- Un joueur éliminé est marqué « Looser ».
+- Un joueur éliminé est marqué « Loser ».
 
 ## Choix de l'assistant (à corriger si besoin)
 
@@ -132,8 +132,8 @@ Pour les polices : **auto-hébergées via `@fontsource`** *(choix de l'assistant
 - Suppression de `MovePlayer` et des flèches ▲/▼.
 - Seuils d'alerte colorés : commandant 15+ en `brass`, 21 en `ember` ; poison 7+ / 10. (Le « 6 » doré de la maquette du panneau n'était qu'une illustration ; ce texte fait foi.)
 - Pas de « tombé(e) au tour N » : le serveur ne mémorise pas le tour d'élimination.
-- Un abandon reste marqué « a abandonné » (distinct de « Looser »).
-- « Looser » aussi en anglais.
+- Un abandon reste marqué « a abandonné » (distinct de « Loser »).
+- « Loser » en français comme en anglais.
 - Les textes des maquettes font foi (fr) ; traduction anglaise équivalente.
 
 ## Laissé au builder

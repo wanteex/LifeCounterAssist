@@ -6,7 +6,7 @@ import { gameHub, getHub, onReconnected } from '../api/hub'
 import { MAX_NAME_LENGTH, MAX_PLAYERS, type Commander, type GameSummary } from '../api/types'
 import { CommanderPicker } from '../components/CommanderPicker'
 import { Sheet } from '../components/Sheet'
-import { Button, Card, ErrorBanner, Input, Spinner, useAction } from '../components/ui'
+import { Button, ErrorBanner, FieldLabel, Input, SectionRule, Spinner, useAction } from '../components/ui'
 import { getLastCommander, getLastName, getSeat } from '../seats'
 
 /** Live list of games, kept in sync through the hub. */
@@ -79,45 +79,63 @@ export function HomePage() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <Link to="/nouvelle" className="block rounded-2xl bg-amber-500 p-5 text-center text-xl font-black text-slate-950 active:scale-[0.98]">
-        + {t('home.newGame')}
+    <div className="flex flex-col gap-7">
+      <header className="flex flex-col gap-1.5">
+        <span className="text-xs uppercase tracking-[0.22em] text-muted">{t('home.kicker')}</span>
+        <h1 className="font-display text-[44px] leading-none font-black">
+          {t('home.titleA')}
+          <br />
+          <span className="font-medium italic text-brass">{t('home.titleB')}</span>
+        </h1>
+      </header>
+
+      <Link
+        to="/nouvelle"
+        className="flex min-h-14 items-center justify-center rounded bg-brass text-[17px] font-semibold text-ink active:scale-[0.98]"
+      >
+        {t('home.newGame')}
       </Link>
 
       <ErrorBanner code={listError} />
 
-      <Card title={t('home.games')}>
+      <section className="flex flex-col gap-2">
+        <SectionRule>{t('home.inProgress')}</SectionRule>
         {games === null ? (
           listError ? null : <Spinner />
         ) : games.length === 0 ? (
-          <p className="text-sm text-slate-400">{t('home.noGames')}</p>
+          <p className="py-4 text-center italic text-muted">{t('home.noGames')}</p>
         ) : (
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col">
             {games.map((g) => {
               const hasSeat = getSeat(g.id) !== null
+              const open = g.status === 'Lobby' || g.status === 'InProgress'
               return (
-                <li key={g.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-900/60 p-3">
-                  <div className="min-w-0 flex-1 basis-40">
-                    <p className="truncate font-semibold text-slate-100">{t('home.gameOf', { name: g.hostName })}</p>
-                    <p className="text-sm text-slate-400">
-                      {t('home.playersCount', { count: g.playerCount, max: MAX_PLAYERS })} · {t('home.life', { life: g.startingLife })} ·{' '}
-                      {t(`home.status.${g.status}`)}
-                    </p>
+                <li key={g.id} className="flex flex-col gap-2.5 border-b border-dotted border-rule-soft py-3.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="min-w-0 truncate font-display text-[21px]">{t('home.gameOf', { name: g.hostName })}</span>
+                    <span className="shrink-0 text-sm italic text-muted">
+                      {g.status === 'Lobby'
+                        ? t('home.lobbyStatus', { count: g.playerCount, max: MAX_PLAYERS })
+                        : `${t(`home.status.${g.status}`).toLowerCase()} · ${t('home.playersCount', { count: g.playerCount, max: MAX_PLAYERS })}`}
+                    </span>
                   </div>
+                  <span className="text-sm text-parchment-2">{t('home.life', { life: g.startingLife })}</span>
                   {hasSeat ? (
-                    <Button onClick={() => navigate(`/parties/${g.id}`)}>{t('home.resume')}</Button>
-                  ) : g.status === 'Lobby' || g.status === 'InProgress' ? (
-                    <div className="flex shrink-0 gap-2">
-                      <Button variant="ghost" onClick={() => navigate(`/parties/${g.id}?spectateur`)}>
+                    <Button variant="secondary" className="border-brass text-brass" onClick={() => navigate(`/parties/${g.id}`)}>
+                      {t('home.resume')}
+                    </Button>
+                  ) : open ? (
+                    <div className="flex gap-2">
+                      <Button
+                        variant="secondary"
+                        className={`flex-1 ${g.status === 'Lobby' ? 'border-brass text-brass' : ''}`}
+                        onClick={() => openJoin(g)}
+                      >
+                        {g.status === 'Lobby' ? t('home.join') : t('home.reclaimSeat')}
+                      </Button>
+                      <Button variant="secondary" onClick={() => navigate(`/parties/${g.id}?spectateur`)}>
                         {t('home.watch')}
                       </Button>
-                      {g.status === 'Lobby' ? (
-                        <Button onClick={() => openJoin(g)}>{t('home.join')}</Button>
-                      ) : (
-                        <Button variant="secondary" onClick={() => openJoin(g)}>
-                          {t('home.reclaimSeat')}
-                        </Button>
-                      )}
                     </div>
                   ) : null}
                 </li>
@@ -125,17 +143,19 @@ export function HomePage() {
             })}
           </ul>
         )}
-      </Card>
+      </section>
+
+      <p className="mt-auto text-center text-sm italic text-faint">{t('home.screenHint')}</p>
 
       <Sheet open={target !== null} onClose={() => setTarget(null)} title={target ? t('home.gameOf', { name: target.hostName }) : ''}>
         <form className="flex flex-col gap-3" onSubmit={submit}>
           <ErrorBanner code={error} onClose={() => setError(null)} />
-          <label className="flex flex-col gap-1 text-sm text-slate-300">
-            {t('home.yourName')}
-            <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={MAX_NAME_LENGTH} autoComplete="nickname" autoFocus />
-          </label>
+          <div className="flex flex-col gap-2">
+            <FieldLabel htmlFor="join-name">{t('home.yourName')}</FieldLabel>
+            <Input id="join-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={MAX_NAME_LENGTH} autoComplete="nickname" autoFocus />
+          </div>
           <CommanderPicker value={commander} onChange={setCommander} />
-          <Button type="submit" disabled={busy || !validName}>
+          <Button type="submit" size="lg" disabled={busy || !validName}>
             {target?.status === 'InProgress' ? t('home.reclaimSeat') : t('home.join')}
           </Button>
         </form>

@@ -9,6 +9,7 @@ import { NameSheet } from '../components/NameSheet'
 import type { CounterActions } from '../components/PlayerDetails'
 import { PlayerTile } from '../components/PlayerTile'
 import { TurnBar } from '../components/TurnBar'
+import { IconClose } from '../components/Icons'
 import { Button, Card, ErrorBanner, Spinner } from '../components/ui'
 import { useGame } from '../hooks/useGame'
 import { usePendingDeltas, useRecentLifeChanges } from '../hooks/useOptimistic'
@@ -119,7 +120,7 @@ export function GamePage() {
   if (notFound) {
     content = (
       <Card>
-        <p className="text-lg text-slate-100">{t('errors.game_not_found')}</p>
+        <p className="text-lg">{t('errors.game_not_found')}</p>
       </Card>
     )
   } else if (!game) {
@@ -127,32 +128,32 @@ export function GamePage() {
   } else if (game.status === 'Cancelled') {
     content = (
       <Card>
-        <p className="text-lg text-slate-100">{t('game.cancelled')}</p>
+        <p className="text-lg">{t('game.cancelled')}</p>
       </Card>
     )
   } else if (game.status === 'Finished') {
     const winner = game.players.find((p) => p.playerId === game.winnerPlayerId)
     content = (
       <div className="flex flex-col gap-4">
-        <Card>
-          <h1 className="text-center text-3xl font-black text-amber-400">
-            {winner ? t('game.winner', { name: winner.displayName }) : t('game.finished')}
-          </h1>
-        </Card>
-        <ul className="flex flex-col gap-2">
+        <h1 className="py-6 text-center font-display text-4xl font-black text-brass">
+          {winner ? t('game.winner', { name: winner.displayName }) : t('game.finished')}
+        </h1>
+        <ul className="flex flex-col">
           {game.players.map((p) => (
             <li key={p.playerId}>
               <PlayerTile player={p} life={p.life} isHost={p.playerId === game.hostPlayerId} />
             </li>
           ))}
         </ul>
-        <Button onClick={() => navigate('/')}>{t('game.home')}</Button>
+        <Button size="lg" onClick={() => navigate('/')}>
+          {t('game.home')}
+        </Button>
       </div>
     )
   } else if (game.status === 'Lobby') {
     content = (
       <>
-        {!me && <p className="text-sm text-slate-400">{t('game.readOnly')}</p>}
+        {!me && <p className="text-sm italic text-muted">{t('game.readOnly')}</p>}
         <GameLobby
           game={game}
           myId={me?.playerId ?? null}
@@ -170,7 +171,7 @@ export function GamePage() {
   } else {
     content = (
       <>
-        {!me && <p className="text-sm text-slate-400">{t('game.readOnly')}</p>}
+        {!me && <p className="text-sm italic text-muted">{t('game.readOnly')}</p>}
         <TurnBar
           game={game}
           myId={me?.playerId ?? null}
@@ -195,20 +196,20 @@ export function GamePage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-lg flex-col gap-4 p-4">
-      {!connected && <p className="rounded-xl bg-amber-900/60 px-3 py-2 text-sm text-amber-100">{t('game.reconnecting')}</p>}
+    <main className="mx-auto flex min-h-dvh max-w-lg flex-col gap-5 px-5 pt-6 pb-6">
+      {!connected && <p className="rounded-md border border-brass bg-ink-raised px-3 py-2 text-sm italic text-parchment-2">{t('game.reconnecting')}</p>}
       {notice && (
-        <p className="flex items-center justify-between gap-2 rounded-xl bg-emerald-900/60 px-3 py-2 text-sm text-emerald-100">
+        <p className="flex items-center justify-between gap-2 rounded-md border border-rule bg-ink-raised px-3 py-2 text-sm text-parchment-2">
           <span>{t('game.reclaimed', { name: notice })}</span>
-          <button type="button" onClick={() => setNotice(null)} aria-label={t('common.cancel')}>
-            ✕
+          <button type="button" onClick={() => setNotice(null)} aria-label={t('game.close')} className="-m-2 p-2 text-muted">
+            <IconClose width={16} height={16} />
           </button>
         </p>
       )}
       <ErrorBanner code={notFound ? null : watchError} />
       <ErrorBanner code={actionError} onClose={() => setActionError(null)} />
       {content}
-      <Link to="/" className="self-start text-amber-400">
+      <Link to="/" className="flex min-h-11 items-center self-start text-muted">
         {t('game.home')}
       </Link>
       <NameSheet

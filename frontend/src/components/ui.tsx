@@ -141,22 +141,3 @@ export function useAction() {
   }, [])
   return { busy, error, setError, run }
 }
-
-const manaColors: Record<string, string> = {
-  W: 'bg-amber-100',
-  U: 'bg-sky-500',
-  B: 'bg-slate-950 ring-1 ring-slate-500',
-  R: 'bg-rose-600',
-  G: 'bg-emerald-600',
-}
-
-export function ColorIdentity({ colors }: { colors?: string }) {
-  if (!colors) return null
-  return (
-    <span className="inline-flex gap-1" aria-label={colors}>
-      {colors.split('').map((c) => (
-        <span key={c} className={`inline-block h-3 w-3 rounded-full ${manaColors[c] ?? 'bg-slate-400'}`} />
-      ))}
-    </span>
-  )
-}

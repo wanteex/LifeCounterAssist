@@ -180,4 +180,127 @@ public class TreacheryRulesTests
         var only = Assert.Single(s.Identities);
         Assert.Equal(TreacheryRole.Leader, only.Role);
     }
+
+    private static List<string> IdsOf(GameState s, TreacheryRole role) =>
+        s.Identities.Where(i => i.Role == role).Select(i => i.PlayerId).ToList();
+
+    private static void Down(GameState s, IEnumerable<string> ids)
+    {
+        foreach (var id in ids) s.FindPlayer(id)!.Life = 0;
+    }
+
+    [Fact]
+    public void Outcome_NobodyAlive_Nobody()
+    {
+        var s = Started(5);
+        Down(s, s.Players.Select(p => p.PlayerId));
+        var o = GameRules.EvaluateTreachery(s)!;
+        Assert.Null(o.Team);
+        Assert.Empty(o.Winners);
+    }
+
+    [Fact]
+    public void Outcome_LeaderSurvives_LeaderTeamWithDeadGuardian()
+    {
+        var s = Started(6);
+        Down(s, IdsOf(s, TreacheryRole.Assassin).Concat(IdsOf(s, TreacheryRole.Traitor)).Concat(IdsOf(s, TreacheryRole.Guardian)));
+        var o = GameRules.EvaluateTreachery(s)!;
+        Assert.Equal(TreacheryTeam.Leader, o.Team);
+        Assert.Equal(IdsOf(s, TreacheryRole.Leader).Concat(IdsOf(s, TreacheryRole.Guardian)).Order(), o.Winners.Order());
+    }
+
+    [Fact]
+    public void Outcome_LeaderDead_AssassinAlive_Assassins()
+    {
+        var s = Started(6);
+        Down(s, IdsOf(s, TreacheryRole.Leader).Concat(IdsOf(s, TreacheryRole.Assassin).Take(2)));
+        var o = GameRules.EvaluateTreachery(s)!;
+        Assert.Equal(TreacheryTeam.Assassins, o.Team);
+        Assert.Equal(IdsOf(s, TreacheryRole.Assassin).Order(), o.Winners.Order());
+    }
+
+    [Fact]
+    public void Outcome_LastTraitor_Wins()
+    {
+        var s = Started(8);
+        var traitor = IdsOf(s, TreacheryRole.Traitor)[0];
+        Down(s, s.Players.Select(p => p.PlayerId).Where(id => id != traitor));
+        var o = GameRules.EvaluateTreachery(s)!;
+        Assert.Equal(TreacheryTeam.Traitor, o.Team);
+        Assert.Equal([traitor], o.Winners);
+    }
+
+    [Fact]
+    public void Outcome_OnlyGuardiansLeft_Nobody()
+    {
+        var s = Started(7);
+        Down(s, IdsOf(s, TreacheryRole.Leader).Concat(IdsOf(s, TreacheryRole.Assassin)).Concat(IdsOf(s, TreacheryRole.Traitor)));
+        var o = GameRules.EvaluateTreachery(s)!;
+        Assert.Null(o.Team);
+        Assert.Empty(o.Winners);
+    }
+
+    [Fact]
+    public void Outcome_LeaderAndTraitorAlive_Continues()
+    {
+        var s = Started(6);
+        Down(s, IdsOf(s, TreacheryRole.Assassin).Concat(IdsOf(s, TreacheryRole.Guardian)));
+        Assert.Null(GameRules.EvaluateTreachery(s));
+    }
+
+    [Fact]
+    public void Outcome_TwoTraitorsLeft_Continues()
+    {
+        var s = Started(8);
+        Down(s, s.Identities.Where(i => i.Role != TreacheryRole.Traitor).Select(i => i.PlayerId));
+        Assert.Null(GameRules.EvaluateTreachery(s));
+    }
+
+    [Fact]
+    public void Pending_TreacheryOutcome_StartsCountdown_ThenFinishes()
+    {
+        var s = Started(5);
+        var leader = IdsOf(s, TreacheryRole.Leader)[0];
+        GameRules.AdjustLife(s, "p1", leader, -40, Now);
+        Assert.Equal(Now + GameRules.FinishCountdown, s.PendingFinishAt);
+        Assert.True(GameRules.CompletePendingFinish(s, Now + GameRules.FinishCountdown));
+        Assert.Equal(GameStatus.Finished, s.Status);
+        Assert.Equal(TreacheryTeam.Assassins, s.WinningTeam);
+        Assert.Equal(IdsOf(s, TreacheryRole.Assassin).Order(), s.WinnerPlayerIds.Order());
+        Assert.All(s.Identities, i => Assert.True(i.Revealed));
+    }
+
+    [Fact]
+    public void Pending_RevivedLeader_ClearsCountdown()
+    {
+        var s = Started(5);
+        var leader = IdsOf(s, TreacheryRole.Leader)[0];
+        GameRules.AdjustLife(s, "p1", leader, -40, Now);
+        GameRules.AdjustLife(s, "p1", leader, 5, Now);
+        Assert.Null(s.PendingFinishAt);
+        Assert.Null(s.PendingOutcome);
+    }
+
+    [Fact]
+    public void Pending_Cancelled_DoesNotRestartForSameOutcome()
+    {
+        var s = Started(5);
+        var leader = IdsOf(s, TreacheryRole.Leader)[0];
+        GameRules.AdjustLife(s, "p1", leader, -40, Now);
+        GameRules.CancelPendingFinish(s, "p1", Now);
+        Assert.Null(s.PendingFinishAt);
+        GameRules.AdjustPoison(s, "p1", leader, 1, Now);
+        Assert.Null(s.PendingFinishAt);
+    }
+
+    [Fact]
+    public void NotTreachery_LastStanding_Unchanged()
+    {
+        var s = GameRules.Create("g", "p1", "Alice", 40, Now);
+        GameRules.Join(s, "p2", "Bob", Now);
+        GameRules.Start(s, "p1", Now);
+        GameRules.AdjustLife(s, "p1", "p2", -40, Now);
+        Assert.Equal("p1", s.PendingWinnerPlayerId);
+        Assert.Null(s.PendingOutcome);
+    }
 }

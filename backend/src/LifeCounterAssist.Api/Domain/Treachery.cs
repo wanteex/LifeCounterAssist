@@ -72,3 +72,15 @@ public static class TreacheryCatalog
     /// <returns>Card identifiers.</returns>
     public static IReadOnlyList<int> CardIds(TreacheryRole role) => Ids[role];
 }
+
+/// <summary>How a Treachery game ends.</summary>
+/// <param name="Team">Winning side, or <see langword="null"/> when nobody wins.</param>
+/// <param name="Winners">Every player of the winning side, eliminated ones included.</param>
+public sealed record TreacheryOutcome(TreacheryTeam? Team, IReadOnlyList<string> Winners)
+{
+    /// <summary>Compares by team and winner set.</summary>
+    /// <param name="other">Other outcome.</param>
+    /// <returns><see langword="true"/> when both describe the same result.</returns>
+    public bool SameAs(TreacheryOutcome? other) =>
+        other is not null && Team == other.Team && Winners.Order().SequenceEqual(other.Winners.Order());
+}

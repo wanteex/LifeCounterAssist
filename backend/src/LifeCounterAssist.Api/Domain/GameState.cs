@@ -111,6 +111,18 @@ public sealed class GameState
     /// <summary>Gets or sets the winner, if any.</summary>
     public string? WinnerPlayerId { get; set; }
 
+    /// <summary>Gets or sets the winning Treachery side once finished, if any.</summary>
+    public TreacheryTeam? WinningTeam { get; set; }
+
+    /// <summary>Gets or sets every winner of a finished Treachery game.</summary>
+    public List<string> WinnerPlayerIds { get; set; } = [];
+
+    /// <summary>Gets or sets the Treachery result while the finish countdown runs.</summary>
+    public TreacheryOutcome? PendingOutcome { get; set; }
+
+    /// <summary>Gets or sets the Treachery result whose countdown was cancelled; it does not restart.</summary>
+    public TreacheryOutcome? SuppressedOutcome { get; set; }
+
     /// <summary>Gets or sets the last player standing while the finish countdown runs.</summary>
     public string? PendingWinnerPlayerId { get; set; }
 

@@ -78,4 +78,45 @@ public static partial class GameRules
     {
         foreach (var identity in state.Identities) identity.Revealed = true;
     }
+
+    /// <summary>Works out whether a Treachery game is decided.</summary>
+    /// <param name="state">Game state.</param>
+    /// <returns>The outcome, or <see langword="null"/> while the game goes on.</returns>
+    public static TreacheryOutcome? EvaluateTreachery(GameState state)
+    {
+        List<string> Of(TreacheryRole role) => state.Identities.Where(i => i.Role == role).Select(i => i.PlayerId).ToList();
+        bool Alive(string id) => state.FindPlayer(id) is { IsEliminated: false };
+
+        var alive = state.Identities.Where(i => Alive(i.PlayerId)).ToList();
+        var nobody = new TreacheryOutcome(null, []);
+        if (alive.Count == 0) return nobody;
+
+        var leaderAlive = alive.Any(i => i.Role == TreacheryRole.Leader);
+        var assassinsAlive = alive.Any(i => i.Role == TreacheryRole.Assassin);
+        var traitorsAlive = alive.Any(i => i.Role == TreacheryRole.Traitor);
+
+        if (leaderAlive && !assassinsAlive && !traitorsAlive)
+            return new TreacheryOutcome(TreacheryTeam.Leader, [.. Of(TreacheryRole.Leader), .. Of(TreacheryRole.Guardian)]);
+        if (!leaderAlive && assassinsAlive) return new TreacheryOutcome(TreacheryTeam.Assassins, Of(TreacheryRole.Assassin));
+        if (alive.Count == 1 && alive[0].Role == TreacheryRole.Traitor)
+            return new TreacheryOutcome(TreacheryTeam.Traitor, [alive[0].PlayerId]);
+        if (!leaderAlive && !traitorsAlive) return nobody;
+        return null;
+    }
+
+    private static void RefreshPendingOutcome(GameState state, DateTimeOffset now)
+    {
+        var outcome = EvaluateTreachery(state);
+        if (outcome is not null)
+        {
+            if (outcome.SameAs(state.SuppressedOutcome) || outcome.SameAs(state.PendingOutcome)) return;
+            state.PendingOutcome = outcome;
+            state.PendingFinishAt = now + FinishCountdown;
+        }
+        else
+        {
+            ClearPending(state);
+            state.SuppressedOutcome = null;
+        }
+    }
 }

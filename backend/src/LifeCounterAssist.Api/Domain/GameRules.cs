@@ -328,9 +328,10 @@ public static partial class GameRules
     public static void CancelPendingFinish(GameState state, string actor, DateTimeOffset now)
     {
         EnsureInProgress(state);
-        if (state.PendingWinnerPlayerId is null) return;
+        if (state.PendingWinnerPlayerId is null && state.PendingOutcome is null) return;
 
         state.SuppressedWinnerPlayerId = state.PendingWinnerPlayerId;
+        state.SuppressedOutcome = state.PendingOutcome;
         ClearPending(state);
         AddLog(state, new GameLogEntry(now, actor, "finish_cancelled"), now);
     }
@@ -362,6 +363,12 @@ public static partial class GameRules
             return false;
 
         var winner = state.PendingWinnerPlayerId;
+        if (state.PendingOutcome is { } outcome)
+        {
+            state.WinningTeam = outcome.Team;
+            state.WinnerPlayerIds = [.. outcome.Winners];
+        }
+
         state.Status = GameStatus.Finished;
         state.WinnerPlayerId = winner;
         state.FinishedAt = now;
@@ -381,6 +388,12 @@ public static partial class GameRules
 
     private static void RefreshPendingWinner(GameState state, DateTimeOffset now)
     {
+        if (state.Treachery is not null && state.Identities.Count > 0)
+        {
+            RefreshPendingOutcome(state, now);
+            return;
+        }
+
         var alive = state.Players.Where(p => !p.IsEliminated).ToList();
         if (alive.Count == 1)
         {
@@ -399,6 +412,7 @@ public static partial class GameRules
     private static void ClearPending(GameState state)
     {
         state.PendingWinnerPlayerId = null;
+        state.PendingOutcome = null;
         state.PendingFinishAt = null;
     }
 

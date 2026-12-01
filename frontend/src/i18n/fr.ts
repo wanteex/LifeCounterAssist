@@ -112,6 +112,7 @@ const fr: Translation = {
     artist: 'ill. {{artist}}',
   },
   turn: {
+    timeUp: 'Temps écoulé !',
     of: 'Au tour de {{name}}',
     yours: 'À toi',
     round: 'Tour {{n}}',

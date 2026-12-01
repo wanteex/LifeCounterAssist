@@ -41,8 +41,20 @@ export function TurnBar({
   return (
     <section
       role="status"
-      className={`flex flex-col gap-3 rounded-md border bg-ink-raised px-4 py-4 ${late ? 'animate-pulse border-ember' : mine ? 'border-brass' : 'border-rule'}`}
+      className={`relative flex flex-col gap-3 rounded-md px-4 py-4 ${
+        overtime ? (mine ? 'border-2 border-ember bg-ember/20' : 'border border-ember bg-ink-raised') : mine ? 'border border-brass bg-ink-raised' : 'border border-rule bg-ink-raised'
+      }`}
     >
+      {/* Only the frame pulses while the overtime runs: the buttons stay readable. */}
+      {late && <span aria-hidden className="pointer-events-none absolute -inset-px animate-pulse rounded-md shadow-[0_0_0_4px_rgba(208,87,60,0.55)]" />}
+      {overtime && (
+        <p
+          data-testid="times-up"
+          className={`rounded bg-ember text-center font-display font-black uppercase text-ink ${mine ? 'py-2 text-[30px] tracking-wide' : 'py-1 text-base tracking-[0.14em]'}`}
+        >
+          {t('turn.timeUp')}
+        </p>
+      )}
       <div className="flex items-baseline justify-between gap-2">
         <span className={`truncate font-display text-[22px] font-bold ${mine ? 'text-brass' : ''}`}>
           {mine ? t('game.yourTurnName', { name: active?.displayName ?? '' }) : t('turn.of', { name: active?.displayName ?? '' })}
@@ -110,6 +122,8 @@ function useOvertimeBeep(on: boolean) {
         osc.start()
         osc.stop(ctx.currentTime + 0.3)
         osc.onended = () => void ctx.close()
+        // Phones that support it (Android) buzz too; iOS ignores it.
+        navigator.vibrate?.([300, 150, 300])
       } catch {
         // Audio unavailable: the red pulse still shows.
       }

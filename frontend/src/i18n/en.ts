@@ -124,7 +124,7 @@ const en = {
     skipping: 'Passing to the next player…',
     penalty: '−{{n}} life',
   },
-  screen: { scan: 'Scan to play', lobbyOf: "{{name}}'s game · {{life}} life", finished: 'Game over', watch: 'Scan to watch' },
+  screen: { timeUp: "Time's up", judging: 'The cat is judging', scan: 'Scan to play', lobbyOf: "{{name}}'s game · {{life}} life", finished: 'Game over', watch: 'Scan to watch' },
   errors: {
     invalid_name: 'Invalid name (1 to 20 characters).',
     invalid_seat: 'Invalid seat.',

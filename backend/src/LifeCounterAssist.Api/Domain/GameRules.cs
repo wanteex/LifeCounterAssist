@@ -76,9 +76,10 @@ public static partial class GameRules
     /// <param name="blitz">Blitz options; defaults apply when <see langword="null"/>, ignored in normal mode.</param>
     public static GameState Create(
         string id, string hostPlayerId, string hostName, int startingLife, DateTimeOffset now,
-        CommanderInfo? commander = null, GameMode mode = GameMode.Normal, BlitzSettings? blitz = null)
+        CommanderInfo? commander = null, GameMode mode = GameMode.Normal, BlitzSettings? blitz = null,
+        TreacherySettings? treachery = null)
     {
-        if (!AllowedStartingLife.Contains(startingLife)) throw new DomainException("invalid_starting_life");
+        ValidateStartingLife(startingLife);
         var name = NormalizeName(hostName);
         var hostCommander = NormalizeCommander(commander);
         var settings = NormalizeBlitz(mode, blitz);
@@ -90,12 +91,40 @@ public static partial class GameRules
             StartingLife = startingLife,
             Mode = mode,
             Blitz = settings,
+            Treachery = treachery,
             CreatedAt = now,
             LastActivityAt = now,
             Players = [new PlayerState { PlayerId = hostPlayerId, DisplayName = name, Life = startingLife, Commander = hostCommander }],
         };
         AddLog(state, new GameLogEntry(now, hostPlayerId, "created"), now);
         return state;
+    }
+
+    /// <summary>Changes the game settings (host only, lobby only); seated players take the new starting life.</summary>
+    /// <param name="state">Game state.</param>
+    /// <param name="actor">Player performing the change.</param>
+    /// <param name="settings">New settings.</param>
+    /// <param name="now">Current time.</param>
+    /// <exception cref="ForbiddenException">Thrown when the actor is not the host.</exception>
+    /// <exception cref="DomainException">Thrown when the game has started or the settings are invalid.</exception>
+    public static void UpdateSettings(GameState state, string actor, GameSettings settings, DateTimeOffset now)
+    {
+        if (actor != state.HostPlayerId) throw new ForbiddenException("host_only");
+        if (state.Status != GameStatus.Lobby) throw new DomainException("game_already_started");
+        ValidateStartingLife(settings.StartingLife);
+        var blitz = NormalizeBlitz(settings.Mode, settings.Blitz);
+
+        state.StartingLife = settings.StartingLife;
+        state.Mode = settings.Mode;
+        state.Blitz = blitz;
+        state.Treachery = settings.Treachery;
+        foreach (var p in state.Players) p.Life = settings.StartingLife;
+        AddLog(state, new GameLogEntry(now, actor, "settings"), now);
+    }
+
+    private static void ValidateStartingLife(int startingLife)
+    {
+        if (!AllowedStartingLife.Contains(startingLife)) throw new DomainException("invalid_starting_life");
     }
 
     /// <summary>Seats a player, or hands back the existing seat when the name is already taken.</summary>

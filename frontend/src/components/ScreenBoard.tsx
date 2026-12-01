@@ -19,6 +19,15 @@ export function tableLayout(count: number): { cols: number; rows: number; cells:
   return { cols, rows: 2, cells }
 }
 
+const JUDGES = Array.from({ length: 7 }, (_, i) => `/judge-${i + 1}.webp`)
+
+/** Judging cat for one overtime: random-looking but fixed for a player's turn, the same on every screen. */
+export function judgeFor(playerId: string, round: number): string {
+  let h = round
+  for (const ch of playerId) h = (h * 31 + ch.charCodeAt(0)) | 0
+  return JUDGES[Math.abs(h) % JUDGES.length]
+}
+
 /** Full-screen live board for the room display: no scrolling, no interaction. */
 export function ScreenBoard({ game }: { game: GameState }) {
   const { cols, rows, cells } = tableLayout(game.players.length)
@@ -28,6 +37,8 @@ export function ScreenBoard({ game }: { game: GameState }) {
   const turn = game.turn
   const { t } = useTranslation()
   const turnState = turn?.skipAt ? t('turn.skipping') : turn?.paused ? t('turn.paused') : turn?.combat ? t('turn.inCombat') : null
+  // Blitz overtime: the late player's tile takes the whole screen until their turn ends.
+  const judged = clock?.overtime ? game.players.find((p) => p.playerId === turn?.activePlayerId) : undefined
 
   return (
     <div className="flex h-dvh flex-col gap-4 px-6 pt-5 pb-6">
@@ -44,25 +55,89 @@ export function ScreenBoard({ game }: { game: GameState }) {
           <span aria-hidden className="h-px flex-1 bg-rule-soft" />
         </header>
       )}
-      <div
-        className="grid min-h-0 flex-1 gap-4"
-        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
-      >
-        {game.players.map((p, i) => (
-          <Tile
-            key={p.playerId}
-            player={p}
-            recent={recent[p.playerId]}
-            names={names}
-            cell={cells[i]}
-            clock={turn?.activePlayerId === p.playerId ? clock : null}
-            limitSeconds={turn?.limitSeconds ?? null}
-            turnState={turnState}
-            isHost={p.playerId === game.hostPlayerId}
-          />
-        ))}
-      </div>
+      {judged && clock && turn ? (
+        <Judged game={game} player={judged} recent={recent} clock={clock} turnState={turnState} judge={judgeFor(judged.playerId, turn.round)} />
+      ) : (
+        <div
+          className="grid min-h-0 flex-1 gap-4"
+          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
+        >
+          {game.players.map((p, i) => (
+            <Tile
+              key={p.playerId}
+              player={p}
+              recent={recent[p.playerId]}
+              names={names}
+              cell={cells[i]}
+              clock={turn?.activePlayerId === p.playerId ? clock : null}
+              limitSeconds={turn?.limitSeconds ?? null}
+              turnState={turnState}
+              isHost={p.playerId === game.hostPlayerId}
+            />
+          ))}
+        </div>
+      )}
     </div>
+  )
+}
+
+/** The late player in large, the overtime running, a cat judging; the others' life in a strip below. */
+function Judged({
+  game,
+  player,
+  recent,
+  clock,
+  turnState,
+  judge,
+}: {
+  game: GameState
+  player: PlayerState
+  recent: Record<string, number>
+  clock: TurnClock
+  turnState: string | null
+  judge: string
+}) {
+  const { t } = useTranslation()
+  const others = game.players.filter((p) => p.playerId !== player.playerId)
+  const delta = recent[player.playerId]
+  return (
+    <>
+      <section
+        data-testid="judged"
+        className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-2 overflow-hidden rounded-md border-[3px] border-ember bg-ink-raised"
+      >
+        {/* Only the frame pulses while the overtime runs, the text stays readable. */}
+        <span
+          aria-hidden
+          className={`pointer-events-none absolute inset-0 z-10 rounded-md shadow-[inset_0_0_0_6px_rgba(208,87,60,0.35)] ${clock.frozen ? 'opacity-0' : 'animate-pulse'}`}
+        />
+        <CommanderBackdrop commander={player.commander} tone="brown" credit="text-[clamp(0.7rem,1.6vh,1rem)]" />
+        <p className="relative text-[clamp(1rem,3vh,2rem)] uppercase tracking-[0.2em] text-ember">{t('screen.timeUp')}</p>
+        <p className="relative max-w-full truncate px-6 font-display text-[clamp(2.5rem,9vh,6rem)] font-black drop-shadow">{player.displayName}</p>
+        <p className="relative font-display text-[clamp(5rem,26vh,18rem)] leading-[0.9] font-black text-ember drop-shadow-lg">{clockText(clock)}</p>
+        <p className="relative flex items-baseline gap-4 font-display text-[clamp(1.5rem,5vh,3.5rem)] text-parchment-2">
+          <span>
+            <span className="font-black text-parchment">{player.life}</span> {t('game.life')}
+          </span>
+          {delta ? <span className={`font-black ${delta > 0 ? 'text-parchment' : 'text-ember'}`}>{delta > 0 ? `+${delta}` : delta}</span> : null}
+          {turnState && <span className="text-[0.7em] italic">{turnState}</span>}
+        </p>
+        <img src={judge} alt={t('screen.judging')} data-testid="judge" className="absolute bottom-4 left-4 h-[24vh] w-auto drop-shadow-2xl" />
+      </section>
+      <ul className="flex shrink-0 flex-wrap justify-center gap-x-10 gap-y-2 font-display text-[clamp(1.25rem,4vh,2.5rem)]">
+        {others.map((p) => {
+          const d = recent[p.playerId]
+          const out = p.isEliminated || p.conceded
+          return (
+            <li key={p.playerId} className={`flex items-baseline gap-3 ${out ? 'text-faint line-through' : ''}`}>
+              <span className="text-parchment-2">{p.displayName}</span>
+              <span className="font-black">{p.life}</span>
+              {d ? <span className={`text-[0.7em] font-black ${d > 0 ? 'text-parchment' : 'text-ember'}`}>{d > 0 ? `+${d}` : d}</span> : null}
+            </li>
+          )
+        })}
+      </ul>
+    </>
   )
 }
 

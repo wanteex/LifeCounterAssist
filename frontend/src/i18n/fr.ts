@@ -125,7 +125,7 @@ const fr: Translation = {
     skipping: 'Passage au joueur suivant…',
     penalty: '−{{n}} PV',
   },
-  screen: { scan: 'Scanne pour jouer', lobbyOf: 'Partie de {{name}} · {{life}} PV', finished: 'Partie terminée', watch: 'Scanne pour regarder' },
+  screen: { timeUp: 'Temps écoulé', judging: 'Le chat juge', scan: 'Scanne pour jouer', lobbyOf: 'Partie de {{name}} · {{life}} PV', finished: 'Partie terminée', watch: 'Scanne pour regarder' },
   errors: {
     invalid_name: 'Pseudo invalide (1 à 20 caractères).',
     invalid_seat: 'Place invalide.',

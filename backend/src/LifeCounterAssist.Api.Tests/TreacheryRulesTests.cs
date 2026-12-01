@@ -102,4 +102,82 @@ public class TreacheryRulesTests
         GameRules.Start(s, "p1", Now, new Random(1));
         Assert.Empty(s.Identities);
     }
+
+    private static string IdOf(GameState s, TreacheryRole role) => s.Identities.First(i => i.Role == role).PlayerId;
+
+    [Fact]
+    public void Elimination_RevealsIdentity()
+    {
+        var s = Started(5);
+        var assassin = IdOf(s, TreacheryRole.Assassin);
+        GameRules.AdjustLife(s, "p1", assassin, -40, Now);
+        Assert.True(s.Identities.Single(i => i.PlayerId == assassin).Revealed);
+        Assert.False(s.Identities.Single(i => i.Role == TreacheryRole.Traitor).Revealed);
+    }
+
+    [Fact]
+    public void Revive_KeepsRevealed()
+    {
+        var s = Started(5);
+        var assassin = IdOf(s, TreacheryRole.Assassin);
+        GameRules.AdjustLife(s, "p1", assassin, -40, Now);
+        GameRules.AdjustLife(s, "p1", assassin, 5, Now);
+        Assert.True(s.Identities.Single(i => i.PlayerId == assassin).Revealed);
+    }
+
+    [Fact]
+    public void Concede_RevealsIdentity()
+    {
+        var s = Started(5);
+        var traitor = IdOf(s, TreacheryRole.Traitor);
+        GameRules.ToggleConcede(s, traitor, traitor, Now);
+        Assert.True(s.Identities.Single(i => i.PlayerId == traitor).Revealed);
+    }
+
+    [Fact]
+    public void RevealIdentity_WithPowers_Reveals()
+    {
+        var s = Started(5);
+        var traitor = IdOf(s, TreacheryRole.Traitor);
+        var v = s.Version;
+        GameRules.RevealIdentity(s, traitor, Now);
+        Assert.True(s.Identities.Single(i => i.PlayerId == traitor).Revealed);
+        Assert.True(s.Version > v);
+    }
+
+    [Fact]
+    public void RevealIdentity_WithoutPowers_Throws()
+    {
+        var s = Started(5, withPowers: false);
+        var ex = Assert.Throws<DomainException>(() => GameRules.RevealIdentity(s, IdOf(s, TreacheryRole.Traitor), Now));
+        Assert.Equal("powers_only", ex.Code);
+    }
+
+    [Fact]
+    public void RevealIdentity_NotTreachery_Throws()
+    {
+        var s = GameRules.Create("g", "p1", "Alice", 40, Now);
+        GameRules.Join(s, "p2", "Bob", Now);
+        GameRules.Start(s, "p1", Now);
+        var ex = Assert.Throws<DomainException>(() => GameRules.RevealIdentity(s, "p2", Now));
+        Assert.Equal("treachery_only", ex.Code);
+    }
+
+    [Fact]
+    public void Finish_Treachery_RevealsAll_NoWinner()
+    {
+        var s = Started(6);
+        GameRules.Finish(s, "p1", Now);
+        Assert.All(s.Identities, i => Assert.True(i.Revealed));
+        Assert.Null(s.WinnerPlayerId);
+    }
+
+    [Fact]
+    public void Redact_RemovesHiddenIdentities()
+    {
+        var s = Started(6);
+        GameRules.Redact(s);
+        var only = Assert.Single(s.Identities);
+        Assert.Equal(TreacheryRole.Leader, only.Role);
+    }
 }

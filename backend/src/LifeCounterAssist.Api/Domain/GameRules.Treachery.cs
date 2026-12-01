@@ -45,4 +45,37 @@ public static partial class GameRules
         }).ToList();
         state.FirstPlayerId = state.Identities.Single(i => i.Role == TreacheryRole.Leader).PlayerId;
     }
+
+    /// <summary>Removes the identities nobody else may see; applied to every state sent to clients.</summary>
+    /// <param name="copy">A copy of the state, never the stored one.</param>
+    public static void Redact(GameState copy) => copy.Identities.RemoveAll(i => !i.Revealed);
+
+    /// <summary>Turns the actor's identity card face up (Treachery with powers).</summary>
+    /// <param name="state">Game state.</param>
+    /// <param name="actor">Player revealing their own identity.</param>
+    /// <param name="now">Current time.</param>
+    /// <exception cref="DomainException">Thrown outside a Treachery game with powers in progress.</exception>
+    public static void RevealIdentity(GameState state, string actor, DateTimeOffset now)
+    {
+        if (state.Treachery is null) throw new DomainException("treachery_only");
+        if (!state.Treachery.WithPowers) throw new DomainException("powers_only");
+        EnsureInProgress(state);
+        var identity = state.Identities.FirstOrDefault(i => i.PlayerId == actor) ?? throw new DomainException("player_not_found");
+        if (identity.Revealed) return;
+        identity.Revealed = true;
+        AddLog(state, new GameLogEntry(now, actor, "identity_revealed"), now);
+    }
+
+    // An eliminated player's identity is turned face up and stays so, even if a correction revives them.
+    private static void RevealEliminated(GameState state)
+    {
+        foreach (var identity in state.Identities)
+            if (!identity.Revealed && state.FindPlayer(identity.PlayerId) is { IsEliminated: true })
+                identity.Revealed = true;
+    }
+
+    private static void RevealAll(GameState state)
+    {
+        foreach (var identity in state.Identities) identity.Revealed = true;
+    }
 }

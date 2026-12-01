@@ -346,6 +346,7 @@ public static partial class GameRules
         state.Status = GameStatus.Finished;
         state.FinishedAt = now;
         state.WinnerPlayerId = null;
+        RevealAll(state);
         ClearPending(state);
         SyncTurn(state, now);
         AddLog(state, new GameLogEntry(now, actor, "finished"), now);
@@ -364,6 +365,7 @@ public static partial class GameRules
         state.Status = GameStatus.Finished;
         state.WinnerPlayerId = winner;
         state.FinishedAt = now;
+        RevealAll(state);
         ClearPending(state);
         SyncTurn(state, now);
         AddLog(state, new GameLogEntry(now, winner ?? "", "finished"), now);
@@ -372,6 +374,7 @@ public static partial class GameRules
 
     private static void RefreshPendingFinish(GameState state, DateTimeOffset now)
     {
+        RevealEliminated(state);
         RefreshPendingWinner(state, now);
         SyncTurn(state, now);
     }

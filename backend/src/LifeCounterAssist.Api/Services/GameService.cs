@@ -70,7 +70,7 @@ public sealed class GameService(IGameNotifier notifier, TimeProvider clock, ILog
         _locks[gameId] = new SemaphoreSlim(1, 1);
         _games[gameId] = state;
         await BroadcastAsync(state, ct);
-        return new SeatDto(Clone(state), playerId, token);
+        return new SeatDto(PublicCopy(state), playerId, token);
     }
 
     /// <summary>Seats a player, or reclaims the seat of the same name with a fresh token.</summary>
@@ -100,7 +100,7 @@ public sealed class GameService(IGameNotifier notifier, TimeProvider clock, ILog
             _games[gameId] = copy;
             // A plain reclaim does not change the state; a reclaim with a different commander does.
             if (!reclaimed || commanderChanged) await BroadcastAsync(copy, ct);
-            return new SeatDto(Clone(copy), player.PlayerId, token, reclaimed);
+            return new SeatDto(PublicCopy(copy), player.PlayerId, token, reclaimed);
         }
         finally { gate.Release(); }
     }
@@ -109,7 +109,29 @@ public sealed class GameService(IGameNotifier notifier, TimeProvider clock, ILog
     /// <param name="gameId">Game identifier.</param>
     /// <returns>A copy of the game state.</returns>
     /// <exception cref="NotFoundException">Thrown when the game does not exist.</exception>
-    public GameState Get(string gameId) => Clone(GetOrThrow(gameId));
+    public GameState Get(string gameId) => PublicCopy(GetOrThrow(gameId));
+
+    /// <summary>Gets the caller's own Treachery identity.</summary>
+    /// <param name="gameId">Game identifier.</param>
+    /// <param name="seatToken">Caller's seat token.</param>
+    /// <returns>A copy of the identity, or <see langword="null"/> when the game has none for this seat.</returns>
+    /// <exception cref="ForbiddenException">Thrown when the token is not a seat of this game.</exception>
+    public IdentityState? GetIdentity(string gameId, string seatToken)
+    {
+        var state = GetOrThrow(gameId);
+        string? playerId = null;
+        var seats = _seats[gameId];
+        lock (seats)
+        {
+            if (seatToken is not null) seats.TryGetValue(seatToken, out playerId);
+        }
+
+        if (playerId is null) throw new ForbiddenException("invalid_seat");
+        var identity = state.Identities.FirstOrDefault(i => i.PlayerId == playerId);
+        return identity is null
+            ? null
+            : new IdentityState { PlayerId = identity.PlayerId, Role = identity.Role, CardId = identity.CardId, Revealed = identity.Revealed };
+    }
 
     /// <summary>Lists lobby and in-progress games, most recent first.</summary>
     /// <returns>Game summaries.</returns>
@@ -138,7 +160,7 @@ public sealed class GameService(IGameNotifier notifier, TimeProvider clock, ILog
             ?? games.Where(g => g.Status == GameStatus.Finished && g.FinishedAt is { } f && now - f < FinishedDisplay)
                 .MaxBy(g => g.FinishedAt)
             ?? games.Where(g => g.Status == GameStatus.Lobby).MaxBy(g => g.CreatedAt);
-        return game is null ? null : Clone(game);
+        return game is null ? null : PublicCopy(game);
     }
 
     /// <summary>Applies an action on behalf of a seat owner.</summary>
@@ -180,7 +202,7 @@ public sealed class GameService(IGameNotifier notifier, TimeProvider clock, ILog
 
             _games[gameId] = copy;
             await BroadcastAsync(copy, ct);
-            return Clone(copy);
+            return PublicCopy(copy);
         }
         finally { gate.Release(); }
     }
@@ -236,9 +258,17 @@ public sealed class GameService(IGameNotifier notifier, TimeProvider clock, ILog
         || (g.Status is GameStatus.Finished or GameStatus.Cancelled
             && now - (g.FinishedAt ?? g.LastActivityAt) > FinishedRetention);
 
+    // Every state leaving the service goes through here: hidden Treachery identities never leave the server.
+    private GameState PublicCopy(GameState state)
+    {
+        var copy = Clone(state);
+        GameRules.Redact(copy);
+        return copy;
+    }
+
     private async Task BroadcastAsync(GameState state, CancellationToken ct)
     {
-        await NotifySafelyAsync(() => notifier.GameUpdatedAsync(Clone(state), ct), "game");
+        await NotifySafelyAsync(() => notifier.GameUpdatedAsync(PublicCopy(state), ct), "game");
         await _publishGate.WaitAsync(ct);
         try
         {

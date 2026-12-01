@@ -413,4 +413,57 @@ public class GameServiceTests
         await _service.TickAsync();
         Assert.Equal(before, _notifier.Updated.Count);
     }
+
+    private async Task<List<SeatDto>> TreacheryGameAsync(int players = 4)
+    {
+        var host = await _service.CreateAsync(new CreateGameRequest("Host"));
+        var seats = new List<SeatDto> { host };
+        for (var i = 1; i < players; i++) seats.Add(await _service.JoinAsync(host.Game.Id, new JoinGameRequest($"P{i}")));
+        await _service.ActAsync(host.Game.Id, host.SeatToken, (s, p) =>
+            GameRules.UpdateSettings(s, p, new GameSettings(40, GameMode.Normal, null, new TreacherySettings(true)), _clock.GetUtcNow()));
+        await _service.ActAsync(host.Game.Id, host.SeatToken, (s, p) => GameRules.Start(s, p, _clock.GetUtcNow(), new Random(1)));
+        return seats;
+    }
+
+    private static void AssertOnlyLeaderVisible(GameState? g)
+    {
+        Assert.NotNull(g);
+        var only = Assert.Single(g.Identities);
+        Assert.Equal(TreacheryRole.Leader, only.Role);
+        using var doc = JsonDocument.Parse(JsonSerializer.Serialize(g, JsonDefaults.Options));
+        var ids = doc.RootElement.GetProperty("identities").EnumerateArray().Select(e => e.GetProperty("playerId").GetString()).ToList();
+        Assert.Equal([only.PlayerId], ids);
+    }
+
+    [Fact]
+    public async Task Treachery_NoHiddenIdentityLeaves()
+    {
+        var seats = await TreacheryGameAsync();
+        var id = seats[0].Game.Id;
+        AssertOnlyLeaderVisible(_notifier.Updated[^1]);
+        AssertOnlyLeaderVisible(_notifier.Screens[^1]);
+        AssertOnlyLeaderVisible(_service.Get(id));
+        AssertOnlyLeaderVisible(_service.GetFeatured());
+        var acted = await _service.ActAsync(id, seats[1].SeatToken, (s, p) => GameRules.AdjustPoison(s, p, p, 1, _clock.GetUtcNow()));
+        AssertOnlyLeaderVisible(acted);
+        var reclaimed = await _service.JoinAsync(id, new JoinGameRequest("Host"));
+        AssertOnlyLeaderVisible(reclaimed.Game);
+    }
+
+    [Fact]
+    public async Task GetIdentity_ReturnsOwnIdentityOnly()
+    {
+        var seats = await TreacheryGameAsync();
+        foreach (var seat in seats)
+            Assert.Equal(seat.PlayerId, _service.GetIdentity(seat.Game.Id, seat.SeatToken)!.PlayerId);
+        var ex = Assert.Throws<ForbiddenException>(() => _service.GetIdentity(seats[0].Game.Id, "bogus"));
+        Assert.Equal("invalid_seat", ex.Code);
+    }
+
+    [Fact]
+    public async Task GetIdentity_NotTreachery_Null()
+    {
+        var seat = await StartedGameAsync();
+        Assert.Null(_service.GetIdentity(seat.Game.Id, seat.SeatToken));
+    }
 }

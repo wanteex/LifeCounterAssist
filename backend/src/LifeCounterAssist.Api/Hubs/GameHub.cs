@@ -47,7 +47,7 @@ public sealed class GameHub(GameService games, TimeProvider clock) : Hub
     /// <param name="seatToken">Caller's seat token.</param>
     /// <returns>A task.</returns>
     public Task StartGame(string gameId, string seatToken) =>
-        games.ActAsync(gameId, seatToken, (s, p) => GameRules.Start(s, p, clock.GetUtcNow()));
+        games.ActAsync(gameId, seatToken, (s, p) => GameRules.Start(s, p, clock.GetUtcNow(), Random.Shared));
 
     /// <summary>Changes the game settings (host only, lobby only).</summary>
     /// <param name="gameId">Game identifier.</param>

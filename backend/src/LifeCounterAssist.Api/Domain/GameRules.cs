@@ -223,11 +223,13 @@ public static partial class GameRules
     /// <param name="now">Current time.</param>
     /// <exception cref="ForbiddenException">Thrown when the actor is not the host.</exception>
     /// <exception cref="DomainException">Thrown when not enough players are seated.</exception>
-    public static void Start(GameState state, string actorPlayerId, DateTimeOffset now)
+    /// <param name="random">Random source for the Treachery deal; <see cref="Random.Shared"/> when omitted.</param>
+    public static void Start(GameState state, string actorPlayerId, DateTimeOffset now, Random? random = null)
     {
         if (actorPlayerId != state.HostPlayerId) throw new ForbiddenException("host_only");
         if (state.Status != GameStatus.Lobby) throw new DomainException("game_already_started");
         if (state.Players.Count < MinPlayers) throw new DomainException("not_enough_players");
+        if (state.Treachery is not null) DealIdentities(state, random ?? Random.Shared);
 
         state.Status = GameStatus.InProgress;
         state.StartedAt = now;

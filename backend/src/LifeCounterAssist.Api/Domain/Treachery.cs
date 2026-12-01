@@ -10,3 +10,65 @@ public sealed record TreacherySettings(bool WithPowers);
 /// <param name="Blitz">Blitz options; defaults apply when <see langword="null"/>, ignored in normal mode.</param>
 /// <param name="Treachery">Treachery options, or <see langword="null"/> without hidden roles.</param>
 public sealed record GameSettings(int StartingLife, GameMode Mode, BlitzSettings? Blitz, TreacherySettings? Treachery);
+
+/// <summary>Hidden role of a Treachery player.</summary>
+public enum TreacheryRole
+{
+    /// <summary>Known to all; wins with the Guardians once every Assassin and Traitor is out.</summary>
+    Leader,
+
+    /// <summary>Wins with the Leader.</summary>
+    Guardian,
+
+    /// <summary>Wins when the Leader is out while an Assassin is still in the game.</summary>
+    Assassin,
+
+    /// <summary>Alone; wins by being the last player standing.</summary>
+    Traitor,
+}
+
+/// <summary>A winning side of a Treachery game.</summary>
+public enum TreacheryTeam
+{
+    /// <summary>The Leader and the Guardians.</summary>
+    Leader,
+
+    /// <summary>The Assassins.</summary>
+    Assassins,
+
+    /// <summary>A single Traitor.</summary>
+    Traitor,
+}
+
+/// <summary>A player's Treachery identity. Hidden from everyone else until <see cref="Revealed"/>.</summary>
+public sealed class IdentityState
+{
+    /// <summary>Gets or sets the player holding the identity.</summary>
+    public required string PlayerId { get; set; }
+
+    /// <summary>Gets or sets the role.</summary>
+    public TreacheryRole Role { get; set; }
+
+    /// <summary>Gets or sets the identity card (mtgtreachery.net oracle id), or <see langword="null"/> without powers.</summary>
+    public int? CardId { get; set; }
+
+    /// <summary>Gets or sets a value indicating whether every player may see this identity.</summary>
+    public bool Revealed { get; set; }
+}
+
+/// <summary>Identity cards of the official Treachery set (TRD), by role.</summary>
+public static class TreacheryCatalog
+{
+    private static readonly Dictionary<TreacheryRole, int[]> Ids = new()
+    {
+        [TreacheryRole.Guardian] = [.. Enumerable.Range(1, 18)],
+        [TreacheryRole.Traitor] = [.. Enumerable.Range(19, 13)],
+        [TreacheryRole.Assassin] = [.. Enumerable.Range(32, 18)],
+        [TreacheryRole.Leader] = [.. Enumerable.Range(50, 13)],
+    };
+
+    /// <summary>Gets the card identifiers of a role.</summary>
+    /// <param name="role">The role.</param>
+    /// <returns>Card identifiers.</returns>
+    public static IReadOnlyList<int> CardIds(TreacheryRole role) => Ids[role];
+}

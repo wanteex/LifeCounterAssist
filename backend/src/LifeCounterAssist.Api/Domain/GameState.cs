@@ -123,6 +123,9 @@ public sealed class GameState
     /// <summary>Gets or sets the seated players, in seat order.</summary>
     public List<PlayerState> Players { get; set; } = [];
 
+    /// <summary>Gets or sets the Treachery identities. Only revealed ones may leave the server.</summary>
+    public List<IdentityState> Identities { get; set; } = [];
+
     /// <summary>Gets or sets the most recent actions, newest last.</summary>
     public List<GameLogEntry> Log { get; set; } = [];
 

@@ -111,6 +111,7 @@ const en = {
     artist: 'art {{artist}}',
   },
   turn: {
+    timeUp: "Time's up!",
     of: "{{name}}'s turn",
     yours: 'Your turn',
     round: 'Round {{n}}',

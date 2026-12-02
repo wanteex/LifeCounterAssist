@@ -9,11 +9,12 @@ import { NameSheet } from '../components/NameSheet'
 import type { CounterActions } from '../components/PlayerDetails'
 import { PlayerTile } from '../components/PlayerTile'
 import { TurnBar } from '../components/TurnBar'
+import { TreacheryRoster, useTreacheryHeadline } from '../components/TreacheryResult'
 import { IconClose } from '../components/Icons'
 import { Button, Card, ErrorBanner, Spinner } from '../components/ui'
 import { useGame } from '../hooks/useGame'
 import { usePendingDeltas, useRecentLifeChanges } from '../hooks/useOptimistic'
-import type { IdentityState, SeatDto } from '../api/types'
+import type { GameState, IdentityState, SeatDto } from '../api/types'
 import { clearSeat, getSeat, type Seat } from '../seats'
 
 export function GamePage() {
@@ -150,6 +151,16 @@ export function GamePage() {
         <p className="text-lg">{t('game.cancelled')}</p>
       </Card>
     )
+  } else if (game.status === 'Finished' && game.treachery) {
+    content = (
+      <div className="flex flex-col gap-4">
+        <TreacheryHeadline game={game} />
+        <TreacheryRoster game={game} />
+        <Button size="lg" onClick={() => navigate('/')}>
+          {t('game.home')}
+        </Button>
+      </div>
+    )
   } else if (game.status === 'Finished') {
     const winner = game.players.find((p) => p.playerId === game.winnerPlayerId)
     content = (
@@ -246,5 +257,17 @@ export function GamePage() {
         }}
       />
     </main>
+  )
+}
+
+function TreacheryHeadline({ game }: { game: GameState }) {
+  const head = useTreacheryHeadline(game)
+  return (
+    <div className="flex flex-col items-center gap-1 py-5 text-center" data-testid="treachery-finished">
+      <h1 className="font-display text-4xl font-black" style={{ color: head.color }}>
+        {head.title}
+      </h1>
+      {head.subtitle && <p className="font-display text-lg italic text-parchment-2">{head.subtitle}</p>}
+    </div>
   )
 }

@@ -176,6 +176,10 @@ const fr: Translation = {
   },
   turn: {
     timeUp: 'Temps écoulé !',
+    hurry: 'Presse-toi',
+    lastSeconds: 'Dernières secondes · {{n}}',
+    soundOn: 'Activer le son',
+    soundOff: 'Couper le son',
     of: 'Au tour de {{name}}',
     yours: 'À toi',
     round: 'Tour {{n}}',
@@ -189,7 +193,7 @@ const fr: Translation = {
     skipping: 'Passage au joueur suivant…',
     penalty: '−{{n}} PV',
   },
-  screen: { timeUp: 'Temps écoulé', judging: 'Le chat juge', scan: 'Scanne pour jouer', lobbyOf: 'Partie de {{name}} · {{life}} PV', finished: 'Partie terminée', watch: 'Scanne pour regarder' },
+  screen: { enableSound: '🔈 Activer le son', timeUp: 'Temps écoulé', judging: 'Le chat juge', scan: 'Scanne pour jouer', lobbyOf: 'Partie de {{name}} · {{life}} PV', finished: 'Partie terminée', watch: 'Scanne pour regarder' },
   errors: {
     treachery_needs_players: 'Il faut au moins 4 joueurs pour Treachery.',
     treachery_only: 'Réservé au mode Treachery.',

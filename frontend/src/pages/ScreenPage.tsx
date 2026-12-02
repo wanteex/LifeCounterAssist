@@ -4,6 +4,7 @@ import type { GameState } from '../api/types'
 import { ScreenBoard } from '../components/ScreenBoard'
 import { TreacheryRoster, useTreacheryHeadline } from '../components/TreacheryResult'
 import { useScreenFeed } from '../hooks/useScreenFeed'
+import { unlockAudio, useAudioUnlocked } from '../turnAlert'
 
 function Qr({ className, url = window.location.origin }: { className: string; url?: string }) {
   return (
@@ -29,6 +30,7 @@ function WatchQr({ gameId }: { gameId: string }) {
 export function ScreenPage() {
   const { t } = useTranslation()
   const { game, connected } = useScreenFeed()
+  const audioOn = useAudioUnlocked()
 
   return (
     <main className="h-dvh overflow-hidden bg-ink text-parchment">
@@ -36,6 +38,17 @@ export function ScreenPage() {
         <p className="fixed top-2 left-1/2 z-10 -translate-x-1/2 rounded-md border border-brass bg-ink-raised px-4 py-1 text-sm italic text-parchment-2">
           {t('game.reconnecting')}
         </p>
+      )}
+      {/* Browsers keep the room screen silent until someone touches it once. */}
+      {!audioOn && (
+        <button
+          type="button"
+          data-testid="screen-sound"
+          onClick={unlockAudio}
+          className="fixed top-3 left-3 z-20 flex min-h-11 items-center gap-2 rounded-md border border-brass bg-ink-raised px-3 text-sm text-parchment"
+        >
+          {t('screen.enableSound')}
+        </button>
       )}
       {game === null || game.status === 'Cancelled' ? (
         <Idle />

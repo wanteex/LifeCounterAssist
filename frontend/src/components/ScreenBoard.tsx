@@ -10,6 +10,7 @@ import { cardName } from './IdentityPeek'
 import { HiddenRoles } from './TreacheryResult'
 import { cardById } from '../treachery/cards'
 import { ROLE_COLOR } from '../treachery/roles'
+import { hurryStage, useAudioUnlocked, useHurrySounds, type HurryStage } from '../turnAlert'
 
 /**
  * Grid cell of each seat so the screen mirrors the table: the first half of the seats runs left to
@@ -41,6 +42,10 @@ export function ScreenBoard({ game }: { game: GameState }) {
   const turn = game.turn
   const { t } = useTranslation()
   const turnState = turn?.skipAt ? t('turn.skipping') : turn?.paused ? t('turn.paused') : turn?.combat ? t('turn.inCombat') : null
+  // End-of-turn alert: the active tile glows and the room screen plays the same sounds as the phone.
+  const stage: HurryStage = game.mode === 'Blitz' ? hurryStage(clock, turn?.limitSeconds) : 'idle'
+  const secondsLeft = clock?.remainingMs != null ? Math.ceil(clock.remainingMs / 1000) : null
+  useHurrySounds(stage, secondsLeft, useAudioUnlocked(), false)
   // Blitz overtime: the late player's tile takes the whole screen until their turn ends.
   const judged = clock?.overtime ? game.players.find((p) => p.playerId === turn?.activePlayerId) : undefined
 
@@ -76,6 +81,7 @@ export function ScreenBoard({ game }: { game: GameState }) {
               cell={cells[i]}
               clock={turn?.activePlayerId === p.playerId ? clock : null}
               limitSeconds={turn?.limitSeconds ?? null}
+              stage={turn?.activePlayerId === p.playerId ? stage : 'idle'}
               turnState={turnState}
               isHost={p.playerId === game.hostPlayerId}
               identity={game.identities?.find((i) => i.playerId === p.playerId)}
@@ -154,6 +160,7 @@ function Tile({
   cell,
   clock,
   limitSeconds,
+  stage,
   turnState,
   isHost,
   identity,
@@ -165,6 +172,7 @@ function Tile({
   /** Turn clock when this player is the active one. */
   clock: TurnClock | null
   limitSeconds: number | null
+  stage: HurryStage
   turnState: string | null
   isHost: boolean
   /** Revealed Treachery identity, if any. */
@@ -179,7 +187,9 @@ function Tile({
   const frame = clock
     ? overtime
       ? 'animate-pulse border-[3px] border-ember shadow-[0_0_0_6px_rgba(208,87,60,0.18)]'
-      : 'border-[3px] border-brass shadow-[0_0_0_6px_rgba(217,164,65,0.14)]'
+      : stage === 'final'
+        ? 'border-[3px] border-ember'
+        : 'border-[3px] border-brass shadow-[0_0_0_6px_rgba(217,164,65,0.14)]'
     : out
       ? 'border border-rule-faint'
       : 'border border-rule-soft'
@@ -191,6 +201,17 @@ function Tile({
       style={{ gridRow: cell.row, gridColumn: cell.col }}
     >
       <CommanderBackdrop commander={player.commander} tone={out ? 'grey' : 'brown'} credit="text-[clamp(0.7rem,1.6vh,1rem)]" />
+      {(stage === 'warn' || stage === 'final') && (
+        <span
+          aria-hidden
+          data-testid="screen-hurry"
+          data-stage={stage}
+          className={`pointer-events-none absolute inset-0 z-10 rounded-md ${
+            stage === 'warn' ? 'lca-breathe shadow-[inset_0_0_50px_8px_rgba(217,164,65,0.4)]' : 'lca-beat shadow-[inset_0_0_70px_16px_rgba(208,87,60,0.7)]'
+          }`}
+          key={stage === 'final' ? (clock?.remainingMs != null ? Math.ceil(clock.remainingMs / 1000) : 0) : 'warn'}
+        />
+      )}
       {identity && (
         <p
           className="relative max-w-full truncate text-[clamp(0.8rem,2vh,1.2rem)] tracking-[0.14em] uppercase drop-shadow"
@@ -220,13 +241,15 @@ function Tile({
       {clock && (
         <div className="relative flex w-[72%] items-center gap-4">
           <span
-            className={`font-display text-[clamp(1.5rem,5.5vh,3.5rem)] font-medium ${clock.frozen ? 'text-muted' : overtime ? 'text-ember' : ''}`}
+            className={`font-display text-[clamp(1.5rem,5.5vh,3.5rem)] ${
+              clock.frozen ? 'font-medium text-muted' : overtime || stage === 'final' ? 'font-black text-ember' : stage === 'warn' ? 'font-medium text-brass' : 'font-medium'
+            }`}
           >
             {clockText(clock)}
           </span>
           {left !== null && (
             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-rule-soft">
-              <span className={`block h-1.5 ${overtime ? 'bg-ember' : 'bg-brass'}`} style={{ width: `${overtime ? 100 : left * 100}%` }} />
+              <span className={`block h-1.5 ${overtime || stage === 'final' ? 'bg-ember' : 'bg-brass'}`} style={{ width: `${overtime ? 100 : left * 100}%` }} />
             </span>
           )}
           {turnState && <span className="text-[clamp(0.9rem,2.4vh,1.6rem)] italic text-parchment-2">{turnState}</span>}

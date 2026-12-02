@@ -1,6 +1,20 @@
 @import 'tailwindcss';
 
 /* Grimoire palette and type (docs/superpowers/specs/2026-11-30-grimoire-design.md). */
+@keyframes lca-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+@keyframes lca-beat {
+  0% { opacity: 1; }
+  70%, 100% { opacity: 0.25; }
+}
+.lca-breathe { animation: lca-breathe 1.6s ease-in-out infinite; }
+.lca-beat { animation: lca-beat 1s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .lca-breathe, .lca-beat { animation: none; }
+}
+
 @theme {
   --color-ink: #17130f;
   --color-ink-raised: #1f1a14;

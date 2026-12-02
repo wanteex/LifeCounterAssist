@@ -591,4 +591,34 @@ public class GameServiceTests
         var ex = await Assert.ThrowsAsync<DomainException>(() => _service.CollectReclaimAsync(id, first.RequestToken));
         Assert.Equal("reclaim_expired", ex.Code);
     }
+
+    // Hidden player ids may appear only where every player is listed anyway (players, log, turn, seats).
+    private static void AssertNoHiddenIdOutsidePlayerData(GameState g, IEnumerable<string> hiddenIds)
+    {
+        var node = System.Text.Json.Nodes.JsonNode.Parse(JsonSerializer.Serialize(g, JsonDefaults.Options))!.AsObject();
+        foreach (var key in new[] { "players", "log", "turn", "firstPlayerId", "hostPlayerId", "pendingReclaim" }) node.Remove(key);
+        var rest = node.ToJsonString();
+        foreach (var id in hiddenIds) Assert.DoesNotContain(id, rest);
+    }
+
+    [Fact]
+    public async Task Treachery_PendingOutcome_DoesNotNameHiddenWinners()
+    {
+        var seats = await TreacheryGameAsync(6);
+        var id = seats[0].Game.Id;
+        var full = typeof(GameService).GetField("_games", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+            .GetValue(_service) as System.Collections.Concurrent.ConcurrentDictionary<string, GameState>;
+        var identities = full![id].Identities;
+        var leader = identities.Single(i => i.Role == TreacheryRole.Leader).PlayerId;
+        var hidden = identities.Where(i => i.Role != TreacheryRole.Leader).Select(i => i.PlayerId).ToList();
+
+        await _service.ActAsync(id, seats[0].SeatToken, (s, p) => GameRules.AdjustLife(s, p, leader, -40, _clock.GetUtcNow()));
+        Assert.NotNull(full[id].PendingOutcome);
+        AssertNoHiddenIdOutsidePlayerData(_notifier.Updated[^1], hidden);
+        AssertNoHiddenIdOutsidePlayerData(_service.Get(id), hidden);
+
+        await _service.ActAsync(id, seats[0].SeatToken, (s, p) => GameRules.CancelPendingFinish(s, p, _clock.GetUtcNow()));
+        Assert.NotNull(full[id].SuppressedOutcome);
+        AssertNoHiddenIdOutsidePlayerData(_notifier.Updated[^1], hidden);
+    }
 }

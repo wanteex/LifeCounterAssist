@@ -48,7 +48,13 @@ public static partial class GameRules
 
     /// <summary>Removes the identities nobody else may see; applied to every state sent to clients.</summary>
     /// <param name="copy">A copy of the state, never the stored one.</param>
-    public static void Redact(GameState copy) => copy.Identities.RemoveAll(i => !i.Revealed);
+    public static void Redact(GameState copy)
+    {
+        copy.Identities.RemoveAll(i => !i.Revealed);
+        // A pending result names its whole side, hidden members included: only the side may leave the server.
+        if (copy.PendingOutcome is { } pending) copy.PendingOutcome = pending with { Winners = [] };
+        if (copy.SuppressedOutcome is { } suppressed) copy.SuppressedOutcome = suppressed with { Winners = [] };
+    }
 
     /// <summary>Turns the actor's identity card face up (Treachery with powers).</summary>
     /// <param name="state">Game state.</param>

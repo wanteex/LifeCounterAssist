@@ -61,6 +61,16 @@ const en = {
     withoutPowers: 'Treachery · without powers',
     needPlayers: 'At least {{min}} players needed.',
     lobbyHint: 'Official distribution for the number of players. Dealt at start · the Leader goes first.',
+    role: { Leader: 'Leader', Guardian: 'Guardian', Assassin: 'Assassin', Traitor: 'Traitor' },
+    goal: {
+      Leader: 'Survive and eliminate every Assassin and Traitor.',
+      Guardian: 'Protect the Leader: you win with them.',
+      Assassin: 'Eliminate the Leader.',
+      Traitor: 'Be the last one standing.',
+    },
+    goalLabel: 'Goal',
+    unveilCost: 'Unveil cost',
+    undercover: 'Undercover: unveil only once another identity was revealed or the Leader was attacked.',
     count: {
       Leader_one: '{{count}} Leader',
       Leader_other: '{{count}} Leaders',

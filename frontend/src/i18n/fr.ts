@@ -62,6 +62,16 @@ const fr: Translation = {
     withoutPowers: 'Treachery · sans pouvoirs',
     needPlayers: 'Il faut au moins {{min}} joueurs.',
     lobbyHint: 'Répartition officielle selon le nombre de joueurs. Tirage au lancement · le Leader commence.',
+    role: { Leader: 'Leader', Guardian: 'Gardien', Assassin: 'Assassin', Traitor: 'Traître' },
+    goal: {
+      Leader: 'Survivre et éliminer tous les Assassins et Traîtres.',
+      Guardian: 'Protéger le Leader : gagnez avec lui.',
+      Assassin: 'Éliminer le Leader.',
+      Traitor: 'Être le dernier en vie.',
+    },
+    goalLabel: 'Objectif',
+    unveilCost: 'Coût de révélation',
+    undercover: 'Infiltré : révélable seulement après la révélation d’une autre identité ou une attaque contre le Leader.',
     count: {
       Leader_one: '{{count}} Leader',
       Leader_other: '{{count}} Leaders',

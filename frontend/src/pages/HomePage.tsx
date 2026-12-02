@@ -72,7 +72,14 @@ export function HomePage() {
     if (!target || !validName) return
     const id = target.id
     void run(async () => {
-      const seat = await api.joinGame(id, trimmed, commander)
+      let seat
+      try {
+        seat = await api.joinGame(id, trimmed, commander)
+      } catch (e) {
+        if (errorCode(e) !== 'reclaim_needs_host') throw e
+        navigate(`/parties/${id}`, { state: { reclaimRequest: trimmed } })
+        return
+      }
       const reclaimedName = seat.reclaimed ? seat.game.players.find((p) => p.playerId === seat.playerId)?.displayName : undefined
       navigate(`/parties/${id}`, { state: reclaimedName ? { reclaimedName } : undefined })
     })

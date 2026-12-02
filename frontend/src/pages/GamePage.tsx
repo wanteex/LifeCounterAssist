@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { errorCode } from '../api/client'
+import { api, errorCode } from '../api/client'
 import { gameHub } from '../api/hub'
 import { GameBoard } from '../components/GameBoard'
 import { GameLobby } from '../components/GameLobby'
@@ -14,7 +14,7 @@ import { IconClose } from '../components/Icons'
 import { Button, Card, ErrorBanner, Spinner } from '../components/ui'
 import { useGame } from '../hooks/useGame'
 import { usePendingDeltas, useRecentLifeChanges } from '../hooks/useOptimistic'
-import type { GameState, IdentityState, SeatDto } from '../api/types'
+import type { GameState, IdentityState, ReclaimTicket, SeatDto } from '../api/types'
 import { clearSeat, getSeat, type Seat } from '../seats'
 
 export function GamePage() {
@@ -74,6 +74,51 @@ export function GamePage() {
       setSheetOpen(true)
     }
   }, [status, seat, spectating])
+
+  // Taking back a hidden seat: ask the host, wait for the answer, then collect the seat.
+  const [ticket, setTicket] = useState<(ReclaimTicket & { name: string }) | null>(null)
+  const askHost = useCallback(
+    (name: string) => {
+      setSheetOpen(false)
+      setActionError(null)
+      api
+        .requestReclaim(id, name)
+        .then((tk) => setTicket({ ...tk, name }))
+        .catch((e) => setActionError(errorCode(e)))
+    },
+    [id],
+  )
+  const askedFromHome = useRef(false)
+  useEffect(() => {
+    const name = (location.state as { reclaimRequest?: string } | null)?.reclaimRequest
+    if (name && !askedFromHome.current) {
+      askedFromHome.current = true
+      askHost(name)
+    }
+  }, [location.state, askHost])
+  const pendingFor = game?.pendingReclaim?.playerId
+  useEffect(() => {
+    if (!ticket || pendingFor === ticket.playerId) return
+    let live = true
+    api
+      .collectReclaim(id, ticket.requestToken, ticket.name)
+      .then((s) => {
+        if (!live) return
+        setTicket(null)
+        setSeat(getSeat(id))
+        setNotice(s.game.players.find((p) => p.playerId === s.playerId)?.displayName ?? null)
+      })
+      .catch((e) => {
+        if (!live) return
+        const code = errorCode(e)
+        if (code === 'reclaim_pending') return
+        setTicket(null)
+        setActionError(code)
+      })
+    return () => {
+      live = false
+    }
+  }, [ticket, pendingFor, id])
 
   // My Treachery identity: only my seat token can fetch it; the shared state never carries it while hidden.
   const [identity, setIdentity] = useState<IdentityState | null>(null)
@@ -203,6 +248,23 @@ export function GamePage() {
     content = (
       <>
         {!me && <p className="text-sm italic text-muted">{t('game.readOnly')}</p>}
+        {ticket && (
+          <Card>
+            <p className="text-parchment-2" data-testid="reclaim-waiting">
+              {t('treachery.reclaimWaiting')}
+            </p>
+            <Button variant="ghost" className="px-0" onClick={() => setTicket(null)}>
+              {t('common.cancel')}
+            </Button>
+          </Card>
+        )}
+        {me && me.playerId === game.hostPlayerId && game.pendingReclaim && (
+          <ReclaimRequestBanner
+            name={game.players.find((p) => p.playerId === game.pendingReclaim!.playerId)?.displayName ?? '?'}
+            busy={busy}
+            onAnswer={(approve) => void run((tk) => gameHub.resolveReclaim(id, tk, approve))}
+          />
+        )}
         <TurnBar
           game={game}
           myId={me?.playerId ?? null}
@@ -223,7 +285,7 @@ export function GamePage() {
           onCancelFinish={() => void run((tk) => gameHub.cancelPendingFinish(id, tk))}
           onFinish={() => void run((tk) => gameHub.finishGame(id, tk))}
         />
-        {!me && <Button variant={spectating ? 'ghost' : 'primary'} onClick={() => setSheetOpen(true)}>{t('game.reclaim')}</Button>}
+        {!me && !ticket && <Button variant={spectating ? 'ghost' : 'primary'} onClick={() => setSheetOpen(true)}>{t('game.reclaim')}</Button>}
       </>
     )
   }
@@ -250,6 +312,7 @@ export function GamePage() {
         open={sheetOpen}
         reclaim={game?.status === 'InProgress'}
         onClose={() => setSheetOpen(false)}
+        onNeedsHost={askHost}
         onSeated={(s: SeatDto) => {
           setSeat(getSeat(id))
           if (s.reclaimed) setNotice(s.game.players.find((p) => p.playerId === s.playerId)?.displayName ?? null)
@@ -269,5 +332,23 @@ function TreacheryHeadline({ game }: { game: GameState }) {
       </h1>
       {head.subtitle && <p className="font-display text-lg italic text-parchment-2">{head.subtitle}</p>}
     </div>
+  )
+}
+
+/** Host only: someone asks to take back a hidden seat. */
+function ReclaimRequestBanner({ name, busy, onAnswer }: { name: string; busy: boolean; onAnswer: (approve: boolean) => void }) {
+  const { t } = useTranslation()
+  return (
+    <section className="flex flex-col gap-3 rounded-md border border-brass bg-ink-raised p-4" data-testid="reclaim-request">
+      <p className="text-parchment">{t('treachery.reclaimAsk', { name })}</p>
+      <div className="flex gap-2">
+        <Button className="flex-1" disabled={busy} onClick={() => onAnswer(true)}>
+          {t('treachery.reclaimApprove')}
+        </Button>
+        <Button variant="secondary" className="flex-1" disabled={busy} onClick={() => onAnswer(false)}>
+          {t('treachery.reclaimRefuse')}
+        </Button>
+      </div>
+    </section>
   )
 }

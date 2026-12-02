@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { api } from '../api/client'
+import { api, errorCode } from '../api/client'
 import { MAX_NAME_LENGTH, type Commander, type SeatDto } from '../api/types'
 import { getLastCommander, getLastName } from '../seats'
 import { CommanderPicker } from './CommanderPicker'
@@ -8,7 +8,22 @@ import { Sheet } from './Sheet'
 import { Button, ErrorBanner, Input, useAction } from './ui'
 
 /** Name entry used to join a lobby or reclaim a seat; saves the seat on success. */
-export function NameSheet({ gameId, open, reclaim, onClose, onSeated }: { gameId: string; open: boolean; reclaim: boolean; onClose: () => void; onSeated: (seat: SeatDto) => void }) {
+export function NameSheet({
+  gameId,
+  open,
+  reclaim,
+  onClose,
+  onSeated,
+  onNeedsHost,
+}: {
+  gameId: string
+  open: boolean
+  reclaim: boolean
+  onClose: () => void
+  onSeated: (seat: SeatDto) => void
+  /** Called when the seat is hidden (Treachery): the host must approve the reclaim. */
+  onNeedsHost?: (name: string) => void
+}) {
   const { t } = useTranslation()
   const [name, setName] = useState('')
   const [commander, setCommander] = useState<Commander | null>(null)
@@ -30,7 +45,12 @@ export function NameSheet({ gameId, open, reclaim, onClose, onSeated }: { gameId
     e.preventDefault()
     if (!valid) return
     void run(async () => {
-      onSeated(await api.joinGame(gameId, trimmed, commander))
+      try {
+        onSeated(await api.joinGame(gameId, trimmed, commander))
+      } catch (e) {
+        if (onNeedsHost && errorCode(e) === 'reclaim_needs_host') onNeedsHost(trimmed)
+        else throw e
+      }
     })
   }
 

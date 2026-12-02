@@ -75,3 +75,37 @@ export function setLastCommander(commander: Commander | null): void {
     // Ignore.
   }
 }
+
+/** A pending request to take back a hidden seat, kept so a reload while waiting can still collect it. */
+export interface StoredReclaim {
+  requestToken: string
+  playerId: string
+  name: string
+}
+
+const reclaimKey = (gameId: string) => `lca.reclaim.${gameId}`
+// A request lapses after 2 min, and an approval stays collectable 2 min more.
+const RECLAIM_KEEP_MS = 5 * 60 * 1000
+
+export function getReclaim(gameId: string): StoredReclaim | null {
+  try {
+    const raw = localStorage.getItem(reclaimKey(gameId))
+    if (!raw) return null
+    const r = JSON.parse(raw) as Partial<StoredReclaim> & { savedAt?: number }
+    if (typeof r.savedAt !== 'number' || Date.now() - r.savedAt > RECLAIM_KEEP_MS) return null
+    return typeof r.requestToken === 'string' && typeof r.playerId === 'string' && typeof r.name === 'string'
+      ? { requestToken: r.requestToken, playerId: r.playerId, name: r.name }
+      : null
+  } catch {
+    return null
+  }
+}
+
+export function saveReclaim(gameId: string, reclaim: StoredReclaim | null): void {
+  try {
+    if (reclaim) localStorage.setItem(reclaimKey(gameId), JSON.stringify({ ...reclaim, savedAt: Date.now() }))
+    else localStorage.removeItem(reclaimKey(gameId))
+  } catch {
+    // Storage unavailable: a reload while waiting means asking again.
+  }
+}

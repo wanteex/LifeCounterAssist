@@ -41,6 +41,47 @@ export interface BlitzSettings {
   penalty: boolean
 }
 
+export type TreacheryRole = 'Leader' | 'Guardian' | 'Assassin' | 'Traitor'
+export type TreacheryTeam = 'Leader' | 'Assassins' | 'Traitor'
+
+export interface TreacherySettings {
+  withPowers: boolean
+}
+
+/** Settings the host changes in the lobby. */
+export interface GameSettings {
+  startingLife: number
+  mode: GameMode
+  blitz: BlitzSettings | null
+  treachery: TreacherySettings | null
+}
+
+/** A Treachery identity. Only revealed ones (and your own, via MyIdentity) ever reach a device. */
+export interface IdentityState {
+  playerId: string
+  role: TreacheryRole
+  /** Identity card id (mtgtreachery.net oracle), absent without powers. */
+  cardId?: number | null
+  revealed: boolean
+}
+
+export interface TreacheryOutcome {
+  /** Winning side; absent when nobody wins. */
+  team?: TreacheryTeam | null
+  winners: string[]
+}
+
+/** Seat reclaim waiting for the host's answer. */
+export interface ReclaimRequest {
+  playerId: string
+  expiresAt: string
+}
+
+export interface ReclaimTicket {
+  requestToken: string
+  playerId: string
+}
+
 export interface TurnState {
   activePlayerId: string
   round: number
@@ -63,6 +104,14 @@ export interface GameState {
   status: GameStatus
   mode: GameMode
   blitz?: BlitzSettings | null
+  /** Hidden roles (Treachery), absent otherwise. */
+  treachery?: TreacherySettings | null
+  /** Revealed identities only (the Leader, revealed and eliminated players; all once finished). */
+  identities?: IdentityState[]
+  winningTeam?: TreacheryTeam | null
+  winnerPlayerIds?: string[]
+  pendingOutcome?: TreacheryOutcome | null
+  pendingReclaim?: ReclaimRequest | null
   turn?: TurnState | null
   /** Player who takes the first turn; null means seat I. */
   firstPlayerId?: string | null
@@ -100,6 +149,7 @@ export interface SeatDto {
 }
 
 export const MAX_PLAYERS = 8
+export const TREACHERY_MIN_PLAYERS = 4
 export const MAX_NAME_LENGTH = 20
 export const LIFE_OPTIONS = [20, 25, 30, 40] as const
 export const BLITZ_BASE_OPTIONS = [15, 30, 60] as const

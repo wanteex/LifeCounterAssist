@@ -47,7 +47,35 @@ public sealed class GameHub(GameService games, TimeProvider clock) : Hub
     /// <param name="seatToken">Caller's seat token.</param>
     /// <returns>A task.</returns>
     public Task StartGame(string gameId, string seatToken) =>
-        games.ActAsync(gameId, seatToken, (s, p) => GameRules.Start(s, p, clock.GetUtcNow()));
+        games.ActAsync(gameId, seatToken, (s, p) => GameRules.Start(s, p, clock.GetUtcNow(), Random.Shared));
+
+    /// <summary>Gets the caller's own Treachery identity; nobody else's is ever sent until revealed.</summary>
+    /// <param name="gameId">Game identifier.</param>
+    /// <param name="seatToken">Caller's seat token.</param>
+    /// <returns>The identity, or <see langword="null"/> when the game has none.</returns>
+    public IdentityState? MyIdentity(string gameId, string seatToken) => games.GetIdentity(gameId, seatToken);
+
+    /// <summary>Turns the caller's identity card face up (Treachery with powers).</summary>
+    /// <param name="gameId">Game identifier.</param>
+    /// <param name="seatToken">Caller's seat token.</param>
+    /// <returns>A task.</returns>
+    public Task RevealIdentity(string gameId, string seatToken) =>
+        games.ActAsync(gameId, seatToken, (s, p) => GameRules.RevealIdentity(s, p, clock.GetUtcNow()));
+
+    /// <summary>Approves or refuses the pending seat reclaim (host only).</summary>
+    /// <param name="gameId">Game identifier.</param>
+    /// <param name="seatToken">Host's seat token.</param>
+    /// <param name="approve">Whether the seat is handed back.</param>
+    /// <returns>A task.</returns>
+    public Task ResolveReclaim(string gameId, string seatToken, bool approve) => games.ResolveReclaimAsync(gameId, seatToken, approve);
+
+    /// <summary>Changes the game settings (host only, lobby only).</summary>
+    /// <param name="gameId">Game identifier.</param>
+    /// <param name="seatToken">Caller's seat token.</param>
+    /// <param name="settings">New settings.</param>
+    /// <returns>A task.</returns>
+    public Task UpdateSettings(string gameId, string seatToken, GameSettings settings) =>
+        games.ActAsync(gameId, seatToken, (s, p) => GameRules.UpdateSettings(s, p, settings, clock.GetUtcNow()));
 
     /// <summary>Exchanges two players' seats (host only, lobby only).</summary>
     /// <param name="gameId">Game identifier.</param>

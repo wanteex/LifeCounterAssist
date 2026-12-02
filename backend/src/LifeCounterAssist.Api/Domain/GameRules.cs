@@ -76,9 +76,10 @@ public static partial class GameRules
     /// <param name="blitz">Blitz options; defaults apply when <see langword="null"/>, ignored in normal mode.</param>
     public static GameState Create(
         string id, string hostPlayerId, string hostName, int startingLife, DateTimeOffset now,
-        CommanderInfo? commander = null, GameMode mode = GameMode.Normal, BlitzSettings? blitz = null)
+        CommanderInfo? commander = null, GameMode mode = GameMode.Normal, BlitzSettings? blitz = null,
+        TreacherySettings? treachery = null)
     {
-        if (!AllowedStartingLife.Contains(startingLife)) throw new DomainException("invalid_starting_life");
+        ValidateStartingLife(startingLife);
         var name = NormalizeName(hostName);
         var hostCommander = NormalizeCommander(commander);
         var settings = NormalizeBlitz(mode, blitz);
@@ -90,12 +91,40 @@ public static partial class GameRules
             StartingLife = startingLife,
             Mode = mode,
             Blitz = settings,
+            Treachery = treachery,
             CreatedAt = now,
             LastActivityAt = now,
             Players = [new PlayerState { PlayerId = hostPlayerId, DisplayName = name, Life = startingLife, Commander = hostCommander }],
         };
         AddLog(state, new GameLogEntry(now, hostPlayerId, "created"), now);
         return state;
+    }
+
+    /// <summary>Changes the game settings (host only, lobby only); seated players take the new starting life.</summary>
+    /// <param name="state">Game state.</param>
+    /// <param name="actor">Player performing the change.</param>
+    /// <param name="settings">New settings.</param>
+    /// <param name="now">Current time.</param>
+    /// <exception cref="ForbiddenException">Thrown when the actor is not the host.</exception>
+    /// <exception cref="DomainException">Thrown when the game has started or the settings are invalid.</exception>
+    public static void UpdateSettings(GameState state, string actor, GameSettings settings, DateTimeOffset now)
+    {
+        if (actor != state.HostPlayerId) throw new ForbiddenException("host_only");
+        if (state.Status != GameStatus.Lobby) throw new DomainException("game_already_started");
+        ValidateStartingLife(settings.StartingLife);
+        var blitz = NormalizeBlitz(settings.Mode, settings.Blitz);
+
+        state.StartingLife = settings.StartingLife;
+        state.Mode = settings.Mode;
+        state.Blitz = blitz;
+        state.Treachery = settings.Treachery;
+        foreach (var p in state.Players) p.Life = settings.StartingLife;
+        AddLog(state, new GameLogEntry(now, actor, "settings"), now);
+    }
+
+    private static void ValidateStartingLife(int startingLife)
+    {
+        if (!AllowedStartingLife.Contains(startingLife)) throw new DomainException("invalid_starting_life");
     }
 
     /// <summary>Seats a player, or hands back the existing seat when the name is already taken.</summary>
@@ -194,11 +223,13 @@ public static partial class GameRules
     /// <param name="now">Current time.</param>
     /// <exception cref="ForbiddenException">Thrown when the actor is not the host.</exception>
     /// <exception cref="DomainException">Thrown when not enough players are seated.</exception>
-    public static void Start(GameState state, string actorPlayerId, DateTimeOffset now)
+    /// <param name="random">Random source for the Treachery deal; <see cref="Random.Shared"/> when omitted.</param>
+    public static void Start(GameState state, string actorPlayerId, DateTimeOffset now, Random? random = null)
     {
         if (actorPlayerId != state.HostPlayerId) throw new ForbiddenException("host_only");
         if (state.Status != GameStatus.Lobby) throw new DomainException("game_already_started");
         if (state.Players.Count < MinPlayers) throw new DomainException("not_enough_players");
+        if (state.Treachery is not null) DealIdentities(state, random ?? Random.Shared);
 
         state.Status = GameStatus.InProgress;
         state.StartedAt = now;
@@ -297,9 +328,10 @@ public static partial class GameRules
     public static void CancelPendingFinish(GameState state, string actor, DateTimeOffset now)
     {
         EnsureInProgress(state);
-        if (state.PendingWinnerPlayerId is null) return;
+        if (state.PendingWinnerPlayerId is null && state.PendingOutcome is null) return;
 
         state.SuppressedWinnerPlayerId = state.PendingWinnerPlayerId;
+        state.SuppressedOutcome = state.PendingOutcome;
         ClearPending(state);
         AddLog(state, new GameLogEntry(now, actor, "finish_cancelled"), now);
     }
@@ -315,6 +347,7 @@ public static partial class GameRules
         state.Status = GameStatus.Finished;
         state.FinishedAt = now;
         state.WinnerPlayerId = null;
+        RevealAll(state);
         ClearPending(state);
         SyncTurn(state, now);
         AddLog(state, new GameLogEntry(now, actor, "finished"), now);
@@ -330,9 +363,16 @@ public static partial class GameRules
             return false;
 
         var winner = state.PendingWinnerPlayerId;
+        if (state.PendingOutcome is { } outcome)
+        {
+            state.WinningTeam = outcome.Team;
+            state.WinnerPlayerIds = [.. outcome.Winners];
+        }
+
         state.Status = GameStatus.Finished;
         state.WinnerPlayerId = winner;
         state.FinishedAt = now;
+        RevealAll(state);
         ClearPending(state);
         SyncTurn(state, now);
         AddLog(state, new GameLogEntry(now, winner ?? "", "finished"), now);
@@ -341,12 +381,19 @@ public static partial class GameRules
 
     private static void RefreshPendingFinish(GameState state, DateTimeOffset now)
     {
+        RevealEliminated(state);
         RefreshPendingWinner(state, now);
         SyncTurn(state, now);
     }
 
     private static void RefreshPendingWinner(GameState state, DateTimeOffset now)
     {
+        if (state.Treachery is not null && state.Identities.Count > 0)
+        {
+            RefreshPendingOutcome(state, now);
+            return;
+        }
+
         var alive = state.Players.Where(p => !p.IsEliminated).ToList();
         if (alive.Count == 1)
         {
@@ -365,6 +412,7 @@ public static partial class GameRules
     private static void ClearPending(GameState state)
     {
         state.PendingWinnerPlayerId = null;
+        state.PendingOutcome = null;
         state.PendingFinishAt = null;
     }
 

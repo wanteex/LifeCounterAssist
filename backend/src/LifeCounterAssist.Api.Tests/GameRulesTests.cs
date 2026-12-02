@@ -507,4 +507,61 @@ public class GameRulesTests
         Assert.Equal("player_not_found", Assert.ThrowsAny<DomainException>(() => GameRules.SwapSeats(s, "p1", "p2", "zz", Now)).Code);
         Assert.Equal("p1,p2,p3", Order(s));
     }
+
+    [Fact]
+    public void UpdateSettings_HostInLobby_AppliesAndResetsLife()
+    {
+        var s = NewGame(2);
+        var v = s.Version;
+        GameRules.UpdateSettings(s, "p1", new GameSettings(30, GameMode.Blitz, new BlitzSettings(15, true), new TreacherySettings(true)), Now);
+        Assert.Equal(30, s.StartingLife);
+        Assert.All(s.Players, p => Assert.Equal(30, p.Life));
+        Assert.Equal(GameMode.Blitz, s.Mode);
+        Assert.Equal(new BlitzSettings(15, true), s.Blitz);
+        Assert.Equal(new TreacherySettings(true), s.Treachery);
+        Assert.True(s.Version > v);
+    }
+
+    [Fact]
+    public void UpdateSettings_Normal_ClearsBlitz()
+    {
+        var s = NewGame(2);
+        GameRules.UpdateSettings(s, "p1", new GameSettings(40, GameMode.Blitz, new BlitzSettings(30, false), new TreacherySettings(false)), Now);
+        GameRules.UpdateSettings(s, "p1", new GameSettings(40, GameMode.Normal, new BlitzSettings(30, false), null), Now);
+        Assert.Null(s.Blitz);
+        Assert.Null(s.Treachery);
+        Assert.Equal(GameMode.Normal, s.Mode);
+    }
+
+    [Fact]
+    public void UpdateSettings_NotHost_Throws()
+    {
+        var s = NewGame(2);
+        var ex = Assert.Throws<ForbiddenException>(() => GameRules.UpdateSettings(s, "p2", new GameSettings(40, GameMode.Normal, null, null), Now));
+        Assert.Equal("host_only", ex.Code);
+    }
+
+    [Fact]
+    public void UpdateSettings_AfterStart_Throws()
+    {
+        var s = Started(2);
+        var ex = Assert.Throws<DomainException>(() => GameRules.UpdateSettings(s, "p1", new GameSettings(40, GameMode.Normal, null, null), Now));
+        Assert.Equal("game_already_started", ex.Code);
+    }
+
+    [Fact]
+    public void UpdateSettings_InvalidLife_Throws()
+    {
+        var s = NewGame(2);
+        var ex = Assert.Throws<DomainException>(() => GameRules.UpdateSettings(s, "p1", new GameSettings(35, GameMode.Normal, null, null), Now));
+        Assert.Equal("invalid_starting_life", ex.Code);
+    }
+
+    [Fact]
+    public void UpdateSettings_InvalidBlitz_Throws()
+    {
+        var s = NewGame(2);
+        var ex = Assert.Throws<DomainException>(() => GameRules.UpdateSettings(s, "p1", new GameSettings(40, GameMode.Blitz, new BlitzSettings(20, false), null), Now));
+        Assert.Equal("invalid_blitz", ex.Code);
+    }
 }

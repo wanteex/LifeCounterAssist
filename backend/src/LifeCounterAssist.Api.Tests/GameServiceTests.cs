@@ -413,4 +413,212 @@ public class GameServiceTests
         await _service.TickAsync();
         Assert.Equal(before, _notifier.Updated.Count);
     }
+
+    private async Task<List<SeatDto>> TreacheryGameAsync(int players = 4)
+    {
+        var host = await _service.CreateAsync(new CreateGameRequest("Host"));
+        var seats = new List<SeatDto> { host };
+        for (var i = 1; i < players; i++) seats.Add(await _service.JoinAsync(host.Game.Id, new JoinGameRequest($"P{i}")));
+        await _service.ActAsync(host.Game.Id, host.SeatToken, (s, p) =>
+            GameRules.UpdateSettings(s, p, new GameSettings(40, GameMode.Normal, null, new TreacherySettings(true)), _clock.GetUtcNow()));
+        await _service.ActAsync(host.Game.Id, host.SeatToken, (s, p) => GameRules.Start(s, p, _clock.GetUtcNow(), new Random(1)));
+        return seats;
+    }
+
+    private static void AssertOnlyLeaderVisible(GameState? g)
+    {
+        Assert.NotNull(g);
+        var only = Assert.Single(g.Identities);
+        Assert.Equal(TreacheryRole.Leader, only.Role);
+        using var doc = JsonDocument.Parse(JsonSerializer.Serialize(g, JsonDefaults.Options));
+        var ids = doc.RootElement.GetProperty("identities").EnumerateArray().Select(e => e.GetProperty("playerId").GetString()).ToList();
+        Assert.Equal([only.PlayerId], ids);
+    }
+
+    [Fact]
+    public async Task Treachery_NoHiddenIdentityLeaves()
+    {
+        var seats = await TreacheryGameAsync();
+        var id = seats[0].Game.Id;
+        AssertOnlyLeaderVisible(_notifier.Updated[^1]);
+        AssertOnlyLeaderVisible(_notifier.Screens[^1]);
+        AssertOnlyLeaderVisible(_service.Get(id));
+        AssertOnlyLeaderVisible(_service.GetFeatured());
+        var acted = await _service.ActAsync(id, seats[1].SeatToken, (s, p) => GameRules.AdjustPoison(s, p, p, 1, _clock.GetUtcNow()));
+        AssertOnlyLeaderVisible(acted);
+        var reclaimed = await _service.JoinAsync(id, new JoinGameRequest("Host"));
+        AssertOnlyLeaderVisible(reclaimed.Game);
+    }
+
+    [Fact]
+    public async Task GetIdentity_ReturnsOwnIdentityOnly()
+    {
+        var seats = await TreacheryGameAsync();
+        foreach (var seat in seats)
+            Assert.Equal(seat.PlayerId, _service.GetIdentity(seat.Game.Id, seat.SeatToken)!.PlayerId);
+        var ex = Assert.Throws<ForbiddenException>(() => _service.GetIdentity(seats[0].Game.Id, "bogus"));
+        Assert.Equal("invalid_seat", ex.Code);
+    }
+
+    [Fact]
+    public async Task GetIdentity_NotTreachery_Null()
+    {
+        var seat = await StartedGameAsync();
+        Assert.Null(_service.GetIdentity(seat.Game.Id, seat.SeatToken));
+    }
+
+    private Task<GameState> Poke(SeatDto seat) =>
+        _service.ActAsync(seat.Game.Id, seat.SeatToken, (s, p) => GameRules.AdjustPoison(s, p, p, 0, _clock.GetUtcNow()));
+
+    [Fact]
+    public async Task Join_TreacheryInProgress_ReclaimOfOther_NeedsHost()
+    {
+        var seats = await TreacheryGameAsync();
+        var ex = await Assert.ThrowsAsync<DomainException>(() => _service.JoinAsync(seats[0].Game.Id, new JoinGameRequest("p1")));
+        Assert.Equal("reclaim_needs_host", ex.Code);
+        await Poke(seats[1]);
+    }
+
+    [Fact]
+    public async Task Join_TreacheryInProgress_HostReclaim_Allowed()
+    {
+        var seats = await TreacheryGameAsync();
+        var seat = await _service.JoinAsync(seats[0].Game.Id, new JoinGameRequest("Host"));
+        Assert.True(seat.Reclaimed);
+        Assert.Equal(seats[0].PlayerId, seat.PlayerId);
+    }
+
+    [Fact]
+    public async Task Join_NotTreachery_ReclaimUnchanged()
+    {
+        var seat = await StartedGameAsync();
+        var again = await _service.JoinAsync(seat.Game.Id, new JoinGameRequest("Guest"));
+        Assert.True(again.Reclaimed);
+    }
+
+    [Fact]
+    public async Task Join_TreacheryLobby_ReclaimUnchanged()
+    {
+        var host = await _service.CreateAsync(new CreateGameRequest("Host"));
+        await _service.JoinAsync(host.Game.Id, new JoinGameRequest("Bea"));
+        await _service.ActAsync(host.Game.Id, host.SeatToken, (s, p) =>
+            GameRules.UpdateSettings(s, p, new GameSettings(40, GameMode.Normal, null, new TreacherySettings(true)), _clock.GetUtcNow()));
+        var again = await _service.JoinAsync(host.Game.Id, new JoinGameRequest("Bea"));
+        Assert.True(again.Reclaimed);
+    }
+
+    [Fact]
+    public async Task Reclaim_Request_SetsPendingAndBroadcasts()
+    {
+        var seats = await TreacheryGameAsync();
+        var ticket = await _service.RequestReclaimAsync(seats[0].Game.Id, "p1");
+        Assert.Equal(seats[1].PlayerId, ticket.PlayerId);
+        var pending = _notifier.Updated[^1].PendingReclaim!;
+        Assert.Equal(seats[1].PlayerId, pending.PlayerId);
+        Assert.Equal(_clock.GetUtcNow() + TimeSpan.FromMinutes(2), pending.ExpiresAt);
+    }
+
+    [Fact]
+    public async Task Reclaim_Approve_CollectGivesNewSeat_OldTokenInvalid()
+    {
+        var seats = await TreacheryGameAsync();
+        var id = seats[0].Game.Id;
+        var ticket = await _service.RequestReclaimAsync(id, "P1");
+        await _service.ResolveReclaimAsync(id, seats[0].SeatToken, true);
+        Assert.Null(_notifier.Updated[^1].PendingReclaim);
+        var seat = await _service.CollectReclaimAsync(id, ticket.RequestToken);
+        Assert.True(seat.Reclaimed);
+        Assert.Equal(seats[1].PlayerId, seat.PlayerId);
+        AssertOnlyLeaderVisible(seat.Game);
+        Assert.Equal(seats[1].PlayerId, _service.GetIdentity(id, seat.SeatToken)!.PlayerId);
+        var old = await Assert.ThrowsAsync<ForbiddenException>(() => Poke(seats[1]));
+        Assert.Equal("invalid_seat", old.Code);
+        var twice = await Assert.ThrowsAsync<DomainException>(() => _service.CollectReclaimAsync(id, ticket.RequestToken));
+        Assert.Equal("reclaim_expired", twice.Code);
+    }
+
+    [Fact]
+    public async Task Reclaim_CollectBeforeDecision_Pending()
+    {
+        var seats = await TreacheryGameAsync();
+        var ticket = await _service.RequestReclaimAsync(seats[0].Game.Id, "P1");
+        var ex = await Assert.ThrowsAsync<DomainException>(() => _service.CollectReclaimAsync(seats[0].Game.Id, ticket.RequestToken));
+        Assert.Equal("reclaim_pending", ex.Code);
+    }
+
+    [Fact]
+    public async Task Reclaim_Refuse_CollectRefused()
+    {
+        var seats = await TreacheryGameAsync();
+        var id = seats[0].Game.Id;
+        var ticket = await _service.RequestReclaimAsync(id, "P1");
+        await _service.ResolveReclaimAsync(id, seats[0].SeatToken, false);
+        var ex = await Assert.ThrowsAsync<DomainException>(() => _service.CollectReclaimAsync(id, ticket.RequestToken));
+        Assert.Equal("reclaim_refused", ex.Code);
+        await Poke(seats[1]);
+    }
+
+    [Fact]
+    public async Task Reclaim_NotHost_Forbidden()
+    {
+        var seats = await TreacheryGameAsync();
+        await _service.RequestReclaimAsync(seats[0].Game.Id, "P1");
+        var ex = await Assert.ThrowsAsync<ForbiddenException>(() => _service.ResolveReclaimAsync(seats[0].Game.Id, seats[2].SeatToken, true));
+        Assert.Equal("host_only", ex.Code);
+    }
+
+    [Fact]
+    public async Task Reclaim_Expires_AfterTwoMinutes()
+    {
+        var seats = await TreacheryGameAsync();
+        var id = seats[0].Game.Id;
+        var ticket = await _service.RequestReclaimAsync(id, "P1");
+        _clock.Advance(TimeSpan.FromMinutes(2) + TimeSpan.FromSeconds(1));
+        await _service.TickAsync();
+        Assert.Null(_service.Get(id).PendingReclaim);
+        var ex = await Assert.ThrowsAsync<DomainException>(() => _service.CollectReclaimAsync(id, ticket.RequestToken));
+        Assert.Equal("reclaim_expired", ex.Code);
+    }
+
+    [Fact]
+    public async Task Reclaim_NewRequest_ReplacesOld()
+    {
+        var seats = await TreacheryGameAsync();
+        var id = seats[0].Game.Id;
+        var first = await _service.RequestReclaimAsync(id, "P1");
+        await _service.RequestReclaimAsync(id, "P2");
+        Assert.Equal(seats[2].PlayerId, _service.Get(id).PendingReclaim!.PlayerId);
+        var ex = await Assert.ThrowsAsync<DomainException>(() => _service.CollectReclaimAsync(id, first.RequestToken));
+        Assert.Equal("reclaim_expired", ex.Code);
+    }
+
+    // Hidden player ids may appear only where every player is listed anyway (players, log, turn, seats).
+    private static void AssertNoHiddenIdOutsidePlayerData(GameState g, IEnumerable<string> hiddenIds)
+    {
+        var node = System.Text.Json.Nodes.JsonNode.Parse(JsonSerializer.Serialize(g, JsonDefaults.Options))!.AsObject();
+        foreach (var key in new[] { "players", "log", "turn", "firstPlayerId", "hostPlayerId", "pendingReclaim" }) node.Remove(key);
+        var rest = node.ToJsonString();
+        foreach (var id in hiddenIds) Assert.DoesNotContain(id, rest);
+    }
+
+    [Fact]
+    public async Task Treachery_PendingOutcome_DoesNotNameHiddenWinners()
+    {
+        var seats = await TreacheryGameAsync(6);
+        var id = seats[0].Game.Id;
+        var full = typeof(GameService).GetField("_games", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+            .GetValue(_service) as System.Collections.Concurrent.ConcurrentDictionary<string, GameState>;
+        var identities = full![id].Identities;
+        var leader = identities.Single(i => i.Role == TreacheryRole.Leader).PlayerId;
+        var hidden = identities.Where(i => i.Role != TreacheryRole.Leader).Select(i => i.PlayerId).ToList();
+
+        await _service.ActAsync(id, seats[0].SeatToken, (s, p) => GameRules.AdjustLife(s, p, leader, -40, _clock.GetUtcNow()));
+        Assert.NotNull(full[id].PendingOutcome);
+        AssertNoHiddenIdOutsidePlayerData(_notifier.Updated[^1], hidden);
+        AssertNoHiddenIdOutsidePlayerData(_service.Get(id), hidden);
+
+        await _service.ActAsync(id, seats[0].SeatToken, (s, p) => GameRules.CancelPendingFinish(s, p, _clock.GetUtcNow()));
+        Assert.NotNull(full[id].SuppressedOutcome);
+        AssertNoHiddenIdOutsidePlayerData(_notifier.Updated[^1], hidden);
+    }
 }

@@ -2,6 +2,7 @@ import { QRCodeSVG } from 'qrcode.react'
 import { useTranslation } from 'react-i18next'
 import type { GameState } from '../api/types'
 import { ScreenBoard } from '../components/ScreenBoard'
+import { TreacheryRoster, useTreacheryHeadline } from '../components/TreacheryResult'
 import { useScreenFeed } from '../hooks/useScreenFeed'
 
 function Qr({ className, url = window.location.origin }: { className: string; url?: string }) {
@@ -93,8 +94,26 @@ function Lobby({ game }: { game: GameState }) {
   )
 }
 
+function TreacheryFinished({ game }: { game: GameState }) {
+  const { t } = useTranslation()
+  const head = useTreacheryHeadline(game)
+  return (
+    <div className="flex h-full flex-col items-center justify-center gap-6 p-8 text-center" data-testid="treachery-finished">
+      <Title>{t('screen.finished')}</Title>
+      <p className="max-w-full font-display text-[clamp(3rem,13vh,9rem)] leading-tight font-black break-words" style={{ color: head.color }}>
+        {head.title}
+      </p>
+      {head.subtitle && <p className="font-display text-[clamp(1.3rem,4vh,3rem)] italic text-parchment-2">{head.subtitle}</p>}
+      <div className="w-full">
+        <TreacheryRoster game={game} large />
+      </div>
+    </div>
+  )
+}
+
 function Finished({ game }: { game: GameState }) {
   const { t } = useTranslation()
+  if (game.treachery) return <TreacheryFinished game={game} />
   const winner = game.players.find((p) => p.playerId === game.winnerPlayerId)
   return (
     <div className="flex h-full flex-col items-center justify-center gap-6 p-8 text-center">

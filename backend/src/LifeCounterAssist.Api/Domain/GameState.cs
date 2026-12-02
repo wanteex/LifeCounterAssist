@@ -84,6 +84,9 @@ public sealed class GameState
     /// <summary>Gets or sets the Blitz options, or <see langword="null"/> in normal mode.</summary>
     public BlitzSettings? Blitz { get; set; }
 
+    /// <summary>Gets or sets the Treachery options, or <see langword="null"/> without hidden roles.</summary>
+    public TreacherySettings? Treachery { get; set; }
+
     /// <summary>Gets or sets the player who takes the first turn, or <see langword="null"/> for seat I.</summary>
     public string? FirstPlayerId { get; set; }
 
@@ -108,6 +111,18 @@ public sealed class GameState
     /// <summary>Gets or sets the winner, if any.</summary>
     public string? WinnerPlayerId { get; set; }
 
+    /// <summary>Gets or sets the winning Treachery side once finished, if any.</summary>
+    public TreacheryTeam? WinningTeam { get; set; }
+
+    /// <summary>Gets or sets every winner of a finished Treachery game.</summary>
+    public List<string> WinnerPlayerIds { get; set; } = [];
+
+    /// <summary>Gets or sets the Treachery result while the finish countdown runs.</summary>
+    public TreacheryOutcome? PendingOutcome { get; set; }
+
+    /// <summary>Gets or sets the Treachery result whose countdown was cancelled; it does not restart.</summary>
+    public TreacheryOutcome? SuppressedOutcome { get; set; }
+
     /// <summary>Gets or sets the last player standing while the finish countdown runs.</summary>
     public string? PendingWinnerPlayerId { get; set; }
 
@@ -119,6 +134,12 @@ public sealed class GameState
 
     /// <summary>Gets or sets the seated players, in seat order.</summary>
     public List<PlayerState> Players { get; set; } = [];
+
+    /// <summary>Gets or sets the seat reclaim waiting for the host's answer, if any.</summary>
+    public ReclaimRequest? PendingReclaim { get; set; }
+
+    /// <summary>Gets or sets the Treachery identities. Only revealed ones may leave the server.</summary>
+    public List<IdentityState> Identities { get; set; } = [];
 
     /// <summary>Gets or sets the most recent actions, newest last.</summary>
     public List<GameLogEntry> Log { get; set; } = [];

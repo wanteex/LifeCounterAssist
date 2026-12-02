@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { GameState, PlayerState } from '../api/types'
+import type { GameState, IdentityState, PlayerState } from '../api/types'
 import { CommanderBackdrop } from './CommanderBackdrop'
 import { FinishCountdown } from './FinishCountdown'
+import { IdentityPeek, IdentityTag } from './IdentityPeek'
 import { HoldButton } from './HoldButton'
 import { IconChevronRight } from './Icons'
 import { CountersSheet, maxCommanderDamage, type CounterActions } from './PlayerDetails'
@@ -18,6 +19,8 @@ export function GameBoard({
   actions,
   recent,
   busy,
+  identity = null,
+  onReveal = () => {},
   onToggleConcede,
   onCancelFinish,
   onFinish,
@@ -27,6 +30,9 @@ export function GameBoard({
   actions: CounterActions
   recent: Record<string, number>
   busy: boolean
+  /** My Treachery identity, fetched with my seat token. */
+  identity?: IdentityState | null
+  onReveal?: () => void
   onToggleConcede: () => void
   onCancelFinish: () => void
   onFinish: () => void
@@ -43,6 +49,8 @@ export function GameBoard({
     <div className="flex flex-col gap-5">
       <FinishCountdown game={game} onCancel={me ? onCancelFinish : undefined} />
 
+      {game.treachery && me && <IdentityPeek game={game} identity={identity} busy={busy} onReveal={onReveal} />}
+
       {me && <MyLife game={game} me={me} actions={actions} recent={recent[me.playerId]} busy={busy} onOpenCounters={() => setDetailsId(me.playerId)} />}
 
       <section className="flex flex-col">
@@ -55,6 +63,7 @@ export function GameBoard({
                 life={p.life + actions.pendingLife(p.playerId)}
                 recent={recent[p.playerId]}
                 isHost={p.playerId === game.hostPlayerId}
+                tag={game.treachery ? <IdentityTag identity={game.identities?.find((i) => i.playerId === p.playerId)} /> : undefined}
                 onClick={isHost ? () => setDetailsId(p.playerId) : undefined}
               />
             </li>

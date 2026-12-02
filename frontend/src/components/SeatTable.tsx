@@ -19,6 +19,7 @@ export function SeatTable({
   game,
   editable,
   busy,
+  showFirstPlayer = true,
   onSwap,
   onSetFirst,
   onDraw,
@@ -26,6 +27,8 @@ export function SeatTable({
   game: GameState
   editable: boolean
   busy: boolean
+  /** False in Treachery: the Leader plays first. */
+  showFirstPlayer?: boolean
   onSwap: (a: string, b: string) => void
   onSetFirst: (playerId: string) => void
   onDraw: () => void
@@ -59,7 +62,7 @@ export function SeatTable({
         <>
           <span className={`font-display text-[13px] italic ${accent}`}>
             {roman(i + 1)}
-            {p.playerId === firstId ? ` · ${t('game.starts')}` : ''}
+            {showFirstPlayer && p.playerId === firstId ? ` · ${t('game.starts')}` : ''}
           </span>
           <span className={`max-w-full truncate px-1 font-display text-[19px] ${isSelected ? 'font-bold' : ''}`}>{p.displayName}</span>
           {p.playerId === game.hostPlayerId && <span className={`text-[11px] italic ${accent}`}>{t('game.host')}</span>}
@@ -106,6 +109,7 @@ export function SeatTable({
         {rows > 1 && <div className="flex gap-2">{row(2)}</div>}
       </div>
 
+      {showFirstPlayer && (
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs uppercase tracking-[0.18em] text-muted">{t('game.whoStarts')}</span>
@@ -145,6 +149,7 @@ export function SeatTable({
           <span className="font-display text-parchment">{order.join(' → ')} → …</span>
         </p>
       </div>
+      )}
     </section>
   )
 }

@@ -1,11 +1,15 @@
 import { useTranslation } from 'react-i18next'
-import type { GameState, PlayerState } from '../api/types'
+import type { GameState, IdentityState, PlayerState } from '../api/types'
 import { useRecentLifeChanges } from '../hooks/useOptimistic'
 import { clockText, useTurnClock, type TurnClock } from '../hooks/useTurnClock'
 import { roman } from '../roman'
 import { CommanderBackdrop } from './CommanderBackdrop'
 import { FinishCountdown } from './FinishCountdown'
 import { IconDrop } from './Icons'
+import { cardName } from './IdentityPeek'
+import { HiddenRoles } from './TreacheryResult'
+import { cardById } from '../treachery/cards'
+import { ROLE_COLOR } from '../treachery/roles'
 
 /**
  * Grid cell of each seat so the screen mirrors the table: the first half of the seats runs left to
@@ -55,6 +59,7 @@ export function ScreenBoard({ game }: { game: GameState }) {
           <span aria-hidden className="h-px flex-1 bg-rule-soft" />
         </header>
       )}
+      {game.treachery && <HiddenRoles game={game} className="text-[clamp(0.9rem,2.4vh,1.4rem)]" />}
       {judged && clock && turn ? (
         <Judged game={game} player={judged} recent={recent} clock={clock} turnState={turnState} judge={judgeFor(judged.playerId, turn.round)} />
       ) : (
@@ -73,6 +78,7 @@ export function ScreenBoard({ game }: { game: GameState }) {
               limitSeconds={turn?.limitSeconds ?? null}
               turnState={turnState}
               isHost={p.playerId === game.hostPlayerId}
+              identity={game.identities?.find((i) => i.playerId === p.playerId)}
             />
           ))}
         </div>
@@ -150,6 +156,7 @@ function Tile({
   limitSeconds,
   turnState,
   isHost,
+  identity,
 }: {
   player: PlayerState
   recent?: number
@@ -160,9 +167,12 @@ function Tile({
   limitSeconds: number | null
   turnState: string | null
   isHost: boolean
+  /** Revealed Treachery identity, if any. */
+  identity?: IdentityState
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const out = player.isEliminated || player.conceded
+  const card = cardById(identity?.cardId)
   const overtime = !!clock?.overtime && !clock.frozen
   const damage = Object.entries(player.commanderDamage).filter(([, v]) => v > 0)
   const left = clock && clock.remainingMs !== null && limitSeconds ? Math.max(0, Math.min(1, clock.remainingMs / (limitSeconds * 1000))) : null
@@ -181,6 +191,16 @@ function Tile({
       style={{ gridRow: cell.row, gridColumn: cell.col }}
     >
       <CommanderBackdrop commander={player.commander} tone={out ? 'grey' : 'brown'} credit="text-[clamp(0.7rem,1.6vh,1rem)]" />
+      {identity && (
+        <p
+          className="relative max-w-full truncate text-[clamp(0.8rem,2vh,1.2rem)] tracking-[0.14em] uppercase drop-shadow"
+          style={{ color: ROLE_COLOR[identity.role] }}
+          data-testid="screen-identity"
+        >
+          {t(`treachery.role.${identity.role}`)}
+          {card && <span className="tracking-normal normal-case italic"> · {cardName(card, i18n.language)}</span>}
+        </p>
+      )}
       <p
         className={`relative max-w-full truncate font-display text-[clamp(1.25rem,4vh,2.4rem)] drop-shadow ${
           clock ? 'font-bold text-brass' : ''

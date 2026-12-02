@@ -1,6 +1,6 @@
 import { config } from '../config'
 import { saveSeat, setLastCommander, setLastName } from '../seats'
-import type { BlitzSettings, Commander, GameMode, GameState, GameSummary, SeatDto } from './types'
+import type { BlitzSettings, Commander, GameMode, GameState, GameSummary, ReclaimTicket, SeatDto } from './types'
 
 /** Error carrying the backend business code (ProblemDetails `code` or HubException message). */
 export class ApiError extends Error {
@@ -58,6 +58,15 @@ export const api = {
   joinGame: async (id: string, name: string, commander?: Commander | null) => {
     const seat = await request<SeatDto>('POST', `/api/games/${encodeURIComponent(id)}/join`, { name, commander: commander ?? null })
     remember(seat, name, commander)
+    return seat
+  },
+  /** Asks the host to hand back a hidden seat (Treachery game in progress). */
+  requestReclaim: (id: string, name: string) =>
+    request<ReclaimTicket>('POST', `/api/games/${encodeURIComponent(id)}/reclaims`, { name }),
+  /** Collects an approved reclaim; throws reclaim_pending / reclaim_refused / reclaim_expired otherwise. */
+  collectReclaim: async (id: string, requestToken: string, name: string) => {
+    const seat = await request<SeatDto>('POST', `/api/games/${encodeURIComponent(id)}/reclaims/collect`, { requestToken })
+    remember(seat, name)
     return seat
   },
 }

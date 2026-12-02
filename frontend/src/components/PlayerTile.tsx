@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { PlayerState } from '../api/types'
 import { IconDrop } from './Icons'
@@ -8,22 +9,28 @@ export function PlayerTile({
   life,
   recent,
   isHost,
+  tag,
   onClick,
 }: {
   player: PlayerState
   life: number
   recent?: number
   isHost?: boolean
+  /** Extra line under the name (Treachery role). */
+  tag?: ReactNode
   onClick?: () => void
 }) {
   const { t } = useTranslation()
   const out = player.isEliminated || player.conceded
   const body = (
     <>
-      <span className="flex min-w-0 flex-1 items-baseline gap-2 text-left">
-        <span className={`truncate font-display text-xl ${out ? 'line-through' : ''}`}>{player.displayName}</span>
-        {isHost && <span className="shrink-0 text-xs italic text-brass">{t('game.host')}</span>}
-        {out && <span className="shrink-0 text-xs italic">{player.conceded ? t('game.conceded') : t('game.eliminated')}</span>}
+      <span className="flex min-w-0 flex-1 flex-col text-left">
+        <span className="flex min-w-0 items-baseline gap-2">
+          <span className={`truncate font-display text-xl ${out ? 'line-through' : ''}`}>{player.displayName}</span>
+          {isHost && <span className="shrink-0 text-xs italic text-brass">{t('game.host')}</span>}
+          {out && <span className="shrink-0 text-xs italic">{player.conceded ? t('game.conceded') : t('game.eliminated')}</span>}
+        </span>
+        {tag}
       </span>
       {player.poison > 0 && (
         <span className="flex items-center gap-1 text-sm text-parchment-2">

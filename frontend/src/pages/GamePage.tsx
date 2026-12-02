@@ -13,7 +13,7 @@ import { IconClose } from '../components/Icons'
 import { Button, Card, ErrorBanner, Spinner } from '../components/ui'
 import { useGame } from '../hooks/useGame'
 import { usePendingDeltas, useRecentLifeChanges } from '../hooks/useOptimistic'
-import type { SeatDto } from '../api/types'
+import type { IdentityState, SeatDto } from '../api/types'
 import { clearSeat, getSeat, type Seat } from '../seats'
 
 export function GamePage() {
@@ -73,6 +73,25 @@ export function GamePage() {
       setSheetOpen(true)
     }
   }, [status, seat, spectating])
+
+  // My Treachery identity: only my seat token can fetch it; the shared state never carries it while hidden.
+  const [identity, setIdentity] = useState<IdentityState | null>(null)
+  const dealt = !!game?.treachery && (status === 'InProgress' || status === 'Finished')
+  const seatToken = seat?.seatToken
+  useEffect(() => {
+    if (!dealt || !seatToken) {
+      setIdentity(null)
+      return
+    }
+    let live = true
+    gameHub
+      .myIdentity(id, seatToken)
+      .then((i) => live && setIdentity(i))
+      .catch((e) => live && onError(e))
+    return () => {
+      live = false
+    }
+  }, [dealt, seatToken, id, onError])
 
   // Cancelled game: forget the seat and go home after a moment.
   useEffect(() => {
@@ -187,6 +206,8 @@ export function GamePage() {
           actions={actions}
           recent={recent}
           busy={busy}
+          identity={identity}
+          onReveal={() => void run((tk) => gameHub.revealIdentity(id, tk))}
           onToggleConcede={() => me && void run((tk) => gameHub.toggleConcede(id, tk, me.playerId))}
           onCancelFinish={() => void run((tk) => gameHub.cancelPendingFinish(id, tk))}
           onFinish={() => void run((tk) => gameHub.finishGame(id, tk))}

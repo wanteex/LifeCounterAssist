@@ -84,3 +84,8 @@ public sealed record TreacheryOutcome(TreacheryTeam? Team, IReadOnlyList<string>
     public bool SameAs(TreacheryOutcome? other) =>
         other is not null && Team == other.Team && Winners.Order().SequenceEqual(other.Winners.Order());
 }
+
+/// <summary>A pending request to take back a hidden seat, shown to the host for approval.</summary>
+/// <param name="PlayerId">Seat being reclaimed.</param>
+/// <param name="ExpiresAt">When the request lapses without an answer.</param>
+public sealed record ReclaimRequest(string PlayerId, DateTimeOffset ExpiresAt);

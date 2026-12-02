@@ -18,7 +18,19 @@ public static class ApiEndpoints
         games.MapPost("/{id}/join", (string id, JoinGameRequest request, GameService service, CancellationToken ct) =>
             service.JoinAsync(id, request, ct));
         games.MapGet("/{id}", (string id, GameService service) => service.Get(id));
+        games.MapPost("/{id}/reclaims", (string id, ReclaimRequestBody request, GameService service, CancellationToken ct) =>
+            service.RequestReclaimAsync(id, request.Name, ct));
+        games.MapPost("/{id}/reclaims/collect", (string id, CollectReclaimBody request, GameService service, CancellationToken ct) =>
+            service.CollectReclaimAsync(id, request.RequestToken, ct));
 
         return app;
     }
 }
+
+/// <summary>Body of a seat reclaim request.</summary>
+/// <param name="Name">Display name of the seat.</param>
+public sealed record ReclaimRequestBody(string Name);
+
+/// <summary>Body of a reclaim collection.</summary>
+/// <param name="RequestToken">Ticket secret.</param>
+public sealed record CollectReclaimBody(string RequestToken);

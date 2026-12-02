@@ -466,4 +466,129 @@ public class GameServiceTests
         var seat = await StartedGameAsync();
         Assert.Null(_service.GetIdentity(seat.Game.Id, seat.SeatToken));
     }
+
+    private Task<GameState> Poke(SeatDto seat) =>
+        _service.ActAsync(seat.Game.Id, seat.SeatToken, (s, p) => GameRules.AdjustPoison(s, p, p, 0, _clock.GetUtcNow()));
+
+    [Fact]
+    public async Task Join_TreacheryInProgress_ReclaimOfOther_NeedsHost()
+    {
+        var seats = await TreacheryGameAsync();
+        var ex = await Assert.ThrowsAsync<DomainException>(() => _service.JoinAsync(seats[0].Game.Id, new JoinGameRequest("p1")));
+        Assert.Equal("reclaim_needs_host", ex.Code);
+        await Poke(seats[1]);
+    }
+
+    [Fact]
+    public async Task Join_TreacheryInProgress_HostReclaim_Allowed()
+    {
+        var seats = await TreacheryGameAsync();
+        var seat = await _service.JoinAsync(seats[0].Game.Id, new JoinGameRequest("Host"));
+        Assert.True(seat.Reclaimed);
+        Assert.Equal(seats[0].PlayerId, seat.PlayerId);
+    }
+
+    [Fact]
+    public async Task Join_NotTreachery_ReclaimUnchanged()
+    {
+        var seat = await StartedGameAsync();
+        var again = await _service.JoinAsync(seat.Game.Id, new JoinGameRequest("Guest"));
+        Assert.True(again.Reclaimed);
+    }
+
+    [Fact]
+    public async Task Join_TreacheryLobby_ReclaimUnchanged()
+    {
+        var host = await _service.CreateAsync(new CreateGameRequest("Host"));
+        await _service.JoinAsync(host.Game.Id, new JoinGameRequest("Bea"));
+        await _service.ActAsync(host.Game.Id, host.SeatToken, (s, p) =>
+            GameRules.UpdateSettings(s, p, new GameSettings(40, GameMode.Normal, null, new TreacherySettings(true)), _clock.GetUtcNow()));
+        var again = await _service.JoinAsync(host.Game.Id, new JoinGameRequest("Bea"));
+        Assert.True(again.Reclaimed);
+    }
+
+    [Fact]
+    public async Task Reclaim_Request_SetsPendingAndBroadcasts()
+    {
+        var seats = await TreacheryGameAsync();
+        var ticket = await _service.RequestReclaimAsync(seats[0].Game.Id, "p1");
+        Assert.Equal(seats[1].PlayerId, ticket.PlayerId);
+        var pending = _notifier.Updated[^1].PendingReclaim!;
+        Assert.Equal(seats[1].PlayerId, pending.PlayerId);
+        Assert.Equal(_clock.GetUtcNow() + TimeSpan.FromMinutes(2), pending.ExpiresAt);
+    }
+
+    [Fact]
+    public async Task Reclaim_Approve_CollectGivesNewSeat_OldTokenInvalid()
+    {
+        var seats = await TreacheryGameAsync();
+        var id = seats[0].Game.Id;
+        var ticket = await _service.RequestReclaimAsync(id, "P1");
+        await _service.ResolveReclaimAsync(id, seats[0].SeatToken, true);
+        Assert.Null(_notifier.Updated[^1].PendingReclaim);
+        var seat = await _service.CollectReclaimAsync(id, ticket.RequestToken);
+        Assert.True(seat.Reclaimed);
+        Assert.Equal(seats[1].PlayerId, seat.PlayerId);
+        AssertOnlyLeaderVisible(seat.Game);
+        Assert.Equal(seats[1].PlayerId, _service.GetIdentity(id, seat.SeatToken)!.PlayerId);
+        var old = await Assert.ThrowsAsync<ForbiddenException>(() => Poke(seats[1]));
+        Assert.Equal("invalid_seat", old.Code);
+        var twice = await Assert.ThrowsAsync<DomainException>(() => _service.CollectReclaimAsync(id, ticket.RequestToken));
+        Assert.Equal("reclaim_expired", twice.Code);
+    }
+
+    [Fact]
+    public async Task Reclaim_CollectBeforeDecision_Pending()
+    {
+        var seats = await TreacheryGameAsync();
+        var ticket = await _service.RequestReclaimAsync(seats[0].Game.Id, "P1");
+        var ex = await Assert.ThrowsAsync<DomainException>(() => _service.CollectReclaimAsync(seats[0].Game.Id, ticket.RequestToken));
+        Assert.Equal("reclaim_pending", ex.Code);
+    }
+
+    [Fact]
+    public async Task Reclaim_Refuse_CollectRefused()
+    {
+        var seats = await TreacheryGameAsync();
+        var id = seats[0].Game.Id;
+        var ticket = await _service.RequestReclaimAsync(id, "P1");
+        await _service.ResolveReclaimAsync(id, seats[0].SeatToken, false);
+        var ex = await Assert.ThrowsAsync<DomainException>(() => _service.CollectReclaimAsync(id, ticket.RequestToken));
+        Assert.Equal("reclaim_refused", ex.Code);
+        await Poke(seats[1]);
+    }
+
+    [Fact]
+    public async Task Reclaim_NotHost_Forbidden()
+    {
+        var seats = await TreacheryGameAsync();
+        await _service.RequestReclaimAsync(seats[0].Game.Id, "P1");
+        var ex = await Assert.ThrowsAsync<ForbiddenException>(() => _service.ResolveReclaimAsync(seats[0].Game.Id, seats[2].SeatToken, true));
+        Assert.Equal("host_only", ex.Code);
+    }
+
+    [Fact]
+    public async Task Reclaim_Expires_AfterTwoMinutes()
+    {
+        var seats = await TreacheryGameAsync();
+        var id = seats[0].Game.Id;
+        var ticket = await _service.RequestReclaimAsync(id, "P1");
+        _clock.Advance(TimeSpan.FromMinutes(2) + TimeSpan.FromSeconds(1));
+        await _service.TickAsync();
+        Assert.Null(_service.Get(id).PendingReclaim);
+        var ex = await Assert.ThrowsAsync<DomainException>(() => _service.CollectReclaimAsync(id, ticket.RequestToken));
+        Assert.Equal("reclaim_expired", ex.Code);
+    }
+
+    [Fact]
+    public async Task Reclaim_NewRequest_ReplacesOld()
+    {
+        var seats = await TreacheryGameAsync();
+        var id = seats[0].Game.Id;
+        var first = await _service.RequestReclaimAsync(id, "P1");
+        await _service.RequestReclaimAsync(id, "P2");
+        Assert.Equal(seats[2].PlayerId, _service.Get(id).PendingReclaim!.PlayerId);
+        var ex = await Assert.ThrowsAsync<DomainException>(() => _service.CollectReclaimAsync(id, first.RequestToken));
+        Assert.Equal("reclaim_expired", ex.Code);
+    }
 }

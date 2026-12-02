@@ -62,6 +62,13 @@ public sealed class GameHub(GameService games, TimeProvider clock) : Hub
     public Task RevealIdentity(string gameId, string seatToken) =>
         games.ActAsync(gameId, seatToken, (s, p) => GameRules.RevealIdentity(s, p, clock.GetUtcNow()));
 
+    /// <summary>Approves or refuses the pending seat reclaim (host only).</summary>
+    /// <param name="gameId">Game identifier.</param>
+    /// <param name="seatToken">Host's seat token.</param>
+    /// <param name="approve">Whether the seat is handed back.</param>
+    /// <returns>A task.</returns>
+    public Task ResolveReclaim(string gameId, string seatToken, bool approve) => games.ResolveReclaimAsync(gameId, seatToken, approve);
+
     /// <summary>Changes the game settings (host only, lobby only).</summary>
     /// <param name="gameId">Game identifier.</param>
     /// <param name="seatToken">Caller's seat token.</param>

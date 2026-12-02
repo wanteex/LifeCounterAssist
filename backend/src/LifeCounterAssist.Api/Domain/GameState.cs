@@ -135,6 +135,9 @@ public sealed class GameState
     /// <summary>Gets or sets the seated players, in seat order.</summary>
     public List<PlayerState> Players { get; set; } = [];
 
+    /// <summary>Gets or sets the seat reclaim waiting for the host's answer, if any.</summary>
+    public ReclaimRequest? PendingReclaim { get; set; }
+
     /// <summary>Gets or sets the Treachery identities. Only revealed ones may leave the server.</summary>
     public List<IdentityState> Identities { get; set; } = [];
 

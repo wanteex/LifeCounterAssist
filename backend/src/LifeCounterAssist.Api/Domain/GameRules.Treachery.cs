@@ -119,4 +119,22 @@ public static partial class GameRules
             state.SuppressedOutcome = null;
         }
     }
+
+    /// <summary>Gets a value indicating whether taking back this seat needs the host's approval.</summary>
+    /// <param name="state">Game state.</param>
+    /// <param name="playerId">Seat being reclaimed.</param>
+    /// <returns><see langword="true"/> for a non-host seat of a Treachery game in progress.</returns>
+    public static bool ReclaimNeedsHost(GameState state, string playerId) =>
+        state.Status == GameStatus.InProgress && state.Treachery is not null && playerId != state.HostPlayerId;
+
+    /// <summary>Shows or clears the reclaim request the host must answer.</summary>
+    /// <param name="state">Game state.</param>
+    /// <param name="actor">Player at the origin of the change.</param>
+    /// <param name="request">New request, or <see langword="null"/> to clear it.</param>
+    /// <param name="now">Current time.</param>
+    public static void SetPendingReclaim(GameState state, string actor, ReclaimRequest? request, DateTimeOffset now)
+    {
+        state.PendingReclaim = request;
+        AddLog(state, new GameLogEntry(now, actor, request is null ? "reclaim_closed" : "reclaim_requested", request?.PlayerId), now);
+    }
 }

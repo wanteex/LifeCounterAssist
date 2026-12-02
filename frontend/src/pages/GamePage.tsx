@@ -15,7 +15,7 @@ import { Button, Card, ErrorBanner, Spinner } from '../components/ui'
 import { useGame } from '../hooks/useGame'
 import { usePendingDeltas, useRecentLifeChanges } from '../hooks/useOptimistic'
 import type { GameState, IdentityState, ReclaimTicket, SeatDto } from '../api/types'
-import { clearSeat, getSeat, type Seat } from '../seats'
+import { clearSeat, getReclaim, getSeat, saveReclaim, type Seat } from '../seats'
 
 export function GamePage() {
   const { t } = useTranslation()
@@ -76,7 +76,14 @@ export function GamePage() {
   }, [status, seat, spectating])
 
   // Taking back a hidden seat: ask the host, wait for the answer, then collect the seat.
-  const [ticket, setTicket] = useState<(ReclaimTicket & { name: string }) | null>(null)
+  const [ticket, setTicketState] = useState<(ReclaimTicket & { name: string }) | null>(() => getReclaim(id))
+  const setTicket = useCallback(
+    (next: (ReclaimTicket & { name: string }) | null) => {
+      saveReclaim(id, next)
+      setTicketState(next)
+    },
+    [id],
+  )
   const askHost = useCallback(
     (name: string) => {
       setSheetOpen(false)
@@ -86,7 +93,7 @@ export function GamePage() {
         .then((tk) => setTicket({ ...tk, name }))
         .catch((e) => setActionError(errorCode(e)))
     },
-    [id],
+    [id, setTicket],
   )
   const askedFromHome = useRef(false)
   useEffect(() => {
@@ -118,7 +125,7 @@ export function GamePage() {
     return () => {
       live = false
     }
-  }, [ticket, pendingFor, id])
+  }, [ticket, pendingFor, id, setTicket])
 
   // My Treachery identity: only my seat token can fetch it; the shared state never carries it while hidden.
   const [identity, setIdentity] = useState<IdentityState | null>(null)

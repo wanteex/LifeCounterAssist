@@ -1,6 +1,8 @@
 import { QRCodeSVG } from 'qrcode.react'
 import { useTranslation } from 'react-i18next'
-import { MAX_PLAYERS, type GameState } from '../api/types'
+import { MAX_PLAYERS, TREACHERY_MIN_PLAYERS, type GameSettings, type GameState } from '../api/types'
+import { distribution, ROLE_COLOR, ROLES } from '../treachery/roles'
+import { GameSettingsForm, settingsOf } from './GameSettingsForm'
 import { SeatTable } from './SeatTable'
 import { Button } from './ui'
 
@@ -15,6 +17,7 @@ export function GameLobby({
   onSwap,
   onSetFirst,
   onDraw,
+  onUpdateSettings,
 }: {
   game: GameState
   myId: string | null
@@ -25,6 +28,7 @@ export function GameLobby({
   onSwap: (a: string, b: string) => void
   onSetFirst: (playerId: string) => void
   onDraw: () => void
+  onUpdateSettings: (settings: GameSettings) => void
 }) {
   const { t } = useTranslation()
   const isHost = myId !== null && myId === game.hostPlayerId
@@ -38,7 +42,26 @@ export function GameLobby({
         </span>
       </header>
 
-      <SeatTable game={game} editable={isHost} busy={busy} onSwap={onSwap} onSetFirst={onSetFirst} onDraw={onDraw} />
+      {game.treachery && <TreacheryInfo game={game} />}
+
+      <SeatTable
+        game={game}
+        editable={isHost}
+        busy={busy}
+        showFirstPlayer={!game.treachery}
+        onSwap={onSwap}
+        onSetFirst={onSetFirst}
+        onDraw={onDraw}
+      />
+
+      {isHost && (
+        <details className="rounded-md border border-rule-soft bg-ink-raised px-4 py-3" open>
+          <summary className="cursor-pointer text-xs uppercase tracking-[0.18em] text-muted">{t('game.settings')}</summary>
+          <div className="pt-4">
+            <GameSettingsForm value={settingsOf(game)} onChange={onUpdateSettings} disabled={busy} />
+          </div>
+        </details>
+      )}
 
       {myId !== null && (
         // Invite link: before the start it asks for a name and seats the newcomer.
@@ -57,7 +80,7 @@ export function GameLobby({
 
       {isHost ? (
         <div className="flex flex-col gap-1">
-          <Button size="lg" onClick={onStart} disabled={busy || game.players.length < 2}>
+          <Button size="lg" onClick={onStart} disabled={busy || game.players.length < (game.treachery ? TREACHERY_MIN_PLAYERS : 2)}>
             {t('game.startGame')}
           </Button>
           <Button variant="ghost" onClick={onCancel} disabled={busy}>
@@ -73,5 +96,35 @@ export function GameLobby({
         </div>
       ) : null}
     </div>
+  )
+}
+
+/** Treachery block of the lobby: powers or not, and the role distribution for the current table. */
+function TreacheryInfo({ game }: { game: GameState }) {
+  const { t } = useTranslation()
+  const count = game.players.length
+  const roles = distribution(count)
+  return (
+    <section className="flex flex-col gap-2.5 rounded-md border border-rule bg-ink-raised px-4 py-3.5" data-testid="treachery-info">
+      <span className="text-xs uppercase tracking-[0.18em] text-brass">
+        {t(game.treachery?.withPowers ? 'treachery.withPowers' : 'treachery.withoutPowers')}
+      </span>
+      {count < TREACHERY_MIN_PLAYERS ? (
+        <p className="text-sm italic text-parchment-2">{t('treachery.needPlayers', { min: TREACHERY_MIN_PLAYERS })}</p>
+      ) : (
+        <div className="flex flex-wrap gap-2 font-display">
+          {ROLES.filter((r) => roles[r] > 0).map((r) => (
+            <span
+              key={r}
+              className="rounded-full border px-2.5 py-1"
+              style={r === 'Leader' ? { borderColor: ROLE_COLOR.Leader, color: ROLE_COLOR.Leader } : { borderColor: 'var(--color-rule)' }}
+            >
+              {t(`treachery.count.${r}`, { count: roles[r] })}
+            </span>
+          ))}
+        </div>
+      )}
+      <span className="text-sm italic text-muted">{t('treachery.lobbyHint')}</span>
+    </section>
   )
 }

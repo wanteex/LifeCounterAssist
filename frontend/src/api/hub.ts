@@ -1,6 +1,6 @@
 import { HubConnectionBuilder, HubConnectionState, LogLevel, type HubConnection } from '@microsoft/signalr'
 import { config } from '../config'
-import type { GameState, GameSummary } from './types'
+import type { GameSettings, GameState, GameSummary, IdentityState } from './types'
 
 type Listener = () => void
 
@@ -92,6 +92,10 @@ export const gameHub = {
   watchList: () => invoke<GameSummary[]>('WatchList'),
   watchScreen: () => invoke<GameState | null>('WatchScreen'),
   startGame: (gameId: string, seatToken: string) => invoke('StartGame', gameId, seatToken),
+  updateSettings: (gameId: string, seatToken: string, settings: GameSettings) => invoke('UpdateSettings', gameId, seatToken, settings),
+  myIdentity: (gameId: string, seatToken: string) => invoke<IdentityState | null>('MyIdentity', gameId, seatToken),
+  revealIdentity: (gameId: string, seatToken: string) => invoke('RevealIdentity', gameId, seatToken),
+  resolveReclaim: (gameId: string, seatToken: string, approve: boolean) => invoke('ResolveReclaim', gameId, seatToken, approve),
   cancelGame: (gameId: string, seatToken: string) => invoke('CancelGame', gameId, seatToken),
   leaveGame: (gameId: string, seatToken: string) => invoke('LeaveGame', gameId, seatToken),
   swapSeats: (gameId: string, seatToken: string, playerA: string, playerB: string) =>

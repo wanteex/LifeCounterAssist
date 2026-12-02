@@ -164,6 +164,7 @@ export function GamePage() {
           onSwap={(a, b) => void run((tk) => gameHub.swapSeats(id, tk, a, b))}
           onSetFirst={(pid) => void run((tk) => gameHub.setFirstPlayer(id, tk, pid))}
           onDraw={() => void run((tk) => gameHub.drawFirstPlayer(id, tk))}
+          onUpdateSettings={(settings) => void run((tk) => gameHub.updateSettings(id, tk, settings))}
         />
         {!me && <Button onClick={() => setSheetOpen(true)}>{t('home.join')}</Button>}
       </>

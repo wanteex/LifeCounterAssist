@@ -93,6 +93,12 @@ const fr: Translation = {
     reclaimAsk: '{{name}} veut reprendre sa place.',
     reclaimApprove: 'Autoriser',
     reclaimRefuse: 'Refuser',
+    countdown: {
+      Leader: 'Le Leader et ses Gardiens gagnent dans {{seconds}} s…',
+      Assassins: 'Les Assassins gagnent dans {{seconds}} s…',
+      Traitor: 'Le Traître gagne dans {{seconds}} s…',
+      Nobody: 'Personne ne gagne · fin dans {{seconds}} s…',
+    },
     goalLabel: 'Objectif',
     unveilCost: 'Coût de révélation',
     undercover: 'Infiltré : révélable seulement après la révélation d’une autre identité ou une attaque contre le Leader.',

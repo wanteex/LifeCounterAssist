@@ -92,6 +92,12 @@ const en = {
     reclaimAsk: '{{name}} wants to take back their seat.',
     reclaimApprove: 'Approve',
     reclaimRefuse: 'Refuse',
+    countdown: {
+      Leader: 'The Leader and the Guardians win in {{seconds}} s…',
+      Assassins: 'The Assassins win in {{seconds}} s…',
+      Traitor: 'The Traitor wins in {{seconds}} s…',
+      Nobody: 'Nobody wins · ending in {{seconds}} s…',
+    },
     goalLabel: 'Goal',
     unveilCost: 'Unveil cost',
     undercover: 'Undercover: unveil only once another identity was revealed or the Leader was attacked.',

@@ -19,10 +19,14 @@ export function FinishCountdown({ game, onCancel }: { game: GameState; onCancel?
   if (at === null) return null
   const winner = game.players.find((p) => p.playerId === game.pendingWinnerPlayerId)
   const seconds = Math.max(0, Math.ceil((at - now) / 1000))
+  // Treachery: only the winning side is public, never its members.
+  const label = game.pendingOutcome
+    ? t(`treachery.countdown.${game.pendingOutcome.team ?? 'Nobody'}`, { seconds })
+    : t('game.countdown', { name: winner?.displayName ?? '', seconds })
 
   return (
     <div role="status" className="flex items-center justify-between gap-3 rounded-md border border-brass bg-ink-active px-4 py-3 text-parchment">
-      <span className="font-display text-lg font-bold text-brass">{t('game.countdown', { name: winner?.displayName ?? '', seconds })}</span>
+      <span className="font-display text-lg font-bold text-brass">{label}</span>
       {onCancel && (
         <Button variant="secondary" onClick={onCancel}>
           {t('game.cancelCountdown')}

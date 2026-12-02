@@ -175,6 +175,10 @@ const en = {
   },
   turn: {
     timeUp: "Time's up!",
+    hurry: 'Hurry up',
+    lastSeconds: 'Last seconds · {{n}}',
+    soundOn: 'Turn sound on',
+    soundOff: 'Mute',
     of: "{{name}}'s turn",
     yours: 'Your turn',
     round: 'Round {{n}}',
@@ -188,7 +192,7 @@ const en = {
     skipping: 'Passing to the next player…',
     penalty: '−{{n}} life',
   },
-  screen: { timeUp: "Time's up", judging: 'The cat is judging', scan: 'Scan to play', lobbyOf: "{{name}}'s game · {{life}} life", finished: 'Game over', watch: 'Scan to watch' },
+  screen: { enableSound: '🔈 Turn sound on', timeUp: "Time's up", judging: 'The cat is judging', scan: 'Scan to play', lobbyOf: "{{name}}'s game · {{life}} life", finished: 'Game over', watch: 'Scan to watch' },
   errors: {
     treachery_needs_players: 'Treachery needs at least 4 players.',
     treachery_only: 'Treachery games only.',

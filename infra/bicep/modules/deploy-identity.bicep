@@ -9,7 +9,7 @@ param location string
 @description('Managed identity name.')
 param identityName string
 
-@description('GitHub repository allowed to log in, as owner/name.')
+@description('GitHub repository allowed to log in, as it appears in the OIDC subject (owner@ownerId/name@repoId).')
 param githubRepository string
 
 @description('GitHub environment the deploy job runs in.')

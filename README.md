@@ -81,6 +81,10 @@ az login --tenant <domaine-du-tenant>
 $sub = "<id-de-l-abonnement>"
 az account show --subscription $sub --query name -o tsv   # vérifier le nom avant de créer quoi que ce soit
 
+# Abonnement neuf : active les fournisseurs utilisés (l'identité GitHub n'en a pas le droit)
+az provider register --subscription $sub --namespace Microsoft.App --wait
+az provider register --subscription $sub --namespace Microsoft.OperationalInsights --wait
+
 $env:LCA_BUDGET_EMAIL = "<email-des-alertes>"
 az deployment sub create --subscription $sub --location francecentral --name lca-bootstrap --parameters infra/bicep/bootstrap.bicepparam
 # (ajoute --parameters deployBudget=false si l'offre de l'abonnement refuse les budgets)

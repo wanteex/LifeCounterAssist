@@ -18,8 +18,8 @@ param tags object = {
 
 /* GitHub parameters */
 
-@description('GitHub repository allowed to deploy, as owner/name.')
-param githubRepository string = 'wanteex/LifeCounterAssist'
+@description('GitHub repository allowed to deploy, as GitHub writes it in the OIDC subject: owner@ownerId/name@repoId (immutable ids, public).')
+param githubRepository string = 'wanteex@38938399/LifeCounterAssist@1472853588'
 
 @description('GitHub environment the deploy job runs in.')
 param githubEnvironment string = 'azure'

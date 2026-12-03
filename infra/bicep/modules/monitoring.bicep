@@ -12,6 +12,9 @@ param workspaceName string
 @description('Log retention in days.')
 param retentionInDays int
 
+@description('Daily ingestion cap in GB.')
+param dailyQuotaGb string
+
 @description('Resource tags.')
 param tags object
 
@@ -26,6 +29,9 @@ resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
       name: 'PerGB2018'
     }
     retentionInDays: retentionInDays
+    workspaceCapping: {
+      dailyQuotaGb: json(dailyQuotaGb)
+    }
   }
 }
 

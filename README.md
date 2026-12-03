@@ -29,7 +29,7 @@ PC de la salle /ecran ──SignalR (lecture)─┘   sert aussi le front (wwwro
 | `backend/`           | API ASP.NET Core (REST, hub SignalR `/hubs/game`, `/health`), tests xUnit |
 | `frontend/`          | React 19, Vite, Tailwind CSS, i18next, client SignalR                    |
 | `Dockerfile`         | Image unique : build du front, publication de l'API, front dans `wwwroot` |
-| `infra/bicep/`       | Azure : Container Apps (une app), ACR, Log Analytics, identité managée   |
+| `infra/bicep/`       | Azure : Container Apps (une app), Log Analytics, identité de déploiement, budget |
 | `docker-compose.yml` | Lance l'image unique en local                                            |
 
 L'API sert le front compilé : même origine, pas de CORS ni de configuration côté client. Les routes `/api/...` inconnues renvoient 404.
@@ -68,25 +68,37 @@ L'app est servie sur <http://localhost:8080> (écran de salle sur `/ecran`, sant
 
 ## Déploiement sur Azure
 
-L'infrastructure se déploie en deux passes : la première crée le registre et l'identité, la seconde crée la Container App une fois l'image poussée.
+Le workflow **Deploy to Azure** (`.github/workflows/deploy-azure.yml`) construit l'image amd64, la publie sur GHCR (tag `<sha>-amd64`), puis déploie `infra/bicep/main.bicep` dans `rg-lca-prod-001` : Log Analytics plafonné à 0,1 Go/jour, environnement Container Apps et l'app (0,25 vCPU / 0,5 Gi, une seule instance, image GHCR publique tirée sans identifiants). Comme pour la Pi, il se lance à la main : un déploiement coupe les parties en cours. Coût attendu : quelques euros par mois.
+
+### Mise en place (une seule fois, par le propriétaire de l'abonnement)
+
+`infra/bicep/bootstrap.bicep` crée le groupe de ressources, l'identité avec laquelle GitHub se connecte (OIDC, aucun secret, rôle Contributor sur ce groupe uniquement) et un budget mensuel de 130 avec alertes email à 20, 50 et 100.
 
 ```powershell
-$rg = "rg-lca-prod-001"
-az group create --name $rg --location francecentral
+# Session az isolée : ne touche pas aux autres comptes du poste
+$env:AZURE_CONFIG_DIR = "$HOME\.azure-lca"
+az login --tenant <domaine-du-tenant>
+$sub = "<id-de-l-abonnement>"
+az account show --subscription $sub --query name -o tsv   # vérifier le nom avant de créer quoi que ce soit
 
-# 1. Socle (imageTag laissé à null)
-az deployment group create --resource-group $rg --template-file infra/bicep/main.bicep --parameters infra/bicep/main.bicepparam
-$acr = az deployment group show --resource-group $rg --name main --query properties.outputs.registryName.value -o tsv
+# Abonnement neuf : active les fournisseurs utilisés (l'identité GitHub n'en a pas le droit)
+az provider register --subscription $sub --namespace Microsoft.App --wait
+az provider register --subscription $sub --namespace Microsoft.OperationalInsights --wait
 
-# 2. Image, construite dans ACR (pas besoin de Docker en local)
-$tag = "1.0.0"
-az acr build --registry $acr --image "lca-app:$tag" .
-
-# 3. Application
-az deployment group create --resource-group $rg --template-file infra/bicep/main.bicep --parameters infra/bicep/main.bicepparam --parameters imageTag=$tag
+$env:LCA_BUDGET_EMAIL = "<email-des-alertes>"
+az deployment sub create --subscription $sub --location francecentral --name lca-bootstrap --parameters infra/bicep/bootstrap.bicepparam
+# (ajoute --parameters deployBudget=false si l'offre de l'abonnement refuse les budgets)
 ```
 
-La sortie `appUrl` donne l'URL publique : c'est elle qu'encode le QR code (ouvre `<appUrl>/ecran` sur le PC de la salle). Pour une mise à jour, reconstruis l'image avec un nouveau tag puis relance l'étape 3.
+Puis, dans GitHub (Settings → Environments), crée l'environnement **azure** avec trois secrets :
+
+| Secret                  | Valeur                                              |
+| ----------------------- | --------------------------------------------------- |
+| `AZURE_CLIENT_ID`       | sortie `deployClientId` du bootstrap                |
+| `AZURE_TENANT_ID`       | sortie `tenantId` du bootstrap                      |
+| `AZURE_SUBSCRIPTION_ID` | id de l'abonnement                                  |
+
+Lance ensuite **Deploy to Azure** (onglet Actions, **Run workflow**). Le résumé du job donne l'URL publique : c'est elle qu'encode le QR code (ouvre `<url>/ecran` sur le PC de la salle).
 
 ## Déploiement sur Raspberry Pi
 

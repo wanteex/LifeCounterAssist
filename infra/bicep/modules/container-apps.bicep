@@ -1,5 +1,5 @@
 metadata name = 'Container Apps'
-metadata description = 'Deploys the Container Apps environment and the single app serving the API, SignalR hub and front (one replica, WebSocket-capable ingress).'
+metadata description = 'Deploys the Container Apps environment and the single app serving the API, SignalR hub and front (one replica, WebSocket-capable ingress, public image pulled anonymously).'
 
 /* Parameters */
 
@@ -8,11 +8,6 @@ param location string
 
 @description('Resource tags.')
 param tags object
-
-/* Identity parameters */
-
-@description('Name of the existing user-assigned managed identity used for image pulls.')
-param identityName string
 
 /* Monitoring parameters */
 
@@ -27,17 +22,10 @@ param environmentName string
 @description('Container app name.')
 param appName string
 
-@description('Container registry login server.')
-param registryLoginServer string
-
-@description('Full image reference, for example myregistry.azurecr.io/lca-app:1.0.0.')
+@description('Full image reference of a public image, for example ghcr.io/wanteex/lifecounterassist:<sha>-amd64.')
 param image string
 
 /* Resources */
-
-resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = {
-  name: identityName
-}
 
 resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' existing = {
   name: workspaceName
@@ -68,23 +56,11 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
   name: appName
   location: location
   tags: tags
-  identity: {
-    type: 'UserAssigned'
-    userAssignedIdentities: {
-      '${identity.id}': {}
-    }
-  }
   properties: {
     environmentId: environment.id
     workloadProfileName: 'Consumption'
     configuration: {
       activeRevisionsMode: 'Single'
-      registries: [
-        {
-          server: registryLoginServer
-          identity: identity.id
-        }
-      ]
       ingress: {
         external: true
         targetPort: 8080
@@ -98,8 +74,9 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
           name: 'app'
           image: image
           resources: {
-            cpu: json('0.5')
-            memory: '1Gi'
+            // Smallest Consumption size: plenty for one table of 8 players, and half the cost.
+            cpu: json('0.25')
+            memory: '0.5Gi'
           }
           env: [
             { name: 'ASPNETCORE_ENVIRONMENT', value: 'Production' }

@@ -1,7 +1,7 @@
 metadata name = 'Life Counter Assist'
-metadata description = 'Deploys Life Counter Assist on Azure: Log Analytics, Container Registry, a managed identity and, once the image is pushed, the single Container App (API and front).'
+metadata description = 'Deploys Life Counter Assist in its resource group: a capped Log Analytics workspace, the Container Apps environment and the single Container App (API and front) pulling the public GHCR image. Run by the deploy workflow; bootstrap.bicep creates the resource group first.'
 
-import { DeploymentConfig, resourceName, uniqueResourceName } from 'types.bicep'
+import { DeploymentConfig, resourceName } from 'types.bicep'
 
 /* Common parameters */
 
@@ -21,17 +21,13 @@ param tags object = {
 @maxValue(730)
 param logRetentionInDays int = 30
 
+@description('Daily Log Analytics ingestion cap in GB, keeps log costs near zero.')
+param logDailyQuotaGb string = '0.1'
+
 /* Compute parameters */
 
-@description('Container registry SKU.')
-param registrySku 'Basic' | 'Standard' | 'Premium' = 'Basic'
-
-@description('Image tag to deploy. (Leave null on the first deployment, push the image, then redeploy with a tag to create the app.)')
-param imageTag string?
-
-/* Variables */
-
-var isAppDeployed bool = !empty(imageTag)
+@description('Full image reference, for example ghcr.io/wanteex/lifecounterassist:<sha>-amd64.')
+param image string
 
 /* Modules */
 
@@ -40,48 +36,23 @@ module monitoring 'modules/monitoring.bicep' = {
     location: common.location
     workspaceName: resourceName('log', common, '')
     retentionInDays: logRetentionInDays
+    dailyQuotaGb: logDailyQuotaGb
     tags: tags
   }
 }
 
-module registry 'modules/registry.bicep' = {
-  params: {
-    location: common.location
-    registryName: uniqueResourceName('cr', common, resourceGroup().id)
-    sku: registrySku
-    tags: tags
-  }
-}
-
-module identity 'modules/identity.bicep' = {
-  params: {
-    location: common.location
-    identityName: resourceName('id', common, '')
-    registryName: registry.outputs.registryName
-    tags: tags
-  }
-}
-
-module app 'modules/container-apps.bicep' = if (isAppDeployed) {
+module app 'modules/container-apps.bicep' = {
   params: {
     location: common.location
     tags: tags
-    identityName: identity.outputs.identityName
     workspaceName: monitoring.outputs.workspaceName
     environmentName: resourceName('cae', common, '')
     appName: resourceName('ca', common, 'app')
-    registryLoginServer: registry.outputs.loginServer
-    image: '${registry.outputs.loginServer}/lca-app:${imageTag}'
+    image: image
   }
 }
 
 /* Outputs */
 
-@description('Container registry name, used with az acr build.')
-output registryName string = registry.outputs.registryName
-
-@description('Container registry login server.')
-output registryLoginServer string = registry.outputs.loginServer
-
-@description('Public URL of the app, when deployed.')
-output appUrl string? = isAppDeployed ? app!.outputs.appUrl : null
+@description('Public URL of the app.')
+output appUrl string = app.outputs.appUrl

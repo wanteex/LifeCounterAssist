@@ -7,5 +7,5 @@ param common = {
   location: 'francecentral'
 }
 
-// Set after the first deployment and image push, for example: az deployment group create ... --parameters imageTag=1.0.0
-param imageTag = null
+// The deploy workflow sets LCA_IMAGE to the image it just pushed (ghcr.io/wanteex/lifecounterassist:<sha>-amd64).
+param image = readEnvironmentVariable('LCA_IMAGE', 'ghcr.io/wanteex/lifecounterassist:latest')

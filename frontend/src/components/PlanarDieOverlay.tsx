@@ -1,10 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { GameState, PlanarDieFace, PlanarRoll } from '../api/types'
+import { cardName, chaosText, planarCard } from '../planechase/cards'
 import { faceKey } from './PlanarBar'
+import { PlaneCard } from './PlaneCard'
 
 const ROLL_MS = 2600
 const RESULT_MS = 3500
+// Chaos and new plane: the result is named briefly, then the card stays up long enough to read.
+const RESULT_FLASH_MS = 1500
+const READ_MS = 15000
 
 // Cube faces: where each sits, and the cube rotation (x, y in degrees) that turns it towards the viewer.
 type Side = 'front' | 'back' | 'right' | 'left' | 'top' | 'bottom'
@@ -91,35 +96,58 @@ function Die({ roll }: { roll: PlanarRoll }) {
   )
 }
 
-/** Room screen: each new planar roll is thrown across the screen, then its face is named in large. A roll made
- * before the page opened is not replayed. */
+type Show =
+  | { kind: 'roll'; roll: PlanarRoll; phase: 'rolling' | 'result' }
+  | { kind: 'chaos'; roll: PlanarRoll; cardId: string }
+  | { kind: 'plane'; cardId: string }
+
+/** Room screen: each new planar roll is thrown across the screen, then its result is shown. Chaos puts the plane
+ * and its chaos ability in large; a new plane (rolled or walked to) is shown in large so the table can read it.
+ * Rolls and planes from before the page opened are not replayed. */
 export function PlanarDieOverlay({ game }: { game: GameState }) {
   const { t } = useTranslation()
   const roll = game.planar?.lastRoll ?? null
-  const seen = useRef<number>(roll?.number ?? 0)
-  const [shown, setShown] = useState<{ roll: PlanarRoll; phase: 'rolling' | 'result' } | null>(null)
+  const cardId = game.planar?.currentCardId ?? null
+  const seenRoll = useRef<number>(roll?.number ?? 0)
+  const seenCard = useRef<string | null>(cardId)
+  const timers = useRef<number[]>([])
+  const [shown, setShown] = useState<Show | null>(null)
 
-  // Keyed on the roll number: other game updates (life, turn) must not restart or cut the animation.
+  // A new sequence cancels the previous one; other game updates (life, turn) leave it alone.
+  const play = (steps: [number, Show | null][]) => {
+    timers.current.forEach(clearTimeout)
+    timers.current = steps.map(([at, show]) => window.setTimeout(() => setShown(show), at))
+  }
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+
   const latest = useRef(roll)
   latest.current = roll
   const number = roll?.number ?? 0
   useEffect(() => {
     const current = latest.current
-    if (!current || number <= seen.current) return
-    seen.current = number
-    setShown({ roll: current, phase: 'rolling' })
-    const toResult = setTimeout(() => setShown({ roll: current, phase: 'result' }), ROLL_MS)
-    const hide = setTimeout(() => setShown(null), ROLL_MS + RESULT_MS)
-    return () => {
-      clearTimeout(toResult)
-      clearTimeout(hide)
+    if (current && number > seenRoll.current) {
+      seenRoll.current = number
+      seenCard.current = cardId
+      const rolling: Show = { kind: 'roll', roll: current, phase: 'rolling' }
+      const result: Show = { kind: 'roll', roll: current, phase: 'result' }
+      if (current.face === 'Chaos' && cardId)
+        play([[0, rolling], [ROLL_MS, result], [ROLL_MS + RESULT_FLASH_MS, { kind: 'chaos', roll: current, cardId }], [ROLL_MS + RESULT_FLASH_MS + READ_MS, null]])
+      else if (current.face === 'Planeswalk' && cardId)
+        play([[0, rolling], [ROLL_MS, result], [ROLL_MS + RESULT_FLASH_MS, { kind: 'plane', cardId }], [ROLL_MS + RESULT_FLASH_MS + READ_MS, null]])
+      else play([[0, rolling], [ROLL_MS, result], [ROLL_MS + RESULT_MS, null]])
+    } else if (cardId && cardId !== seenCard.current) {
+      // Walked to a new plane with the button.
+      seenCard.current = cardId
+      play([[0, { kind: 'plane', cardId }], [READ_MS, null]])
     }
-  }, [number])
+  }, [number, cardId])
 
   if (!shown) return null
+  if (shown.kind === 'chaos') return <ChaosReveal cardId={shown.cardId} />
+  if (shown.kind === 'plane') return <PlaneReveal cardId={shown.cardId} />
+
   const roller = game.players.find((p) => p.playerId === shown.roll.playerId)?.displayName ?? '?'
   const result = shown.phase === 'result'
-
   return (
     <div className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-[7vh] overflow-hidden transition-colors duration-300 ${result ? 'bg-ink-deep/85' : 'bg-ink-deep'}`} data-testid="planar-die-overlay">
       <Die key={shown.roll.number} roll={shown.roll} />
@@ -127,6 +155,41 @@ export function PlanarDieOverlay({ game }: { game: GameState }) {
         <div className={`font-display text-[11vh] font-bold leading-none ${toneOf(shown.roll.face)}`}>{t(faceKey(shown.roll.face))}</div>
         <div className="text-[3vh] text-muted">{t('planechase.rolledBy', { name: roller })}</div>
       </div>
+    </div>
+  )
+}
+
+// Large enough to read from across the room, kept inside the screen.
+const BIG_CARD = { width: 'min(58vw, 64vh * 936 / 672)' }
+
+/** Chaos: the plane in large and its chaos ability spelled out. */
+function ChaosReveal({ cardId }: { cardId: string }) {
+  const { t, i18n } = useTranslation()
+  const card = planarCard(cardId)
+  const chaos = card ? chaosText(card, i18n.language) : ''
+  return (
+    <div className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-[3vh] bg-ink-deep/95 px-[4vw]" data-testid="planar-chaos">
+      <div className="font-display text-[8vh] font-bold leading-none text-ember">✺ {t('planechase.faceChaos')}</div>
+      <div style={BIG_CARD}>
+        <PlaneCard id={cardId} alt={card ? cardName(card, i18n.language) : ''} className="shadow-2xl" />
+      </div>
+      {chaos && <p className="max-w-[80vw] whitespace-pre-line text-center text-[3.4vh] leading-snug text-parchment">{chaos}</p>}
+    </div>
+  )
+}
+
+/** A new plane or phenomenon, in large, for the table to read. */
+function PlaneReveal({ cardId }: { cardId: string }) {
+  const { t, i18n } = useTranslation()
+  const card = planarCard(cardId)
+  const label = card?.type === 'phenomenon' ? t('planechase.newPhenomenon') : t('planechase.newPlane')
+  return (
+    <div className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-[3vh] bg-ink-deep/95" data-testid="planar-reveal">
+      <div className="text-[3vh] uppercase tracking-[0.25em] text-brass">⟁ {label}</div>
+      <div style={BIG_CARD}>
+        <PlaneCard id={cardId} alt={card ? cardName(card, i18n.language) : ''} className="shadow-2xl" />
+      </div>
+      <div className="font-display text-[6vh] font-bold leading-none">{card ? cardName(card, i18n.language) : ''}</div>
     </div>
   )
 }

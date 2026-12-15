@@ -51,7 +51,7 @@ const en = {
     create: 'Create game',
     settingsLater: 'Starting life, game mode and variant are set next, in the lobby.',
   },
-  planechase: { enable: 'Planechase', enableHint: 'A shared planar deck · the active player rolls the planar die', current: 'Current plane', phenomenon: 'Phenomenon', roll: 'Roll the die', cost: 'cost {{n}}', planeswalk: 'Planeswalk', planeswalkConfirm: 'Move to the next plane?', confirm: 'Confirm', faceChaos: 'CHAOS!', facePlaneswalk: 'PLANESWALK', faceBlank: 'Nothing', rolledBy: 'Rolled by {{name}}', tapToRead: 'Tap to read' },
+  planechase: { enable: 'Planechase', enableHint: 'A shared planar deck · the active player rolls the planar die', current: 'Current plane', phenomenon: 'Phenomenon', roll: 'Roll the die', cost: 'cost {{n}}', planeswalk: 'Planeswalk', planeswalkConfirm: 'Move to the next plane?', confirm: 'Confirm', faceChaos: 'CHAOS!', facePlaneswalk: 'PLANESWALK', faceBlank: 'Nothing', rolledBy: 'Rolled by {{name}}', tapToRead: 'Tap to read', newPlane: 'New plane', newPhenomenon: 'Phenomenon' },
   treachery: {
     variant: 'Variant',
     enable: 'Hidden roles (Treachery)',

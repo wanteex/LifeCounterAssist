@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { GameState, PlanarDieFace, PlanarRoll } from '../api/types'
 import { faceKey } from './PlanarBar'
@@ -36,7 +36,8 @@ function Die({ roll }: { roll: PlanarRoll }) {
   const path = useRef<HTMLDivElement>(null)
   const cube = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  // Before the first paint: otherwise the cube shows one frame at rest, centred, Chaos face up.
+  useLayoutEffect(() => {
     const [rx, ry] = SIDES[landingSide(roll)].toFront
     // Whole extra turns so it tumbles; the direction varies from roll to roll.
     const spinX = 360 * (3 + (roll.number % 2))
@@ -69,7 +70,7 @@ function Die({ roll }: { roll: PlanarRoll }) {
   const size = { '--s': '24vh' } as CSSProperties
   return (
     <div style={{ perspective: '1400px', ...size }} className="relative h-[var(--s)] w-[var(--s)]">
-      <div ref={path} className="relative h-full w-full" style={{ transformStyle: 'preserve-3d' }}>
+      <div ref={path} className="relative h-full w-full" style={{ transformStyle: 'preserve-3d', transform: 'translate(-75vw, -35vh)' }}>
         <div aria-hidden className="absolute -bottom-[6vh] left-1/2 h-[3vh] w-[80%] -translate-x-1/2 rounded-[50%] bg-black/50 blur-md" />
         <div ref={cube} className="relative h-full w-full" style={{ transformStyle: 'preserve-3d' }}>
           {(Object.keys(SIDES) as Side[]).map((side) => {
@@ -120,7 +121,7 @@ export function PlanarDieOverlay({ game }: { game: GameState }) {
   const result = shown.phase === 'result'
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-[7vh] overflow-hidden bg-ink-deep/85" data-testid="planar-die-overlay">
+    <div className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-[7vh] overflow-hidden transition-colors duration-300 ${result ? 'bg-ink-deep/85' : 'bg-ink-deep'}`} data-testid="planar-die-overlay">
       <Die key={shown.roll.number} roll={shown.roll} />
       <div className={`flex flex-col items-center gap-[2vh] transition-opacity duration-300 ${result ? 'opacity-100' : 'opacity-0'}`}>
         <div className={`font-display text-[11vh] font-bold leading-none ${toneOf(shown.roll.face)}`}>{t(faceKey(shown.roll.face))}</div>

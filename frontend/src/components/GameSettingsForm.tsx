@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BLITZ_BASE_OPTIONS, LIFE_OPTIONS, type GameSettings, type GameState } from '../api/types'
+import { BLITZ_BASE_OPTIONS, DEFAULT_PLANAR_DIE, LIFE_OPTIONS, PLANAR_DIE_FACES, type GameSettings, type GameState } from '../api/types'
 import { FieldLabel, Segmented } from './ui'
 
 /** Current settings of a game, in the shape the host edits. */
@@ -10,6 +10,7 @@ export function settingsOf(game: GameState): GameSettings {
     blitz: game.blitz ?? null,
     treachery: game.treachery ?? null,
     planechase: game.planechaseEnabled ?? false,
+    planarDie: game.planarDie ?? DEFAULT_PLANAR_DIE,
   }
 }
 
@@ -22,6 +23,28 @@ function Check({ checked, disabled, onChange, label, hint }: { checked: boolean;
         {hint && <span className="text-sm italic text-muted">{hint}</span>}
       </span>
     </label>
+  )
+}
+
+/** Chaos and Planeswalk faces of the planar die; the other faces are blank. */
+function PlanarDieFields({ value, set }: { value: GameSettings; set: (patch: Partial<GameSettings>) => void }) {
+  const { t } = useTranslation()
+  const die = value.planarDie ?? DEFAULT_PLANAR_DIE
+  const counts = (other: number) => Array.from({ length: PLANAR_DIE_FACES - other + 1 }, (_, n) => ({ value: n, label: n }))
+  const blanks = PLANAR_DIE_FACES - die.chaosFaces - die.planeswalkFaces
+  return (
+    <div className="ml-1 flex flex-col gap-3 border-l border-rule-soft py-1 pl-3.5" data-testid="planar-die-settings">
+      <span className="text-sm text-parchment-2">✺ {t('planechase.chaosFaces')}</span>
+      <Segmented label={t('planechase.chaosFaces')} options={counts(die.planeswalkFaces)} value={die.chaosFaces} onChange={(chaosFaces) => set({ planarDie: { ...die, chaosFaces } })} />
+      <span className="text-sm text-parchment-2">⟁ {t('planechase.planeswalkFaces')}</span>
+      <Segmented
+        label={t('planechase.planeswalkFaces')}
+        options={counts(die.chaosFaces)}
+        value={die.planeswalkFaces}
+        onChange={(planeswalkFaces) => set({ planarDie: { ...die, planeswalkFaces } })}
+      />
+      <p className="text-sm italic text-muted">{t('planechase.blankFaces', { count: blanks })}</p>
+    </div>
   )
 }
 
@@ -107,6 +130,7 @@ export function GameSettingsForm({ value, onChange, disabled = false }: { value:
           label={t('planechase.enable')}
           hint={t('planechase.enableHint')}
         />
+        {value.planechase && <PlanarDieFields value={value} set={set} />}
       </section>
     </fieldset>
   )

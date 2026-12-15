@@ -51,7 +51,7 @@ const en = {
     create: 'Create game',
     settingsLater: 'Starting life, game mode and variant are set next, in the lobby.',
   },
-  planechase: { enable: 'Planechase', enableHint: 'A shared planar deck · the active player rolls the planar die', current: 'Current plane', phenomenon: 'Phenomenon', roll: 'Roll the die', cost: 'cost {{n}}', planeswalk: 'Planeswalk', planeswalkConfirm: 'Move to the next plane?', confirm: 'Confirm', faceChaos: 'CHAOS!', facePlaneswalk: 'PLANESWALK', faceBlank: 'Nothing', rolledBy: 'Rolled by {{name}}', tapToRead: 'Tap to read', newPlane: 'New plane', newPhenomenon: 'Phenomenon' },
+  planechase: { enable: 'Planechase', enableHint: 'A shared planar deck · the active player rolls the planar die', current: 'Current plane', phenomenon: 'Phenomenon', roll: 'Roll the die', cost: 'cost {{n}}', planeswalk: 'Planeswalk', planeswalkConfirm: 'Move to the next plane?', confirm: 'Confirm', faceChaos: 'CHAOS!', facePlaneswalk: 'PLANESWALK', faceBlank: 'Nothing', rolledBy: 'Rolled by {{name}}', chaosFaces: 'Chaos faces', planeswalkFaces: 'Planeswalk faces', blankFaces: '6-sided die · {{count}} blank face(s)', tapToRead: 'Tap to read', newPlane: 'New plane', newPhenomenon: 'Phenomenon' },
   treachery: {
     variant: 'Variant',
     enable: 'Hidden roles (Treachery)',
@@ -195,6 +195,7 @@ const en = {
   },
   screen: { enableSound: '🔈 Turn sound on', timeUp: "Time's up", judging: 'The cat is judging', scan: 'Scan to play', lobbyOf: "{{name}}'s game · {{life}} life", finished: 'Game over', watch: 'Scan to watch' },
   errors: {
+    invalid_planar_die: 'The die only has 6 faces.',
     planechase_only: 'Planechase games only.',
     treachery_needs_players: 'Treachery needs at least 4 players.',
     treachery_only: 'Treachery games only.',

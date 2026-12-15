@@ -93,6 +93,9 @@ public sealed class GameState
     /// <summary>Gets or sets the planar deck, or <see langword="null"/> before the start or without Planechase.</summary>
     public PlanarState? Planar { get; set; }
 
+    /// <summary>Gets or sets the faces of the planar die.</summary>
+    public PlanarDieSettings PlanarDie { get; set; } = PlanarDieSettings.Default;
+
     /// <summary>Gets or sets the player who takes the first turn, or <see langword="null"/> for seat I.</summary>
     public string? FirstPlayerId { get; set; }
 

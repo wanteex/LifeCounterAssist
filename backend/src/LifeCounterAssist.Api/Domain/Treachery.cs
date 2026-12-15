@@ -10,7 +10,9 @@ public sealed record TreacherySettings(bool WithPowers);
 /// <param name="Blitz">Blitz options; defaults apply when <see langword="null"/>, ignored in normal mode.</param>
 /// <param name="Treachery">Treachery options, or <see langword="null"/> without hidden roles.</param>
 /// <param name="Planechase">Whether the table plays with a shared planar deck.</param>
-public sealed record GameSettings(int StartingLife, GameMode Mode, BlitzSettings? Blitz, TreacherySettings? Treachery, bool Planechase = false);
+/// <param name="PlanarDie">Faces of the planar die; the official die when <see langword="null"/>.</param>
+public sealed record GameSettings(
+    int StartingLife, GameMode Mode, BlitzSettings? Blitz, TreacherySettings? Treachery, bool Planechase = false, PlanarDieSettings? PlanarDie = null);
 
 /// <summary>Hidden role of a Treachery player.</summary>
 public enum TreacheryRole

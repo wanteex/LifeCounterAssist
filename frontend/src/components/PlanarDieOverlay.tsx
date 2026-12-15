@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { GameState, PlanarDieFace, PlanarRoll } from '../api/types'
+import { DEFAULT_PLANAR_DIE, type GameState, type PlanarDieFace, type PlanarDieSettings, type PlanarRoll } from '../api/types'
 import { cardName, chaosText, planarCard } from '../planechase/cards'
 import { faceKey } from './PlanarBar'
 import { PlaneCard } from './PlaneCard'
@@ -21,29 +21,35 @@ const SIDES: Record<Side, { place: string; toFront: [number, number] }> = {
   top: { place: 'rotateX(90deg)', toFront: [-90, 0] },
   bottom: { place: 'rotateX(-90deg)', toFront: [90, 0] },
 }
-// One Chaos face, one Planeswalk face, four blanks.
-const FACE_OF: Record<Side, PlanarDieFace> = { front: 'Chaos', right: 'Planeswalk', back: 'Blank', left: 'Blank', top: 'Blank', bottom: 'Blank' }
-const BLANKS: Side[] = ['back', 'left', 'top', 'bottom']
+// Chaos faces are painted first in this order, then Planeswalk faces, then blanks.
+const SIDE_ORDER: Side[] = ['front', 'right', 'back', 'left', 'top', 'bottom']
+
+/** What each side of the cube shows, for the game's die settings. */
+function facesOf(die: PlanarDieSettings): Record<Side, PlanarDieFace> {
+  return Object.fromEntries(
+    SIDE_ORDER.map((side, i) => [side, i < die.chaosFaces ? 'Chaos' : i < die.chaosFaces + die.planeswalkFaces ? 'Planeswalk' : 'Blank']),
+  ) as Record<Side, PlanarDieFace>
+}
 // Planeswalk and chaos symbols, approximated with text glyphs.
 const GLYPH: Record<PlanarDieFace, string> = { Blank: '', Chaos: '✺', Planeswalk: '⟁' }
 
 const toneOf = (face: PlanarDieFace) => (face === 'Chaos' ? 'text-ember' : face === 'Planeswalk' ? 'text-brass' : 'text-parchment-2')
 
-/** The side the die lands on; a blank roll picks one of the four blank sides, the same on every screen. */
-function landingSide(roll: PlanarRoll): Side {
-  if (roll.face === 'Chaos') return 'front'
-  if (roll.face === 'Planeswalk') return 'right'
-  return BLANKS[roll.number % BLANKS.length]
+/** The side the die lands on: one of the sides showing the rolled face, the same on every screen. */
+function landingSide(roll: PlanarRoll, faces: Record<Side, PlanarDieFace>): Side {
+  const sides = SIDE_ORDER.filter((side) => faces[side] === roll.face)
+  return sides.length ? sides[roll.number % sides.length] : 'front'
 }
 
 /** A cube thrown in from the left: it bounces across the screen, tumbling, and comes to rest on the rolled face. */
-function Die({ roll }: { roll: PlanarRoll }) {
+function Die({ roll, die }: { roll: PlanarRoll; die: PlanarDieSettings }) {
+  const faces = facesOf(die)
   const path = useRef<HTMLDivElement>(null)
   const cube = useRef<HTMLDivElement>(null)
 
   // Before the first paint: otherwise the cube shows one frame at rest, centred, Chaos face up.
   useLayoutEffect(() => {
-    const [rx, ry] = SIDES[landingSide(roll)].toFront
+    const [rx, ry] = SIDES[landingSide(roll, faces)].toFront
     // Whole extra turns so it tumbles; the direction varies from roll to roll.
     const spinX = 360 * (3 + (roll.number % 2))
     const spinY = 360 * (2 + (roll.number % 3)) * (roll.number % 2 ? -1 : 1)
@@ -79,7 +85,7 @@ function Die({ roll }: { roll: PlanarRoll }) {
         <div aria-hidden className="absolute -bottom-[6vh] left-1/2 h-[3vh] w-[80%] -translate-x-1/2 rounded-[50%] bg-black/50 blur-md" />
         <div ref={cube} className="relative h-full w-full" style={{ transformStyle: 'preserve-3d' }}>
           {(Object.keys(SIDES) as Side[]).map((side) => {
-            const face = FACE_OF[side]
+            const face = faces[side]
             return (
               <div
                 key={side}
@@ -150,7 +156,7 @@ export function PlanarDieOverlay({ game }: { game: GameState }) {
   const result = shown.phase === 'result'
   return (
     <div className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-[7vh] overflow-hidden transition-colors duration-300 ${result ? 'bg-ink-deep/85' : 'bg-ink-deep'}`} data-testid="planar-die-overlay">
-      <Die key={shown.roll.number} roll={shown.roll} />
+      <Die key={shown.roll.number} roll={shown.roll} die={game.planarDie ?? DEFAULT_PLANAR_DIE} />
       <div className={`flex flex-col items-center gap-[2vh] transition-opacity duration-300 ${result ? 'opacity-100' : 'opacity-0'}`}>
         <div className={`font-display text-[11vh] font-bold leading-none ${toneOf(shown.roll.face)}`}>{t(faceKey(shown.roll.face))}</div>
         <div className="text-[3vh] text-muted">{t('planechase.rolledBy', { name: roller })}</div>

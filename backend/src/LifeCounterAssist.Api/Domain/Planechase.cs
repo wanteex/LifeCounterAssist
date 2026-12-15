@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace LifeCounterAssist.Api.Domain;
 
 /// <summary>Face of the planar die.</summary>
@@ -11,6 +13,22 @@ public enum PlanarDieFace
 
     /// <summary>The table moves to the next plane.</summary>
     Planeswalk,
+}
+
+/// <summary>How many of the planar die's six faces are Chaos and Planeswalk; the others are blank.</summary>
+/// <param name="ChaosFaces">Chaos faces.</param>
+/// <param name="PlaneswalkFaces">Planeswalk faces.</param>
+public sealed record PlanarDieSettings(int ChaosFaces, int PlaneswalkFaces)
+{
+    /// <summary>Faces of the planar die.</summary>
+    public const int Faces = 6;
+
+    /// <summary>Gets the official die: one Chaos face, one Planeswalk face, four blanks.</summary>
+    public static PlanarDieSettings Default { get; } = new(1, 1);
+
+    /// <summary>Gets a value indicating whether the counts fit on the die.</summary>
+    [JsonIgnore]
+    public bool IsValid => ChaosFaces >= 0 && PlaneswalkFaces >= 0 && ChaosFaces + PlaneswalkFaces <= Faces;
 }
 
 /// <summary>A roll of the planar die.</summary>

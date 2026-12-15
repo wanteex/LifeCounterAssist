@@ -2,15 +2,14 @@ namespace LifeCounterAssist.Api.Domain;
 
 public static partial class GameRules
 {
-    /// <summary>Maps a die result 0 to 5 to its face: one Chaos, one Planeswalk, four blanks.</summary>
+    /// <summary>Maps a die result 0 to 5 to its face: Chaos faces first, then Planeswalk faces, then blanks.</summary>
     /// <param name="roll">Result between 0 and 5.</param>
+    /// <param name="die">Faces of the die.</param>
     /// <returns>The face.</returns>
-    public static PlanarDieFace FaceOf(int roll) => roll switch
-    {
-        0 => PlanarDieFace.Chaos,
-        1 => PlanarDieFace.Planeswalk,
-        _ => PlanarDieFace.Blank,
-    };
+    public static PlanarDieFace FaceOf(int roll, PlanarDieSettings die) =>
+        roll < die.ChaosFaces ? PlanarDieFace.Chaos
+        : roll < die.ChaosFaces + die.PlaneswalkFaces ? PlanarDieFace.Planeswalk
+        : PlanarDieFace.Blank;
 
     /// <summary>Rolls the planar die; a Planeswalk face moves the table to the next plane.</summary>
     /// <param name="state">Game state.</param>
@@ -22,7 +21,7 @@ public static partial class GameRules
     public static void RollPlanarDie(GameState state, string actor, DateTimeOffset now, Random random)
     {
         var planar = EnsurePlanarActor(state, actor);
-        var face = FaceOf(random.Next(6));
+        var face = FaceOf(random.Next(PlanarDieSettings.Faces), state.PlanarDie);
         planar.RollsThisTurn++;
         planar.LastRoll = new PlanarRoll((planar.LastRoll?.Number ?? 0) + 1, face, actor, now);
         if (face == PlanarDieFace.Planeswalk) DrawPlane(planar, random);

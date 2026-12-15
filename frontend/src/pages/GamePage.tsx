@@ -9,6 +9,7 @@ import { NameSheet } from '../components/NameSheet'
 import type { CounterActions } from '../components/PlayerDetails'
 import { PlayerTile } from '../components/PlayerTile'
 import { TurnBar } from '../components/TurnBar'
+import { PlanarBar } from '../components/PlanarBar'
 import { TreacheryRoster, useTreacheryHeadline } from '../components/TreacheryResult'
 import { IconClose } from '../components/Icons'
 import { Button, Card, ErrorBanner, Spinner } from '../components/ui'
@@ -279,6 +280,13 @@ export function GamePage() {
           onEndTurn={() => game.turn && void run((tk) => gameHub.endTurn(id, tk, game.turn!.activePlayerId))}
           onCombat={() => void run((tk) => gameHub.toggleCombat(id, tk))}
           onPause={() => void run((tk) => gameHub.togglePause(id, tk))}
+        />
+        <PlanarBar
+          game={game}
+          myId={me?.playerId ?? null}
+          busy={busy}
+          onRoll={() => void run((tk) => gameHub.rollPlanarDie(id, tk))}
+          onPlaneswalk={() => void run((tk) => gameHub.planeswalk(id, tk))}
         />
         <GameBoard
           game={game}

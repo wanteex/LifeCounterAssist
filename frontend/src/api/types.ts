@@ -54,6 +54,25 @@ export interface GameSettings {
   mode: GameMode
   blitz: BlitzSettings | null
   treachery: TreacherySettings | null
+  planechase: boolean
+}
+
+export type PlanarDieFace = 'Blank' | 'Chaos' | 'Planeswalk'
+
+export interface PlanarRoll {
+  /** Rank of the roll in the game, from 1: each new number is a new roll to show. */
+  number: number
+  face: PlanarDieFace
+  playerId: string
+  at: string
+}
+
+/** Shared planar deck (Planechase); the cards to come never reach a device. */
+export interface PlanarState {
+  currentCardId: string
+  /** Rolls this turn: the next roll costs that much mana. */
+  rollsThisTurn: number
+  lastRoll?: PlanarRoll | null
 }
 
 /** A Treachery identity. Only revealed ones (and your own, via MyIdentity) ever reach a device. */
@@ -106,6 +125,9 @@ export interface GameState {
   blitz?: BlitzSettings | null
   /** Hidden roles (Treachery), absent otherwise. */
   treachery?: TreacherySettings | null
+  planechaseEnabled?: boolean
+  /** Planar deck once started (Planechase), absent otherwise. */
+  planar?: PlanarState | null
   /** Revealed identities only (the Leader, revealed and eliminated players; all once finished). */
   identities?: IdentityState[]
   winningTeam?: TreacheryTeam | null

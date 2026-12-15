@@ -52,6 +52,7 @@ const fr: Translation = {
     create: 'Créer la partie',
     settingsLater: 'PV de départ, mode de jeu et variante se règlent ensuite dans le salon.',
   },
+  planechase: { enable: 'Planechase', enableHint: 'Un deck de plans partagé · le joueur actif lance le dé planaire', current: 'Plan en cours', phenomenon: 'Phénomène', roll: 'Lancer le dé', cost: 'coût {{n}}', planeswalk: 'Planeswalk', planeswalkConfirm: 'Passer au plan suivant ?', confirm: 'Confirmer', faceChaos: 'CHAOS !', facePlaneswalk: 'PLANESWALK', faceBlank: 'Rien', rolledBy: 'Dé lancé par {{name}}', tapToRead: 'Toucher pour lire' },
   treachery: {
     variant: 'Variante',
     enable: 'Rôles cachés (Treachery)',
@@ -195,6 +196,7 @@ const fr: Translation = {
   },
   screen: { enableSound: '🔈 Activer le son', timeUp: 'Temps écoulé', judging: 'Le chat juge', scan: 'Scanne pour jouer', lobbyOf: 'Partie de {{name}} · {{life}} PV', finished: 'Partie terminée', watch: 'Scanne pour regarder' },
   errors: {
+    planechase_only: 'Réservé au mode Planechase.',
     treachery_needs_players: 'Il faut au moins 4 joueurs pour Treachery.',
     treachery_only: 'Réservé au mode Treachery.',
     powers_only: 'Réservé aux parties avec pouvoirs.',

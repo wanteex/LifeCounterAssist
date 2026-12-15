@@ -9,6 +9,7 @@ export function settingsOf(game: GameState): GameSettings {
     mode: game.mode,
     blitz: game.blitz ?? null,
     treachery: game.treachery ?? null,
+    planechase: game.planechaseEnabled ?? false,
   }
 }
 
@@ -24,7 +25,7 @@ function Check({ checked, disabled, onChange, label, hint }: { checked: boolean;
   )
 }
 
-/** Life, mode, Blitz and Treachery settings; the host edits them in the lobby. */
+/** Life, mode, Blitz, Treachery and Planechase settings; the host edits them in the lobby. */
 export function GameSettingsForm({ value, onChange, disabled = false }: { value: GameSettings; onChange: (next: GameSettings) => void; disabled?: boolean }) {
   const { t } = useTranslation()
   const blitz = value.blitz ?? { baseSeconds: 30, penalty: false }
@@ -100,6 +101,12 @@ export function GameSettingsForm({ value, onChange, disabled = false }: { value:
             />
           </div>
         )}
+        <Check
+          checked={value.planechase}
+          onChange={(planechase) => set({ planechase })}
+          label={t('planechase.enable')}
+          hint={t('planechase.enableHint')}
+        />
       </section>
     </fieldset>
   )

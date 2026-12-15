@@ -116,4 +116,6 @@ export const gameHub = {
     invoke('EndTurn', gameId, seatToken, expectedActivePlayerId),
   toggleCombat: (gameId: string, seatToken: string) => invoke('ToggleCombat', gameId, seatToken),
   togglePause: (gameId: string, seatToken: string) => invoke('TogglePause', gameId, seatToken),
+  rollPlanarDie: (gameId: string, seatToken: string) => invoke('RollPlanarDie', gameId, seatToken),
+  planeswalk: (gameId: string, seatToken: string) => invoke('Planeswalk', gameId, seatToken),
 }

@@ -118,6 +118,7 @@ public static partial class GameRules
         state.Mode = settings.Mode;
         state.Blitz = blitz;
         state.Treachery = settings.Treachery;
+        state.PlanechaseEnabled = settings.Planechase;
         foreach (var p in state.Players) p.Life = settings.StartingLife;
         AddLog(state, new GameLogEntry(now, actor, "settings"), now);
     }
@@ -230,6 +231,7 @@ public static partial class GameRules
         if (state.Status != GameStatus.Lobby) throw new DomainException("game_already_started");
         if (state.Players.Count < MinPlayers) throw new DomainException("not_enough_players");
         if (state.Treachery is not null) DealIdentities(state, random ?? Random.Shared);
+        if (state.PlanechaseEnabled) DealPlanes(state, random ?? Random.Shared);
 
         state.Status = GameStatus.InProgress;
         state.StartedAt = now;

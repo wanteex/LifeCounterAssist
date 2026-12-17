@@ -2,10 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { useTranslation } from 'react-i18next'
 import { DEFAULT_PLANAR_DIE, type GameState, type PlanarDieFace, type PlanarDieSettings, type PlanarRoll } from '../api/types'
 import { cardName, chaosText, planarCard } from '../planechase/cards'
+import { ROLL_MS } from '../planechase/timing'
 import { faceKey } from './PlanarBar'
 import { PlaneCard } from './PlaneCard'
 
-const ROLL_MS = 2600
 const RESULT_MS = 3500
 // Chaos and new plane: the result is named briefly, then the card stays up long enough to read.
 const RESULT_FLASH_MS = 1500

@@ -52,7 +52,7 @@ const fr: Translation = {
     create: 'Créer la partie',
     settingsLater: 'PV de départ, mode de jeu et variante se règlent ensuite dans le salon.',
   },
-  planechase: { enable: 'Planechase', enableHint: 'Un deck de plans partagé · le joueur actif lance le dé planaire', current: 'Plan en cours', phenomenon: 'Phénomène', roll: 'Lancer le dé', cost: 'coût {{n}}', planeswalk: 'Planeswalk', planeswalkConfirm: 'Passer au plan suivant ?', confirm: 'Confirmer', faceChaos: 'CHAOS !', facePlaneswalk: 'PLANESWALK', faceBlank: 'Rien', rolledBy: 'Dé lancé par {{name}}', chaosFaces: 'Faces Chaos', planeswalkFaces: 'Faces Planeswalk', blankFaces: 'Dé à 6 faces · {{count}} face(s) vide(s)', tapToRead: 'Toucher pour lire', newPlane: 'Nouveau plan', newPhenomenon: 'Phénomène' },
+  planechase: { enable: 'Planechase', enableHint: 'Un deck de plans partagé · le joueur actif lance le dé planaire', current: 'Plan en cours', phenomenon: 'Phénomène', roll: 'Lancer le dé', cost: 'coût {{n}}', planeswalk: 'Planeswalk', planeswalkConfirm: 'Passer au plan suivant ?', confirm: 'Confirmer', faceChaos: 'CHAOS !', facePlaneswalk: 'PLANESWALK', faceBlank: 'Rien', rolledBy: 'Dé lancé par {{name}}', chaosFaces: 'Faces Chaos', planeswalkFaces: 'Faces Planeswalk', blankFaces: 'Dé à 6 faces · {{count}} face(s) vide(s)', rolling: 'Le dé roule… regardez l’écran !', tapToRead: 'Toucher pour lire', newPlane: 'Nouveau plan', newPhenomenon: 'Phénomène' },
   treachery: {
     variant: 'Variante',
     enable: 'Rôles cachés (Treachery)',

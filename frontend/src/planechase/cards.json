@@ -1,0 +1,983 @@
+[
+ {
+  "id": "25650a32-4014-4065-ad01-7357c3ad3995",
+  "nameEn": "Akoum",
+  "nameFr": "Akoum",
+  "textEn": "Players may cast enchantment spells as though they had flash.\nWhenever chaos ensues, destroy target creature that isn't enchanted.",
+  "textFr": "Les joueurs peuvent lancer des cartes d'enchantement comme si elles avaient le flash.\nÀ chaque fois que vous obtenez chaos, détruisez une créature ciblée qui n'est pas enchantée.",
+  "type": "plane",
+  "subtype": "Plane — Zendikar"
+ },
+ {
+  "id": "5b200e41-126d-4017-8e01-f50582b31af0",
+  "nameEn": "Amy's Home",
+  "nameFr": "Maison d'Amy",
+  "textEn": "When you planeswalk to Amy's Home and at the beginning of your upkeep, you may exile a nonland card from your hand with a number of time counters on it equal to its mana value. If it doesn't have suspend, it gains suspend.\nWhenever chaos ensues, time travel. (For each suspended card you own and each permanent you control with a time counter on it, you may add or remove a time counter.)",
+  "textFr": "Quand vous vous transplanez vers la Maison d'Amy et au début de votre entretien, vous pouvez exiler une carte non-terrain de votre main avec un nombre de marqueurs « temps » égal à sa valeur de mana sur elle. Si elle n'a pas la suspension, elle acquiert la suspension.\nÀ chaque fois que le chaos s'ensuit, voyagez dans le temps. (Pour chaque carte en suspension que vous possédez et chaque permanent que vous contrôlez avec un marqueur « temps » sur lui, vous pouvez ajouter ou retirer un marqueur « temps ».)",
+  "type": "plane",
+  "subtype": "Plane — Earth"
+ },
+ {
+  "id": "d65ff607-1ff5-42bd-8db2-f082cc2f0b5e",
+  "nameEn": "Antarctic Research Base",
+  "nameFr": "Base de recherche antarctique",
+  "textEn": "When you planeswalk to Antarctic Research Base and at the beginning of your upkeep, investigate.\nWhenever chaos ensues, put X +1/+1 counters on target creature you control, where X is the number of artifacts you control. It becomes a Plant in addition to its other types.",
+  "textFr": "Quand vous vous transplanez vers la Base de recherche antarctique et au début de votre entretien, enquêtez.\nÀ chaque fois que le chaos s'ensuit, mettez X marqueurs +1/+1 sur une créature ciblée que vous contrôlez, X étant le nombre d'artefacts que vous contrôlez. Elle devient une plante en plus de ses autres types.",
+  "type": "plane",
+  "subtype": "Plane — Earth"
+ },
+ {
+  "id": "7c9d6193-1d50-4035-8c85-98c384f461be",
+  "nameEn": "Aplan Mortarium",
+  "nameFr": "Mortarium aplan",
+  "textEn": "Byzantium Radiation — At the beginning of your upkeep, put an exposure counter on Aplan Mortarium. Then you lose life equal to the number of exposure counters on it.\nWhenever chaos ensues, create two 2/2 black Alien Angel artifact creature tokens with first strike, vigilance, and \"Whenever an opponent casts a creature spell, this token isn't a creature until end of turn.\"",
+  "textFr": "Radiation du Byzantium — Au début de votre entretien, mettez un marqueur « exposition » sur le Mortarium aplan. Vous perdez ensuite un nombre de points de vie égal au nombre de marqueurs « exposition » sur lui.\nÀ chaque fois que le chaos s'ensuit, créez deux jetons de créature-artefact 2/2 noire Extraterrestre et Ange avec l'initiative, la vigilance et « À chaque fois qu'un adversaire lance un sort de créature, ce permanent n'est pas une créature jusqu'à la fin du tour. »",
+  "type": "plane",
+  "subtype": "Plane — Alfava Metraxis"
+ },
+ {
+  "id": "d6ab4159-e04e-4991-8a9b-9da302c98e9d",
+  "nameEn": "Aretopolis",
+  "nameFr": "Aretopolis",
+  "textEn": "When you planeswalk to Aretopolis and at the beginning of your upkeep, put a scroll counter on Aretopolis, then you gain life equal to the number of scroll counters on it.\nWhen Aretopolis has ten or more scroll counters on it, planeswalk.\nWhenever chaos ensues, put a scroll counter on Aretopolis, then draw cards equal to the number of scroll counters on it.",
+  "textFr": "Quand vous vous transplanez vers Aretopolis ou au début de votre entretien, mettez un marqueur « parchemin » sur Aretopolis, puis vous gagnez un nombre de points de vie égal au nombre de marqueurs « parchemin » sur lui.\nQuand Aretopolis a au moins dix marqueurs « parchemin » sur lui, transplanez-vous.\nÀ chaque fois que vous obtenez chaos, mettez un marqueur « parchemin » sur Aretopolis, puis piochez un nombre de cartes égal au nombre de marqueurs « parchemin » sur lui.",
+  "type": "plane",
+  "subtype": "Plane — Kephalai"
+ },
+ {
+  "id": "805f9dc2-e172-481d-bae7-9a136a3d1e49",
+  "nameEn": "Astral Arena",
+  "nameFr": "Arène astrale",
+  "textEn": "No more than one creature can attack each combat.\nNo more than one creature can block each combat.\nWhenever chaos ensues, Astral Arena deals 2 damage to each creature.",
+  "textFr": "Pas plus d'une créature ne peut attaquer à chaque combat.\nPas plus d'une créature ne peut bloquer à chaque combat.\nÀ chaque fois que vous obtenez chaos, l'Arène astrale inflige 2 blessures à chaque créature.",
+  "type": "plane",
+  "subtype": "Plane — Kolbahan"
+ },
+ {
+  "id": "706720f6-bb04-4a7b-8471-0f3d662d6eeb",
+  "nameEn": "Bad Wolf Bay",
+  "nameFr": "Bad Wolf Bay",
+  "textEn": "At the beginning of combat on your turn, exile up to one target creature. Return it to the battlefield under its owner's control at the beginning of the next end step.\nWhen chaos ensues, cards can't enter from exile this turn. Then planeswalk.",
+  "textFr": "Au début du combat pendant votre tour, exilez jusqu'à une créature ciblée. Renvoyez-la sur le champ de bataille sous le contrôle de son propriétaire au début de la prochaine étape de fin.\nQuand le chaos s'ensuit, les cartes ne peuvent pas arriver sur le champ de bataille depuis l'exil ce tour-ci. Puis transplanez-vous.",
+  "type": "plane",
+  "subtype": "Plane — Earth"
+ },
+ {
+  "id": "75206757-dae7-4a1e-a391-862699a100d7",
+  "nameEn": "Besieged Viking Village",
+  "nameFr": "Village viking assiégé",
+  "textEn": "All creatures have \"Boast — {1}: Put a +1/+1 counter on this creature.\" (Activate only if that creature attacked this turn and only once each turn.)\nWhenever chaos ensues, put an indestructible counter on target creature you control that attacked this turn.",
+  "textFr": "Toutes les créatures ont « Vantardise — {1} : Mettez un marqueur +1/+1 sur cette créature. » (N'activez que si cette créature a attaqué ce tour-ci et qu'une seule fois par tour.)\nÀ chaque fois que le chaos s'ensuit, mettez un marqueur « indestructible » sur une créature ciblée que vous contrôlez qui a attaqué ce tour-ci.",
+  "type": "plane",
+  "subtype": "Plane — Earth"
+ },
+ {
+  "id": "ce8139b9-31f3-464d-86ea-7efbdbfce478",
+  "nameEn": "Bloodhill Bastion",
+  "nameFr": "Bastion de Sangcoteau",
+  "textEn": "Whenever a creature enters, it gains double strike and haste until end of turn.\nWhenever chaos ensues, exile target nontoken creature you control, then return it to the battlefield under your control.",
+  "textFr": "À chaque fois qu'une créature arrive sur le champ de bataille, elle acquiert la double initiative et la célérité jusqu'à la fin du tour.\nÀ chaque fois que le chaos s'ensuit, exilez une créature non-jeton ciblée que vous contrôlez, puis renvoyez-la sur le champ de bataille sous votre contrôle.",
+  "type": "plane",
+  "subtype": "Plane — Equilor"
+ },
+ {
+  "id": "7076bc0c-9cc7-4cd7-aba5-f2f236aab0f7",
+  "nameEn": "Bowie Base One",
+  "nameFr": "Base Bowie One",
+  "textEn": "At the beginning of your end step, goad target creature controlled by the player to your left. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)\nWhenever chaos ensues, target creature gains islandwalk until end of turn. (It can't be blocked as long as defending player controls an Island.)",
+  "textFr": "Au début de votre étape de fin, incitez une créature ciblée contrôlée par le joueur à votre gauche. (Jusqu'à votre prochain tour, cette créature attaque à chaque combat si possible et attaque un joueur autre que vous si possible.)\nÀ chaque fois que le chaos s'ensuit, une créature ciblée acquiert la traversée des îles jusqu'à la fin du tour. (Elle ne peut pas être bloquée tant que le joueur défenseur contrôle au moins une île.)",
+  "type": "plane",
+  "subtype": "Plane — Mars"
+ },
+ {
+  "id": "c265447b-a8ce-4d77-b620-865f7d4e0722",
+  "nameEn": "Caught in a Parallel Universe",
+  "nameFr": "Piégés dans un univers parallèle",
+  "textEn": "When you encounter Caught in a Parallel Universe, each player chooses a creature controlled by the player to their left. Each player creates a token that's a copy of the creature they chose, except it has menace. (Then planeswalk away from this phenomenon.)",
+  "textFr": "Quand vous rencontrez Piégés dans un univers parallèle, chaque joueur choisit une créature contrôlée par le joueur à sa gauche. Chaque joueur crée un jeton qui est une copie de la créature qu'il a choisie, excepté qu'il a la menace. (Puis transplanez-vous depuis ce phénomène.)",
+  "type": "phenomenon",
+  "subtype": "Phenomenon"
+ },
+ {
+  "id": "6dc67a65-31bf-4535-9e02-8f6d6ecefde5",
+  "nameEn": "Chaotic Aether",
+  "nameFr": "Éther chaotique",
+  "textEn": "When you encounter Chaotic Aether, each blank roll of the planar die is a {CHAOS} roll until a player planeswalks away from a plane. (Then planeswalk away from this phenomenon.)",
+  "textFr": "Quand vous rencontrez l'Éther chaotique, chaque lancer vierge du dé planaire est un lancer {CHAOS} jusqu'à ce qu'un joueur se transplane depuis un plan. (Puis transplanez-vous depuis ce phénomène.)",
+  "type": "phenomenon",
+  "subtype": "Phenomenon"
+ },
+ {
+  "id": "a2ef6b79-faeb-4183-a510-f10b14dff417",
+  "nameEn": "City of the Daleks",
+  "nameFr": "Cité des Daleks",
+  "textEn": "Whenever you attack, target opponent loses X life, where X is the number of artifacts you control.\nWhenever chaos ensues, for each opponent, you create a 3/3 black Dalek artifact creature token with menace that attacks that opponent this turn if able. Those tokens gain haste. Sacrifice them at the beginning of the next end step.",
+  "textFr": "À chaque fois que vous attaquez, un adversaire ciblé perd X points de vie, X étant le nombre d'artefacts que vous contrôlez.\nÀ chaque fois que le chaos s'ensuit, pour chaque adversaire, vous créez un jeton de créature-artefact 3/3 noire Dalek avec la menace qui attaque cet adversaire ce tour-ci si possible. Ces jetons acquièrent la célérité. Sacrifiez-les au début de la prochaine étape de fin.",
+  "type": "plane",
+  "subtype": "Plane — Skaro"
+ },
+ {
+  "id": "51a53042-6baa-442a-84ec-2f16fdc12087",
+  "nameEn": "Coal Hill School",
+  "nameFr": "École Coal Hill",
+  "textEn": "Whenever a player casts a historic spell, that player draws a card. (Artifacts, legendaries, and Sagas are historic.)\nWhenever chaos ensues, return target historic card from your graveyard to your hand.",
+  "textFr": "À chaque fois qu'un joueur lance un sort historique, ce joueur pioche une carte. (Les artefacts, les légendaires et les sagas sont historiques.)\nÀ chaque fois que le chaos s'ensuit, renvoyez dans votre main une carte historique ciblée depuis votre cimetière.",
+  "type": "plane",
+  "subtype": "Plane — Earth"
+ },
+ {
+  "id": "2edd018b-6d82-4ff1-b9d0-5da9b628af3f",
+  "nameEn": "Dalek Intensive Care",
+  "nameFr": "Unité de soins intensifs des Daleks",
+  "textEn": "When you planeswalk to Dalek Intensive Care and at the beginning of your upkeep, exile a non-Dalek creature you control. If you do, create a 3/3 black Dalek artifact creature token with menace. It gains haste until end of turn.\nWhenever chaos ensues, target Dalek you control deals damage equal to its power to target creature you don't control.",
+  "textFr": "Quand vous vous transplanez vers l'Unité de soins intensifs des Daleks et au début de votre entretien, exilez une créature non-Dalek que vous contrôlez. Si vous faites ainsi, créez un jeton de créature-artefact 3/3 noire Dalek avec la menace. Il acquiert la célérité jusqu'à la fin du tour.\nÀ chaque fois que le chaos s'ensuit, un dalek ciblé que vous contrôlez inflige un nombre de blessures égal à sa force à une créature ciblée que vous ne contrôlez pas.",
+  "type": "plane",
+  "subtype": "Plane — The Dalek Asylum"
+ },
+ {
+  "id": "cb467901-a68d-4922-8ceb-867b582c8fe7",
+  "nameEn": "Edge of Malacol",
+  "nameFr": "Frontière de Malacol",
+  "textEn": "If a creature you control would untap during your untap step, put two +1/+1 counters on it instead.\nWhenever chaos ensues, untap each creature you control.",
+  "textFr": "Si une créature que vous contrôlez devait se dégager pendant votre étape de dégagement, mettez deux marqueurs +1/+1 sur elle à la place.\nÀ chaque fois que vous obtenez chaos, dégagez chaque créature que vous contrôlez.",
+  "type": "plane",
+  "subtype": "Plane — Belenon"
+ },
+ {
+  "id": "93b3acc1-2d41-4f5f-9225-7a30ea2d8158",
+  "nameEn": "Enigma Ridges",
+  "nameFr": "Hauts du Logogriphe",
+  "textEn": "When you planeswalk to Enigma Ridges, each player who controls fewer lands than the player who controls the most lands searches their library for a number of basic land cards less than or equal to the difference, reveals them, puts them into their hand, then shuffles.\nWhenever chaos ensues, draw a card, then you may put a land card from your hand onto the battlefield.",
+  "textFr": "Quand vous vous transplanez vers les Hauts du Logogriphe, chaque joueur qui contrôle moins de terrains que le joueur qui contrôle le plus de terrains cherche dans sa bibliothèque un nombre de cartes de terrain de base inférieur ou égal à la différence, les révèle, les met dans sa main, puis mélange.\nÀ chaque fois que le chaos s'ensuit, piochez une carte, puis vous pouvez mettre sur le champ de bataille une carte de terrain de votre main.",
+  "type": "plane",
+  "subtype": "Plane — Echoir"
+ },
+ {
+  "id": "4eebfaf3-18da-4661-b6a5-d874585e170a",
+  "nameEn": "Esper",
+  "nameFr": "Esper",
+  "textEn": "Artifact spells cost {1} less to cast.\nWhenever chaos ensues, creatures you control that are white, blue, and/or black become artifacts in addition to their other types until end of turn. Then each artifact creature you control gains vigilance, menace, and lifelink until end of turn.",
+  "textFr": "Les sorts d'artefact coûtent {1} de moins à lancer.\nÀ chaque fois que le chaos s'ensuit, les créatures que vous contrôlez qui sont blanches, bleues et/ou noires deviennent des artefacts en plus de leurs autres types jusqu'à la fin du tour. Puis chaque créature-artefact que vous contrôlez acquiert la vigilance, la menace et le lien de vie jusqu'à la fin du tour.",
+  "type": "plane",
+  "subtype": "Plane — Alara"
+ },
+ {
+  "id": "be9870be-cf1b-44ea-a129-8f3711901b16",
+  "nameEn": "Fixed Point in Time",
+  "nameFr": "Point temporel fixe",
+  "textEn": "When you encounter Fixed Point in Time, until your next turn, if a player would planeswalk as a result of rolling the planar die, chaos ensues instead. (Then planeswalk away from this phenomenon.)",
+  "textFr": "Quand vous rencontrez le Point temporel fixe, jusqu'à votre prochain tour, si un joueur devait se transplaner à cause du résultat de son lancer de dé planaire, le chaos s'ensuit à la place. (Puis transplanez-vous depuis ce phénomène.)",
+  "type": "phenomenon",
+  "subtype": "Phenomenon"
+ },
+ {
+  "id": "1799d361-85e7-4c04-aa04-6f83e6499573",
+  "nameEn": "Furnace Layer",
+  "nameFr": "Couche du fourneau",
+  "textEn": "When you planeswalk to Furnace Layer and at the beginning of your upkeep, select target player at random. That player discards a card. If that player discards a land card this way, they lose 3 life.\nWhenever chaos ensues, you may destroy target nonland permanent.",
+  "textFr": "Quand vous vous transplanez vers la Couche du fourneau ou au début de votre entretien, sélectionnez un joueur ciblé au hasard. Ce joueur se défausse d'une carte. Si ce joueur se défausse d'une carte de terrain de cette manière, il perd 3 points de vie.\nÀ chaque fois que vous obtenez chaos, vous pouvez détruire un permanent non-terrain ciblé.",
+  "type": "plane",
+  "subtype": "Plane — New Phyrexia"
+ },
+ {
+  "id": "d45692d5-19e8-45ec-92bf-b79cb3919acd",
+  "nameEn": "Gardens of Tranquil Repose",
+  "nameFr": "Jardins du repos tranquille",
+  "textEn": "Suspended Animation — Whenever a creature dies, exile it. Its controller scries 1.\nWhenever chaos ensues, create X 3/3 black Dalek artifact creature tokens with menace, where X is one plus the number of cards exiled with Gardens of Tranquil Repose.",
+  "textFr": "Animation suspendue — À chaque fois qu'une créature meurt, exilez-la. Son contrôleur applique regard 1.\nÀ chaque fois que le chaos s'ensuit, créez X jetons de créature-artefact 3/3 noire Dalek avec la menace, X étant 1 plus le nombre de cartes exilées par les Jardins du repos tranquille.",
+  "type": "plane",
+  "subtype": "Plane — Necros"
+ },
+ {
+  "id": "2387edac-765b-4502-bd3d-88be8ba7d0a4",
+  "nameEn": "Gavony",
+  "nameFr": "Gavonie",
+  "textEn": "All creatures have vigilance.\nWhenever chaos ensues, creatures you control gain indestructible until end of turn.",
+  "textFr": "Toutes les créatures ont la vigilance.\nÀ chaque fois que le chaos s'ensuit, les créatures que vous contrôlez acquièrent l'indestructible jusqu'à la fin du tour.",
+  "type": "plane",
+  "subtype": "Plane — Innistrad"
+ },
+ {
+  "id": "a7c6b72c-f9ec-4048-8e4c-99210e4e7b85",
+  "nameEn": "Ghirapur",
+  "nameFr": "Ghirapur",
+  "textEn": "At the beginning of combat on your turn, until end of turn, each noncreature, non-Vehicle artifact you control becomes a 5/3 Vehicle in addition to its other types and gains trample, haste, and crew 2.\nWhenever chaos ensues, return target noncreature artifact card from your graveyard to your hand.",
+  "textFr": "Au début du combat pendant votre tour, jusqu'à la fin du tour, chaque artefact non-créature, non-Véhicule que vous contrôlez devient un véhicule 5/3 en plus de ses autres types et acquiert le piétinement, la célérité et pilotage 2.\nÀ chaque fois que le chaos s'ensuit, renvoyez dans votre main une carte d'artefact non-créature ciblée depuis votre cimetière.",
+  "type": "plane",
+  "subtype": "Plane — Avishkar"
+ },
+ {
+  "id": "662e5245-73e4-49ba-aece-c73f1bea7b6a",
+  "nameEn": "Glen Elendra",
+  "nameFr": "Vallon d'Elendra",
+  "textEn": "At end of combat, you may exchange control of target creature you control that dealt combat damage to a player this combat and target creature that player controls.\nWhenever chaos ensues, gain control of target creature you own.",
+  "textFr": "À la fin du combat, vous pouvez échanger le contrôle d'une créature ciblée sous votre contrôle qui a infligé des blessures de combat à un joueur pendant ce combat contre une créature ciblée que ce joueur contrôle.\nÀ chaque fois que vous obtenez chaos, acquérez le contrôle d'une créature ciblée que vous possédez.",
+  "type": "plane",
+  "subtype": "Plane — Lorwyn"
+ },
+ {
+  "id": "43a23de7-0738-4b03-b87d-5a7d1144825c",
+  "nameEn": "Glimmervoid Basin",
+  "nameFr": "Bassin du Vide rayonnant",
+  "textEn": "Whenever a player casts an instant or sorcery spell with a single target, that player copies that spell for each other spell, permanent, card not on the battlefield, and/or player the spell could target. Each copy targets a different one of them.\nWhenever chaos ensues, choose target creature. Each player except that creature's controller creates a token that's a copy of that creature.",
+  "textFr": "À chaque fois qu'un joueur lance un sort d'éphémère ou de rituel avec une cible unique, ce joueur copie ce sort pour chaque autre sort, permanent, carte qui n'est pas sur le champ de bataille, et/ou joueur que le sort pourrait cibler. Chaque copie cible une de ces cibles différentes.\nÀ chaque fois que le chaos s'ensuit, choisissez une créature ciblée. Chaque joueur excepté le contrôleur de cette créature crée un jeton qui est une copie de cette créature.",
+  "type": "plane",
+  "subtype": "Plane — Mirrodin"
+ },
+ {
+  "id": "fb9651f5-1aec-4812-a044-3c1b60e6651f",
+  "nameEn": "Grand Ossuary",
+  "nameFr": "Grand ossuaire",
+  "textEn": "Whenever a creature dies, its controller distributes a number of +1/+1 counters equal to its power among any number of target creatures they control.\nWhenever chaos ensues, each player exiles all creatures they control and creates X 1/1 green Saproling creature tokens, where X is the total power of the creatures they exiled this way. Then planeswalk.",
+  "textFr": "À chaque fois qu'une créature meurt, son contrôleur distribue à n'importe quel nombre de créatures ciblées qu'il contrôle un nombre de marqueurs +1/+1 égal à la force de cette créature.\nÀ chaque fois que vous obtenez chaos, chaque joueur exile toutes les créatures qu'il contrôle et met sur le champ de bataille X jetons de créature 1/1 verte Saprobionte, X étant la force totale des créatures qu'il a exilées de cette manière. Puis transplanez-vous.",
+  "type": "plane",
+  "subtype": "Plane — Ravnica"
+ },
+ {
+  "id": "3e553881-bac7-4830-b739-3b8c6aa0ded6",
+  "nameEn": "Grove of the Dreampods",
+  "nameFr": "Bosquet des cosses de rêve",
+  "textEn": "When you planeswalk to Grove of the Dreampods and at the beginning of your upkeep, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.\nWhenever chaos ensues, return target creature card from your graveyard to the battlefield.",
+  "textFr": "Quand vous vous transplanez vers le Bosquet des cosses de rêve et au début de votre entretien, révélez les cartes du dessus de votre bibliothèque jusqu'à ce que vous révéliez une carte de créature. Mettez cette carte sur le champ de bataille et le reste au-dessous de votre bibliothèque dans un ordre aléatoire.\nÀ chaque fois que le chaos s'ensuit, renvoyez sur le champ de bataille une carte de créature ciblée depuis votre cimetière.",
+  "type": "plane",
+  "subtype": "Plane — Fabacin"
+ },
+ {
+  "id": "1f7daaf2-3206-4f52-928a-f5116b782367",
+  "nameEn": "Hedron Fields of Agadeem",
+  "nameFr": "Champs d'hèdrons d'Agadeem",
+  "textEn": "Creatures with power 7 or greater can't attack or block.\nWhenever chaos ensues, create a 7/7 colorless Eldrazi creature token with annihilator 1. (Whenever it attacks, defending player sacrifices a permanent of their choice.)",
+  "textFr": "Les créatures de force supérieure ou égale à 7 ne peuvent ni attaquer ni bloquer.\nÀ chaque fois que le chaos s'ensuit, créez un jeton de créature 7/7 incolore Eldrazi avec annihilateur 1. (À chaque fois qu'il attaque, le joueur défenseur sacrifie un permanent.)",
+  "type": "plane",
+  "subtype": "Plane — Zendikar"
+ },
+ {
+  "id": "79d3e356-9eb9-49bb-b4ba-f4f71876869e",
+  "nameEn": "Hotel of Fears",
+  "nameFr": "Hôtel des peurs",
+  "textEn": "At the beginning of your upkeep, exile the top card of your library. You lose life equal to its mana value. You may play that card this turn.\nPraise Him — Whenever chaos ensues, choose a color. Put X +1/+1 counters on target creature you control, where X is your devotion to that color. Then sacrifice another creature. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)",
+  "textFr": "Au début de votre entretien, exilez la carte du dessus de votre bibliothèque. Vous perdez un nombre de points de vie égal à sa valeur de mana. Vous pouvez jouer cette carte ce tour-ci.\nGloire à lui — À chaque fois que le chaos s'ensuit, choisissez une couleur. Mettez X marqueurs +1/+1 sur une créature ciblée que vous contrôlez, X étant votre dévotion à cette couleur. Puis sacrifiez une autre créature. (Votre dévotion à une couleur est le nombre de symboles de mana de cette couleur dans les coûts de mana des permanents que vous contrôlez.)",
+  "type": "plane",
+  "subtype": "Plane — Spacecraft"
+ },
+ {
+  "id": "7812174b-2dc1-43e8-b98f-639905e20ab7",
+  "nameEn": "Interplanar Tunnel",
+  "nameFr": "Tunnel interplanaire",
+  "textEn": "When you encounter Interplanar Tunnel, reveal cards from the top of your planar deck until you reveal five plane cards. Put a plane card from among them on top of your planar deck, then put the rest of the revealed cards on the bottom in a random order. (Then planeswalk away from this phenomenon.)",
+  "textFr": "Quand vous rencontrez le Tunnel interplanaire, révélez les cartes du dessus de votre deck planaire jusqu'à ce que vous révéliez cinq cartes de plan. Mettez une carte de plan parmi elles au-dessus de votre deck planaire, puis mettez le reste des cartes révélées au-dessous dans un ordre aléatoire. (Puis transplanez-vous depuis ce phénomène.)",
+  "type": "phenomenon",
+  "subtype": "Phenomenon"
+ },
+ {
+  "id": "61c5f2cb-f39c-487c-9786-a8dad4663f4f",
+  "nameEn": "Inys Haen",
+  "nameFr": "Inys Haen",
+  "textEn": "When you planeswalk to Inys Haen and at the beginning of your upkeep, mill three cards.\nWhen you planeswalk away from Inys Haen, each player returns all land cards from their graveyard to the battlefield tapped.\nWhenever chaos ensues, return target nonland card from your graveyard to your hand.",
+  "textFr": "Quand vous vous transplanez vers Inys Haen et au début de votre entretien, meulez trois cartes.\nQuand vous vous transplanez depuis Inys Haen, chaque joueur renvoie sur le champ de bataille, engagées, toutes les cartes de terrain de son cimetière.\nÀ chaque fois que le chaos s'ensuit, renvoyez dans votre main une carte non-terrain ciblée depuis votre cimetière.",
+  "type": "plane",
+  "subtype": "Plane — Cridhe"
+ },
+ {
+  "id": "f017380f-97db-4a36-b111-b257aa17ebaf",
+  "nameEn": "Isle of Vesuva",
+  "nameFr": "Île de Vésuva",
+  "textEn": "Whenever a nontoken creature enters, its controller creates a token that's a copy of that creature.\nWhenever chaos ensues, destroy target creature and all other creatures with the same name as that creature.",
+  "textFr": "À chaque fois qu'une créature non-jeton arrive sur le champ de bataille, son contrôleur crée un jeton qui est une copie de cette créature.\nÀ chaque fois que le chaos s'ensuit, détruisez une créature ciblée et toutes les autres créatures ayant le même nom que cette créature.",
+  "type": "plane",
+  "subtype": "Plane — Dominaria"
+ },
+ {
+  "id": "9aa94de8-b114-4479-a771-c7bc0297be58",
+  "nameEn": "Jund",
+  "nameFr": "Jund",
+  "textEn": "Whenever a player casts a creature spell that's black, red, or green, it gains devour 5. (As that creature enters, you may sacrifice any number of creatures. It enters with five times that many +1/+1 counters on it.)\nWhenever chaos ensues, create two 1/1 red Goblin creature tokens.",
+  "textFr": "À chaque fois qu'un joueur lance un sort de créature qui est noir, rouge ou vert, il acquiert dévorement 5. (Au moment où la créature arrive sur le champ de bataille, son contrôleur peut sacrifier n'importe quel nombre de créatures. La créature arrive sur le champ de bataille avec cinq fois ce nombre de marqueurs +1/+1 sur elle.)\nÀ chaque fois que le chaos s'ensuit, créez deux jetons de créature 1/1 rouge Gobelin.",
+  "type": "plane",
+  "subtype": "Plane — Alara"
+ },
+ {
+  "id": "71bff56b-733c-4d74-9e0c-85371a8b3787",
+  "nameEn": "Kerblam! Warehouse",
+  "nameFr": "Entrepôt de Kerblam !",
+  "textEn": "Whenever one or more creatures you control deal combat damage to a player, create a Treasure token.\nWhenever chaos ensues, until your next turn, noncreature artifacts you control gain \"{T}, Sacrifice this artifact: Flip a coin. If you win the flip, this artifact deals 3 damage to any target.\"",
+  "textFr": "À chaque fois qu'au moins une créature que vous contrôlez inflige des blessures de combat à un joueur, créez un jeton Trésor.\nÀ chaque fois que le chaos s'ensuit, jusqu'à votre prochain tour, les jetons d'artefact non-créature que vous contrôlez acquièrent « {T}, sacrifiez cet artefact : Jouez à pile ou face. Si vous gagnez, cet artefact inflige 3 blessures à n'importe quelle cible. »",
+  "type": "plane",
+  "subtype": "Plane — Kandoka"
+ },
+ {
+  "id": "b54d9a4a-1d55-4ceb-96fd-2b1d5e46de14",
+  "nameEn": "Kessig",
+  "nameFr": "Kessig",
+  "textEn": "Prevent all combat damage that would be dealt by non-Werewolf creatures.\nWhenever chaos ensues, each creature you control gets +2/+2, gains trample, and becomes a Werewolf in addition to its other types until end of turn.",
+  "textFr": "Prévenez toutes les blessures de combat qui devraient être infligées par des créatures non-Loup-garou.\nÀ chaque fois que vous obtenez chaos, chaque créature que vous contrôlez gagne +2/+2, acquiert le piétinement et devient un loup-garou en plus de ses autres types jusqu'à la fin du tour.",
+  "type": "plane",
+  "subtype": "Plane — Innistrad"
+ },
+ {
+  "id": "f3b27908-ca10-4793-ab8e-6639c73cfadd",
+  "nameEn": "Ketria",
+  "nameFr": "Ketria",
+  "textEn": "When you planeswalk to Ketria and at the beginning of your upkeep, put your choice of a vigilance, menace, or trample counter on target creature you control.\nWhenever chaos ensues, exile cards from the top of your library until you exile a nonland permanent card. Put that card onto the battlefield or into your hand.",
+  "textFr": "Quand vous vous transplanez vers Ketria et au début de votre entretien, mettez, selon votre choix, un marqueur « vigilance », « menace » ou « piétinement » sur une créature ciblée que vous contrôlez.\nÀ chaque fois que le chaos s'ensuit, exilez les cartes du dessus de votre bibliothèque jusqu'à ce que vous exiliez une carte de permanent non-terrain. Mettez cette carte sur le champ de bataille ou dans votre main.",
+  "type": "plane",
+  "subtype": "Plane — Ikoria"
+ },
+ {
+  "id": "256770fe-c17d-45dd-bf05-36eeee240324",
+  "nameEn": "Kharasha Foothills",
+  "nameFr": "Contreforts de Kharasha",
+  "textEn": "Whenever a creature you control attacks a player, for each other opponent, you may create a token that's a copy of that creature, tapped and attacking that opponent. Exile those tokens at the beginning of the next end step.\nWhenever chaos ensues, you may sacrifice any number of creatures. If you do, Kharasha Foothills deals that much damage to target creature.",
+  "textFr": "À chaque fois qu'une créature que vous contrôlez attaque un joueur, pour chaque autre adversaire, vous pouvez créer un jeton qui est une copie de cette créature, engagé et attaquant cet adversaire. Exilez ces jetons au début de la prochaine étape de fin.\nÀ chaque fois que le chaos s'ensuit, vous pouvez sacrifier n'importe quel nombre de créatures. Si vous faites ainsi, les Contreforts de Kharasha infligent autant de blessures à une créature ciblée.",
+  "type": "plane",
+  "subtype": "Plane — Mongseng"
+ },
+ {
+  "id": "fc650404-991c-4639-b311-c35df81a254a",
+  "nameEn": "Kilnspire District",
+  "nameFr": "Quartier de Tourfourneau",
+  "textEn": "When you planeswalk to Kilnspire District and at the beginning of your first main phase, put a charge counter on Kilnspire District, then add {R} for each charge counter on it.\nWhenever chaos ensues, you may pay {X}. If you do, Kilnspire District deals X damage to any target.",
+  "textFr": "Quand vous vous transplanez vers le Quartier de Tourfourneau ou au début de votre première phase principale, mettez un marqueur « charge » sur le Quartier de Tourfourneau, puis ajoutez {R} à votre réserve pour chaque marqueur « charge » sur lui.\nÀ chaque fois que vous obtenez chaos, vous pouvez payer {X}. Si vous faites ainsi, le Quartier de Tourfourneau inflige X blessures à une cible, créature ou joueur.",
+  "type": "plane",
+  "subtype": "Plane — Ravnica"
+ },
+ {
+  "id": "2732b605-7c88-4995-b46e-62dc09e68919",
+  "nameEn": "Krosa",
+  "nameFr": "Krosia",
+  "textEn": "All creatures get +2/+2.\nWhenever chaos ensues, you may add {W}{U}{B}{R}{G}.",
+  "textFr": "Toutes les créatures gagnent +2/+2.\nÀ chaque fois que le chaos s'ensuit, vous pouvez ajouter {W}{U}{B}{R}{G}.",
+  "type": "plane",
+  "subtype": "Plane — Dominaria"
+ },
+ {
+  "id": "ac4fe2a2-76ff-49d9-b506-26a17b4bf892",
+  "nameEn": "Lair of the Ashen Idol",
+  "nameFr": "Repaire de l'Idole cendreuse",
+  "textEn": "At the beginning of your upkeep, sacrifice a creature. If you can't, planeswalk.\nWhenever chaos ensues, any number of target players each create a 2/2 black Zombie creature token.",
+  "textFr": "Au début de votre entretien, sacrifiez une créature. Si vous ne pouvez pas le faire, transplanez-vous.\nÀ chaque fois que vous obtenez chaos, n'importe quel nombre de joueurs ciblés mettent chacun sur le champ de bataille un jeton de créature 2/2 noire Zombie.",
+  "type": "plane",
+  "subtype": "Plane — Azgol"
+ },
+ {
+  "id": "4dffc1cb-e9bd-4410-9b08-184eabd2c4da",
+  "nameEn": "Lake Silencio",
+  "nameFr": "Lac Silencio",
+  "textEn": "Still Point in Time — All spells have split second. (As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nWhenever chaos ensues, Lake Silencio deals 6 damage to target creature an opponent controls. If a creature dealt damage this way would die this turn, exile it instead.",
+  "textFr": "Point immobile dans le temps — Tous les sorts ont la fraction de seconde. (Tant qu'un sort avec la fraction de seconde est sur la pile, les joueurs ne peuvent pas lancer de sorts ou activer de capacités qui ne sont pas des capacités de mana.)\nÀ chaque fois que le chaos s'ensuit, le Lac Silencio inflige 6 blessures à une créature ciblée qu'un adversaire contrôle. Si une créature ayant subi des blessures de cette manière devait mourir ce tour-ci, exilez-la à la place.",
+  "type": "plane",
+  "subtype": "Plane — Earth"
+ },
+ {
+  "id": "0ff2bbed-e435-4108-b02a-564a75abba40",
+  "nameEn": "Littjara",
+  "nameFr": "Littjara",
+  "textEn": "When you planeswalk to Littjara and at the beginning of your upkeep, create a 2/2 blue Shapeshifter creature token with changeling. (It is every creature type.)\nWhenever chaos ensues, choose a creature type. Put a +1/+1 counter on each creature you control of that type.",
+  "textFr": "Quand vous vous transplanez vers Littjara et au début de votre entretien, créez un jeton de créature 2/2 bleue Changeforme avec le changelin. (Il a tous les types de créature.)\nÀ chaque fois que le chaos s'ensuit, choisissez un type de créature. Mettez un marqueur +1/+1 sur chaque créature de ce type que vous contrôlez.",
+  "type": "plane",
+  "subtype": "Plane — Kaldheim"
+ },
+ {
+  "id": "c907333b-eae8-444f-9da3-b193289f19e2",
+  "nameEn": "Megaflora Jungle",
+  "nameFr": "Jungle de mégaflore",
+  "textEn": "Each creature with mana value 2 or less gets +2/+2.\nWhenever chaos ensues, create a 1/1 green Insect creature token with flying named Butterfly.",
+  "textFr": "Chaque créature avec une valeur de mana inférieure ou égale à 2 gagne +2/+2.\nÀ chaque fois que le chaos s'ensuit, créez un jeton de créature 1/1 verte Insecte avec le vol appelé Papillon.",
+  "type": "plane",
+  "subtype": "Plane — Gargantikar"
+ },
+ {
+  "id": "9cc34a5b-550d-4d3e-b3e5-4d4630649882",
+  "nameEn": "Mondassian Colony Ship",
+  "nameFr": "Vaisseau colonie mondasian",
+  "textEn": "Whenever a creature attacks, it gets +1/+1 until end of turn for each other creature its controller controls that shares a creature type with it.\nWhenever chaos ensues, turn target creature face down. It becomes a 2/2 Cyberman artifact creature.",
+  "textFr": "À chaque fois qu'une créature attaque, elle gagne +1/+1 jusqu'à la fin du tour pour chaque autre créature que son contrôleur contrôle qui partage un type de créature avec elle.\nÀ chaque fois que le chaos s'ensuit, retournez une créature ciblée face cachée. Elle devient une créature-artefact 2/2 Cyberman.",
+  "type": "plane",
+  "subtype": "Plane — Spacecraft"
+ },
+ {
+  "id": "302e4ac2-522b-4a0a-850a-d856639ea2a4",
+  "nameEn": "Morphic Tide",
+  "nameFr": "Vague morphique",
+  "textEn": "When you encounter Morphic Tide, each player shuffles all permanents they own into their library, then reveals that many cards from the top of their library. Each player puts all artifact, creature, land, and planeswalker cards revealed this way onto the battlefield, then does the same for enchantment cards, then puts all cards revealed this way that weren't put onto the battlefield on the bottom of their library in any order. (Then planeswalk away from this phenomenon.)",
+  "textFr": "Quand vous rencontrez la Vague morphique, chaque joueur mélange tous les permanents qu'il possède à sa bibliothèque et révèle ensuite autant de cartes du dessus de sa bibliothèque. Chaque joueur met sur le champ de bataille toutes les cartes d'artefact, de créature, de terrain et de planeswalker révélées de cette manière, fait ensuite de même pour toutes les cartes d'enchantement, et met ensuite toutes les cartes révélées de cette manière qui n'ont pas été mises sur le champ de bataille au-dessous de sa bibliothèque, dans n'importe quel ordre. (Puis transplanez-vous depuis ce phénomène.)",
+  "type": "phenomenon",
+  "subtype": "Phenomenon"
+ },
+ {
+  "id": "e0dc9986-1099-4189-bfff-8f41bab9019d",
+  "nameEn": "Mount Keralia",
+  "nameFr": "Mont Keralia",
+  "textEn": "At the beginning of your end step, put a pressure counter on Mount Keralia.\nWhen you planeswalk away from Mount Keralia, it deals damage equal to the number of pressure counters on it to each creature and each planeswalker.\nWhenever chaos ensues, prevent all damage that planes named Mount Keralia would deal this game to permanents you control.",
+  "textFr": "Au début de votre étape de fin, mettez un marqueur « pression » sur le Mont Keralia.\nQuand vous vous transplanez depuis le Mont Keralia, il inflige à chaque créature et à chaque planeswalker un nombre de blessures égal au nombre de marqueurs « pression » sur lui.\nÀ chaque fois que vous obtenez chaos, prévenez toutes les blessures que les plans nommés Mont Keralia infligeraient pendant cette partie aux permanents que vous contrôlez.",
+  "type": "plane",
+  "subtype": "Plane — Regatha"
+ },
+ {
+  "id": "c871974e-54e6-411f-8408-3708823fa2df",
+  "nameEn": "Mutual Epiphany",
+  "nameFr": "Révélation mutuelle",
+  "textEn": "When you encounter Mutual Epiphany, each player draws four cards. (Then planeswalk away from this phenomenon.)",
+  "textFr": "Quand vous rencontrez la Révélation mutuelle, chaque joueur pioche quatre cartes. (Puis transplanez-vous depuis ce phénomène.)",
+  "type": "phenomenon",
+  "subtype": "Phenomenon"
+ },
+ {
+  "id": "a2048704-0d22-435d-b819-269291f2981e",
+  "nameEn": "Naktamun",
+  "nameFr": "Naktamon",
+  "textEn": "Each creature card in your graveyard has embalm. Its embalm cost is equal to its mana cost. (Exile a creature card from your graveyard and pay its embalm cost: Create a token that's a copy of it, except it's a white Zombie in addition to its other types with no mana cost. Embalm only as a sorcery.)\nWhenever chaos ensues, you may discard a card. If you do, draw a card.",
+  "textFr": "Chaque carte de créature dans votre cimetière a l'embaumement. Son coût d'embaumement est égal à son coût de mana. (Exilez une carte de créature de votre cimetière et payez son coût d'embaumement : Créez un jeton qui en est une copie, excepté que c'est un zombie blanc en plus de ses autres types sans coût de mana. N'utilisez l'embaumement que lorsque vous pourriez lancer un rituel.)\nÀ chaque fois que le chaos s'ensuit, vous pouvez vous défausser d'une carte. Si vous faites ainsi, piochez une carte.",
+  "type": "plane",
+  "subtype": "Plane — Amonkhet"
+ },
+ {
+  "id": "72af7529-75bb-488f-801d-7148631b9e9b",
+  "nameEn": "Nephalia",
+  "nameFr": "Néphalie",
+  "textEn": "At the beginning of your end step, mill seven cards. Then return a card at random from your graveyard to your hand.\nWhenever chaos ensues, return target card from your graveyard to your hand.",
+  "textFr": "Au début de votre étape de fin, mettez les sept cartes du dessus de votre bibliothèque dans votre cimetière. Puis renvoyez dans votre main une carte au hasard de votre cimetière.\nÀ chaque fois que vous obtenez chaos, renvoyez dans votre main une carte ciblée depuis votre cimetière.",
+  "type": "plane",
+  "subtype": "Plane — Innistrad"
+ },
+ {
+  "id": "08427dab-3874-4a29-bd63-cbd16c1d229d",
+  "nameEn": "New Argive",
+  "nameFr": "Nouvelle Argive",
+  "textEn": "Whenever a historic creature you control attacks, it gets +2/+2 until end of turn. (Artifacts, legendaries, and Sagas are historic.)\nWhenever chaos ensues, reveal cards from the top of your library until you reveal a historic card. Put that card into your hand and the rest on the bottom of your library in a random order.",
+  "textFr": "À chaque fois qu'une créature historique que vous contrôlez attaque, elle gagne +2/+2 jusqu'à la fin du tour. (Les artefacts, les légendaires et les sagas sont historiques.)\nÀ chaque fois que le chaos s'ensuit, révélez les cartes du dessus de votre bibliothèque jusqu'à ce que vous révéliez une carte historique. Mettez cette carte dans votre main et le reste au-dessous de votre bibliothèque dans un ordre aléatoire.",
+  "type": "plane",
+  "subtype": "Plane — Dominaria"
+ },
+ {
+  "id": "4f8cf1ab-1359-44af-a989-dd254fa6c7b5",
+  "nameEn": "New New York",
+  "nameFr": "New New-York",
+  "textEn": "At the beginning of combat on your turn, until end of turn, noncreature artifacts you control become 3/3 Vehicles in addition to their other types and gain flying, haste, and crew 1.\nWhenever chaos ensues, create a Treasure token and a 2/2 white Alien creature token.",
+  "textFr": "Au début du combat pendant votre tour, jusqu'à la fin du tour, les artefacts non-créature que vous contrôlez deviennent des véhicules 3/3 en plus de leurs autres types et acquièrent le vol, la célérité et pilotage 1.\nÀ chaque fois que le chaos s'ensuit, créez un jeton Trésor et un jeton de créature 2/2 blanche Extraterrestre.",
+  "type": "plane",
+  "subtype": "Plane — New Earth"
+ },
+ {
+  "id": "9d58f647-3f83-4f65-a944-c6236db7c422",
+  "nameEn": "Norn's Dominion",
+  "nameFr": "Domaine de Norn",
+  "textEn": "When you planeswalk away from Norn's Dominion, destroy each nonland permanent without a fate counter on it, then remove all fate counters from all permanents.\nWhenever chaos ensues, you may put a fate counter on target permanent.",
+  "textFr": "Quand vous vous transplanez depuis le Domaine de Norn, détruisez chaque permanent non-terrain sans marqueur « destin » et retirez ensuite tous les marqueurs « destin » de tous les permanents.\nÀ chaque fois que vous obtenez chaos, vous pouvez mettre un marqueur « destin » sur un permanent ciblé.",
+  "type": "plane",
+  "subtype": "Plane — New Phyrexia"
+ },
+ {
+  "id": "ab72ff80-738a-4468-aecf-5d806143f791",
+  "nameEn": "Norn's Seedcore",
+  "nameFr": "Drupe de Norn",
+  "textEn": "When you planeswalk to Norn's Seedcore, chaos ensues.\nWhenever chaos ensues, reveal cards from the top of your planar deck until you reveal a plane card. Planeswalk to it, except don't planeswalk away from any plane. Put the rest of the revealed cards on the bottom of your planar deck in any order.",
+  "textFr": "Quand vous vous transplanez vers la Drupe de Norn, le chaos s'ensuit.\nÀ chaque fois que le chaos s'ensuit, révélez les cartes du dessus de votre deck planaire jusqu'à ce que vous révéliez une carte de plan. Transplanez-vous vers ce plan, excepté que vous ne vous transplanez depuis aucun plan. Mettez le reste des cartes révélées au-dessous de votre deck planaire dans l'ordre de votre choix.",
+  "type": "plane",
+  "subtype": "Plane — New Phyrexia"
+ },
+ {
+  "id": "a2dfbb3e-3d5f-4b6a-b910-4c7b0c9dc17a",
+  "nameEn": "North Pole Research Base",
+  "nameFr": "Base de recherche du pôle Nord",
+  "textEn": "At the beginning of your upkeep, target opponent draws a card and creates a Treasure token.\nWhenever chaos ensues, create a 2/2 white Alien creature token. When you do, tap target nontoken creature an opponent controls. Put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)",
+  "textFr": "Au début de votre entretien, un adversaire ciblé pioche une carte et crée un jeton Trésor.\nÀ chaque fois que le chaos s'ensuit, créez un jeton de créature 2/2 blanche Extraterrestre. Quand vous faites ainsi, engagez une créature non-jeton ciblée qu'un adversaire contrôle. Mettez un marqueur « étourdissement » sur elle. (Si un permanent avec un marqueur « étourdissement » devait devenir dégagé, retirez-lui en un à la place.)",
+  "type": "plane",
+  "subtype": "Plane — Earth"
+ },
+ {
+  "id": "6552e3dd-ce35-4267-a25e-f5d4dceb8311",
+  "nameEn": "Nyx",
+  "nameFr": "Nyx",
+  "textEn": "Nontoken creatures are enchantments in addition to their other types.\nConstellation — Whenever an enchantment you control enters, you gain 1 life.\nWhenever chaos ensues, choose a color. Add an amount of mana of that color equal to your devotion to that color.",
+  "textFr": "Les créatures non-jeton sont des enchantements en plus de leurs autres types.\nConstellation — À chaque fois qu'un enchantement arrive sur le champ de bataille sous votre contrôle, vous gagnez 1 point de vie.\nÀ chaque fois que le chaos s'ensuit, choisissez une couleur. Ajoutez une quantité de mana de cette couleur égale à votre dévotion à cette couleur.",
+  "type": "plane",
+  "subtype": "Plane — Theros"
+ },
+ {
+  "id": "69f06edb-dade-4e94-b563-e36a05e567f0",
+  "nameEn": "Onakke Catacomb",
+  "nameFr": "Catacombes des Onakke",
+  "textEn": "All creatures are black and have deathtouch.\nWhenever chaos ensues, creatures you control get +1/+0 and gain first strike until end of turn.",
+  "textFr": "Toutes les créatures sont noires et elles ont le contact mortel.\nÀ chaque fois que vous obtenez chaos, les créatures que vous contrôlez gagnent +1/+0 et acquièrent l'initiative jusqu'à la fin du tour.",
+  "type": "plane",
+  "subtype": "Plane — Shandalar"
+ },
+ {
+  "id": "8bf638e5-8325-48ca-9039-37a19761ef56",
+  "nameEn": "Ood Sphere",
+  "nameFr": "Ood-Sphère",
+  "textEn": "Song of the Ood — Noncreature spells have convoke. (A player's creatures can help cast those spells. Each creature they tap while casting a noncreature spell pays for {1} or one mana of that creature's color.)\nRed-Eye — Whenever chaos ensues, for each opponent, goad up to one target creature that opponent controls. Until your next turn, those creatures can't become tapped unless they're being declared as attackers.",
+  "textFr": "Chant des Oods — Les sorts non-créature ont la convocation. (Les créatures d'un joueur peuvent aider à lancer ces sorts. Chaque créature qu'il engage en lançant un sort non-créature paie {1} ou un mana de la couleur de cette créature.)\nŒil-rouge — À chaque fois que le chaos s'ensuit, pour chaque adversaire, incitez jusqu'à une créature ciblée que cet adversaire contrôle. Jusqu'à la fin du tour, ces créatures ne peuvent pas devenir engagées à moins qu'elles soient déclarées comme attaquantes.",
+  "type": "plane",
+  "subtype": "Plane — Horsehead Nebula"
+ },
+ {
+  "id": "6e008fdc-48f2-40ef-95bd-80d014535ca3",
+  "nameEn": "Orochi Colony",
+  "nameFr": "Colonie orochi",
+  "textEn": "Whenever a creature you control deals combat damage to a player, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nWhenever chaos ensues, target creature can't be blocked this turn.",
+  "textFr": "À chaque fois qu'une créature que vous contrôlez inflige des blessures de combat à un joueur, vous pouvez chercher dans votre bibliothèque une carte de terrain de base, la mettre sur le champ de bataille engagée, puis mélanger.\nÀ chaque fois que le chaos s'ensuit, une créature ciblée ne peut pas être bloquée ce tour-ci.",
+  "type": "plane",
+  "subtype": "Plane — Kamigawa"
+ },
+ {
+  "id": "c7241e4b-d2c7-4801-96a3-91bb998953a1",
+  "nameEn": "Orzhova",
+  "nameFr": "Orzhova",
+  "textEn": "When you planeswalk away from Orzhova, each player returns all creature cards from their graveyard to the battlefield.\nWhenever chaos ensues, for each opponent, exile up to one target creature card from that player's graveyard.",
+  "textFr": "Quand vous vous transplanez depuis Orzhova, chaque joueur renvoie sur le champ de bataille toutes les cartes de créature de son cimetière.\nÀ chaque fois que vous obtenez chaos, pour chaque adversaire, exilez jusqu'à une carte de créature ciblée depuis le cimetière de ce joueur.",
+  "type": "plane",
+  "subtype": "Plane — Ravnica"
+ },
+ {
+  "id": "c5f0da12-b76f-42fb-a52e-cd09535e72fb",
+  "nameEn": "Paliano",
+  "nameFr": "Paliano",
+  "textEn": "When one or more creatures you control deal combat damage to a player, if there is no monarch, you become the monarch.\nWhenever chaos ensues, create a 1/1 black Assassin creature token with deathtouch and haste.",
+  "textFr": "Quand au moins une créature que vous contrôlez inflige des blessures de combat à un joueur, s'il n'y a pas de monarque, vous devenez le monarque.\nÀ chaque fois que le chaos s'ensuit, créez un jeton de créature 1/1 noire Assassin avec le contact mortel et la célérité.",
+  "type": "plane",
+  "subtype": "Plane — Fiora"
+ },
+ {
+  "id": "cd8ce6f1-9753-40a7-a625-5ed63c15c29e",
+  "nameEn": "Panopticon",
+  "nameFr": "Panopticon",
+  "textEn": "When you planeswalk to Panopticon, draw a card.\nAt the beginning of your draw step, draw an additional card.\nWhenever chaos ensues, draw a card.",
+  "textFr": "Quand vous vous transplanez vers Panopticon, piochez une carte.\nAu début de votre étape de pioche, piochez une carte supplémentaire.\nÀ chaque fois que le chaos s'ensuit, piochez une carte.",
+  "type": "plane",
+  "subtype": "Plane — Mirrodin"
+ },
+ {
+  "id": "a34b272b-084b-4ff1-8b02-d95116ccfeab",
+  "nameEn": "Planewide Disaster",
+  "nameFr": "Désastre à l'échelle planaire",
+  "textEn": "When you encounter Planewide Disaster, destroy all creatures. (Then planeswalk away from this phenomenon.)",
+  "textFr": "Quand vous rencontrez le Désastre à l'échelle planaire, détruisez toutes les créatures. (Puis transplanez-vous depuis ce phénomène.)",
+  "type": "phenomenon",
+  "subtype": "Phenomenon"
+ },
+ {
+  "id": "5dc1deab-ce04-45c0-a4ff-c526a948e500",
+  "nameEn": "Pompeii",
+  "nameFr": "Pompéi",
+  "textEn": "When you planeswalk to Pompeii and at the beginning of your upkeep, put an eruption counter on it.\nWhenever you roll a blank on the planar die, scry 2. Then put an eruption counter on Pompeii.\nWhen chaos ensues, Pompeii deals damage to each creature and each player equal to the number of eruption counters on Pompeii. Each player sacrifices a land of their choice. Then planeswalk.",
+  "textFr": "Quand vous vous transplanez vers Pompéi et au début de votre entretien, mettez un marqueur « éruption » sur elle.\nÀ chaque fois que le résultat de votre lancer du dé planaire est vierge, regard 2. Puis mettez un marqueur « éruption » sur Pompéi.\nQuand le chaos s'ensuit, Pompéi inflige à chaque créature et à chaque joueur un nombre de blessures égal au nombre de marqueurs « éruption » sur Pompéi. Chaque joueur sacrifie un terrain. Puis transplanez-vous.",
+  "type": "plane",
+  "subtype": "Plane — Earth"
+ },
+ {
+  "id": "34a31865-b701-4ce1-8912-29fc41ecdda3",
+  "nameEn": "Prahv",
+  "nameFr": "Prahv",
+  "textEn": "If you cast a spell this turn, you can't attack with creatures.\nIf you attacked with creatures this turn, you can't cast spells.\nWhenever chaos ensues, you gain life equal to the number of cards in your hand.",
+  "textFr": "Si vous avez lancé un sort ce tour-ci, vous ne pouvez pas attaquer avec des créatures.\nSi vous avez attaqué avec des créatures ce tour-ci, vous ne pouvez pas lancer de sort.\nÀ chaque fois que vous obtenez chaos, vous gagnez un nombre de points de vie égal au nombre de cartes de votre main.",
+  "type": "plane",
+  "subtype": "Plane — Ravnica"
+ },
+ {
+  "id": "b3acbacd-7e97-4bcf-9281-fffa5ea3e70b",
+  "nameEn": "Prime Minister's Cabinet Room",
+  "nameFr": "Cabinet du Premier ministre",
+  "textEn": "At the beginning of combat on your turn, up to one target creature you control becomes a copy of target creature an opponent controls.\nWill of the council — Whenever chaos ensues, starting with you, each player votes for a creature you don't control. Exile each creature with the most votes or tied for most votes.",
+  "textFr": "Au début du combat pendant votre tour, jusqu'à une créature ciblée que vous contrôlez devient une copie d'une créature ciblée qu'un adversaire contrôle.\nVolonté du conseil — À chaque fois que le chaos s'ensuit, en commençant par vous, chaque joueur vote pour une créature que vous ne contrôlez pas. Exilez chaque créature avec le plus de votes ou qui partage le plus de votes.",
+  "type": "plane",
+  "subtype": "Plane — Earth"
+ },
+ {
+  "id": "53517dbf-7b32-423a-af76-afd39b876a1a",
+  "nameEn": "Quicksilver Sea",
+  "nameFr": "Mer de Vif-argent",
+  "textEn": "When you planeswalk to Quicksilver Sea and at the beginning of your upkeep, scry 4. (Look at the top four cards of your library, then put any number of them on the bottom and the rest on top in any order.)\nWhenever chaos ensues, reveal the top card of your library. You may play it without paying its mana cost.",
+  "textFr": "Quand vous vous transplanez vers la Mer de Vif-argent ou au début de votre entretien, regard 4. (Pour appliquer regard 4, regardez les quatre cartes du dessus de votre bibliothèque. Mettez n'importe quel nombre d'entre elles au-dessous de votre bibliothèque et le reste au-dessus, dans n'importe quel ordre.)\nÀ chaque fois que vous obtenez chaos, révélez la carte du dessus de votre bibliothèque. Vous pouvez la jouer sans payer son coût de mana.",
+  "type": "plane",
+  "subtype": "Plane — Mirrodin"
+ },
+ {
+  "id": "3fc15821-1add-4321-aecd-33f8a8c5f9a7",
+  "nameEn": "Reality Shaping",
+  "nameFr": "Modelage de la réalité",
+  "textEn": "When you encounter Reality Shaping, starting with you, each player may put a permanent card from their hand onto the battlefield. (Then planeswalk away from this phenomenon.)",
+  "textFr": "Quand vous rencontrez le Modelage de la réalité, en commençant par vous, chaque joueur peut mettre sur le champ de bataille une carte de permanent de sa main. (Puis transplanez-vous depuis ce phénomène.)",
+  "type": "phenomenon",
+  "subtype": "Phenomenon"
+ },
+ {
+  "id": "91fe554b-13db-451d-ab25-717ab2b70649",
+  "nameEn": "Riptide Island",
+  "nameFr": "Île du projet Jusant",
+  "textEn": "When you planeswalk to Riptide Island and at the beginning of your upkeep, create two 1/1 colorless Sliver creature tokens.\nWhenever chaos ensues, Slivers you control gain haste and get +X/+X until end of turn, where X is the number of Slivers you control.",
+  "textFr": "Quand vous vous transplanez vers l'Île du projet Jusant et au début de votre entretien, créez deux jetons de créature 1/1 incolore Slivoïde.\nÀ chaque fois que le chaos s'ensuit, les slivoïdes que vous contrôlez acquièrent la célérité et gagnent +X/+X jusqu'à la fin du tour, X étant le nombre de slivoïdes que vous contrôlez.",
+  "type": "plane",
+  "subtype": "Plane — Dominaria"
+ },
+ {
+  "id": "0a4bf88d-106a-413b-9d80-8775c1ff5ded",
+  "nameEn": "Selesnya Loft Gardens",
+  "nameFr": "Jardins suspendus de Selesnya",
+  "textEn": "If an effect would create one or more tokens, it creates twice that many of those tokens instead.\nIf an effect would put one or more counters on a permanent, it puts twice that many of those counters on that permanent instead.\nWhenever chaos ensues, until end of turn, whenever you tap a land for mana, add one mana of any type that land produced.",
+  "textFr": "Si un effet devait créer au moins un jeton, il crée deux fois ce nombre de jetons à la place.\nSi un effet devait mettre au moins un marqueur sur un permanent, il met deux fois ce nombre de marqueurs sur ce permanent à la place.\nÀ chaque fois que le chaos s'ensuit, jusqu'à la fin du tour, à chaque fois que vous engagez un terrain pour du mana, ajoutez un mana de n'importe quel type que ce terrain produisait.",
+  "type": "plane",
+  "subtype": "Plane — Ravnica"
+ },
+ {
+  "id": "99fb2128-61fc-45a6-a3f8-b116c3eb2c3d",
+  "nameEn": "Singing Towers of Darillium",
+  "nameFr": "Tours chantantes de Darillium",
+  "textEn": "Each nonland card in your hand without foretell has foretell. Its foretell cost is equal to its mana cost reduced by {2}. (During your turn, you may pay {2} and exile it from your hand face down. Cast it on a later turn for its foretell cost.)\nWhenever chaos ensues, you may cast a foretold card you own from exile without paying its mana cost this turn.",
+  "textFr": "Chaque carte non-terrain dans votre main sans la prédiction a la prédiction. Son coût de prédiction est égal à son coût de mana réduit de {2}. (Pendant votre tour, vous pouvez payer {2} et l'exiler depuis votre main face cachée. Lancez-la pendant un autre tour pour son coût de prédiction.)\nÀ chaque fois que le chaos s'ensuit, vous pouvez lancer une carte prédite que vous possédez depuis l'exil ce tour-ci sans payer son coût de mana.",
+  "type": "plane",
+  "subtype": "Plane — Darillium"
+ },
+ {
+  "id": "c09d304a-87d0-4a2a-bcb2-e81341b2dbf2",
+  "nameEn": "Sokenzan",
+  "nameFr": "Sokenzan",
+  "textEn": "All creatures get +1/+1 and have haste.\nWhenever chaos ensues, untap all creatures that attacked this turn. If it's a main phase, there is an additional combat phase after this phase, followed by an additional main phase.",
+  "textFr": "Toutes les créatures gagnent +1/+1 et ont la célérité.\nÀ chaque fois que le chaos s'ensuit, dégagez toutes les créatures qui ont attaqué ce tour-ci. Si c'est une phase principale, il y a une phase de combat supplémentaire après cette phase, suivie d'une phase principale supplémentaire.",
+  "type": "plane",
+  "subtype": "Plane — Kamigawa"
+ },
+ {
+  "id": "aa166578-b13b-4adb-a78e-d5183e987112",
+  "nameEn": "Spatial Merging",
+  "nameFr": "Fusion spatiale",
+  "textEn": "When you encounter Spatial Merging, reveal cards from the top of your planar deck until you reveal two plane cards. Simultaneously planeswalk to both of them. Put all other cards revealed this way on the bottom of your planar deck in any order.",
+  "textFr": "Quand vous rencontrez la Fusion spatiale, révélez les cartes du dessus de votre deck planaire jusqu'à ce que vous révéliez deux cartes de plan. Transplanez-vous simultanément vers les deux. Mettez toutes les autres cartes révélées de cette manière au-dessous de votre deck planaire dans l'ordre de votre choix.",
+  "type": "phenomenon",
+  "subtype": "Phenomenon"
+ },
+ {
+  "id": "4f387b4c-3e4a-419d-9dbe-95c5f797747e",
+  "nameEn": "Spectrox Mines",
+  "nameFr": "Mines de spectrox",
+  "textEn": "When you planeswalk to Spectrox Mines and at the beginning of your upkeep, you lose 3 life and create a Treasure token.\nWhenever chaos ensues, create a Food token and a 2/2 black Human Rogue creature token.",
+  "textFr": "Quand vous vous transplanez vers les Mines de spectrox et au début de votre entretien, vous perdez 3 points de vie et créez un jeton Trésor.\nÀ chaque fois que le chaos s'ensuit, créez un jeton Nourriture et un jeton de créature 2/2 noire Humain et Gredin.",
+  "type": "plane",
+  "subtype": "Plane — Androzani Minor"
+ },
+ {
+  "id": "38bdd034-0375-403c-97ca-6f93a5e12e54",
+  "nameEn": "Stensia",
+  "nameFr": "Stensie",
+  "textEn": "Whenever a creature deals damage to one or more players for the first time each turn, put a +1/+1 counter on it.\nWhenever chaos ensues, each creature you control gains \"{T}: This creature deals 1 damage to target player or planeswalker\" until end of turn.",
+  "textFr": "À chaque fois qu'une créature inflige des blessures à au moins un joueur pour la première fois à chaque tour, mettez un marqueur +1/+1 sur elle.\nÀ chaque fois que le chaos s'ensuit, chaque créature que vous contrôlez acquiert « {T} : Cette créature inflige 1 blessure à une cible, joueur ou planeswalker » jusqu'à la fin du tour.",
+  "type": "plane",
+  "subtype": "Plane — Innistrad"
+ },
+ {
+  "id": "204ee01c-74ca-4c4c-92db-aebeebb89406",
+  "nameEn": "Stormcage Containment Facility",
+  "nameFr": "Prison de haute sécurité de Stormcage",
+  "textEn": "Each creature card in your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)\nWhenever chaos ensues, detain target creature an opponent controls. (Until your next turn, that creature can't attack or block and its activated abilities can't be activated.)",
+  "textFr": "Chaque carte de créature dans votre cimetière a l'échappée. Le coût d'échappée est égal au coût de mana de la carte plus l'exil de trois autres cartes de votre cimetière. (Vous pouvez lancer des cartes depuis votre cimetière pour leur coût d'échappée.)\nÀ chaque fois que le chaos s'ensuit, détenez une créature ciblée qu'un adversaire contrôle. (Jusqu'à votre prochain tour, cette créature ne peut ni attaquer ni bloquer et ses capacités activées ne peuvent pas être activées.)",
+  "type": "plane",
+  "subtype": "Plane — Unknown Planet"
+ },
+ {
+  "id": "022e38c3-fcea-428f-a0d0-a6cca057faa3",
+  "nameEn": "Strixhaven",
+  "nameFr": "Strixhaven",
+  "textEn": "Instant and sorcery spells players cast have demonstrate. (Whenever a player casts an instant or sorcery spell, they may copy it. If they do, they choose an opponent to also copy it. Players may choose new targets for their copies.)\nWhenever chaos ensues, return up to one target instant or sorcery card from a graveyard to its owner's hand.",
+  "textFr": "Les sorts d'éphémère et de rituel que les joueurs lancent ont la démonstration. (À chaque fois qu'un joueur lance un sort d'éphémère ou de rituel, il peut le copier. S'il fait ainsi, il choisit un adversaire pour qu'il le copie aussi. Les joueurs peuvent choisir de nouvelles cibles pour leurs copies.)\nÀ chaque fois que le chaos s'ensuit, renvoyez dans la main de son propriétaire jusqu'à une carte d'éphémère ou de rituel ciblée depuis un cimetière.",
+  "type": "plane",
+  "subtype": "Plane — Arcavios"
+ },
+ {
+  "id": "ff76b576-8ad3-44f9-8043-80003a078e84",
+  "nameEn": "Stronghold Furnace",
+  "nameFr": "Fourneau de la forteresse",
+  "textEn": "If a source would deal damage to a permanent or player, it deals double that damage instead.\nWhenever chaos ensues, Stronghold Furnace deals 1 damage to any target.",
+  "textFr": "Si une source devait infliger des blessures à un permanent ou un joueur, elle inflige le double de ces blessures à la place.\nÀ chaque fois que le chaos s'ensuit, le Fourneau de la forteresse inflige 1 blessure à n'importe quelle cible.",
+  "type": "plane",
+  "subtype": "Plane — Rath"
+ },
+ {
+  "id": "de53c948-b371-4f79-a965-33c44d0b44de",
+  "nameEn": "Takenuma",
+  "nameFr": "Takenuma",
+  "textEn": "Whenever a creature leaves the battlefield, its controller draws a card.\nWhenever chaos ensues, return target creature you control to its owner's hand.",
+  "textFr": "À chaque fois qu'une créature quitte le champ de bataille, son contrôleur pioche une carte.\nÀ chaque fois que vous obtenez chaos, renvoyez une créature ciblée que vous contrôlez dans la main de son propriétaire.",
+  "type": "plane",
+  "subtype": "Plane — Kamigawa"
+ },
+ {
+  "id": "c85d3740-8c8d-4fef-ad33-a6f446b883ac",
+  "nameEn": "Talon Gates",
+  "nameFr": "Porte des Griffes",
+  "textEn": "Any time you could cast a sorcery, you may exile a nonland card from your hand with X time counters on it, where X is its mana value. If the exiled card doesn't have suspend, it gains suspend. (At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, the player may cast it without paying its mana cost. If it's a creature, it has haste.)\nWhenever chaos ensues, remove two time counters from each suspended card you own.",
+  "textFr": "À tout moment où vous pourriez lancer un rituel, vous pouvez exiler une carte non-terrain depuis votre main avec X marqueurs « temps » sur elle, X étant son coût converti de mana. Si la carte exilée n'a pas la suspension, elle acquiert la suspension. (Au début de l'entretien de son propriétaire, il retire un marqueur « temps ». Quand le dernier marqueur est retiré, le joueur lance la carte sans payer son coût de mana. Si c'est une créature, elle a la célérité.)\nÀ chaque fois que vous obtenez chaos, retirez deux marqueurs « temps » de chaque carte en suspension que vous possédez.",
+  "type": "plane",
+  "subtype": "Plane — Dominaria"
+ },
+ {
+  "id": "a0cb118e-6af1-41d2-847f-d685ced2165d",
+  "nameEn": "Ten Wizards Mountain",
+  "nameFr": "Montagne des Dix Sorciers",
+  "textEn": "Whenever you roll the planar die, put a +1/+1 counter on up to one target creature.\nWhenever chaos ensues, creatures you control gain flying until end of turn.",
+  "textFr": "À chaque fois que vous lancez le dé planaire, ciblez jusqu'à une créature. Mettez un marqueur +1/+1 sur elle.\nÀ chaque fois que le chaos s'ensuit, les créatures que vous contrôlez acquièrent le vol jusqu'à la fin du tour.",
+  "type": "plane",
+  "subtype": "Plane — Shenmeng"
+ },
+ {
+  "id": "8eb442a9-5e61-4e2e-983d-b49b04be2575",
+  "nameEn": "The Aether Flues",
+  "nameFr": "Les Tubulures d'Éther",
+  "textEn": "When you planeswalk to The Aether Flues and at the beginning of your upkeep, you may sacrifice a creature. If you do, reveal cards from the top of your library until you reveal a creature card, put that card onto the battlefield, then shuffle all other cards revealed this way into your library.\nWhenever chaos ensues, you may put a creature card from your hand onto the battlefield.",
+  "textFr": "Quand vous vous transplanez vers Les Tubulures d'Éther et au début de votre entretien, vous pouvez sacrifier une créature. Si vous faites ainsi, révélez les cartes du dessus de votre bibliothèque jusqu'à ce que vous révéliez une carte de créature, mettez cette carte sur le champ de bataille, puis mélangez toutes les autres cartes révélées de cette manière dans votre bibliothèque.\nÀ chaque fois que le chaos s'ensuit, vous pouvez mettre sur le champ de bataille une carte de créature de votre main.",
+  "type": "plane",
+  "subtype": "Plane — Iquatana"
+ },
+ {
+  "id": "86534917-5d51-4eba-9bf5-f9fc93c83c80",
+  "nameEn": "The Caldaia",
+  "nameFr": "Caldaïa",
+  "textEn": "Creature spells you cast from your hand have blitz {3}. (If you cast a spell for its blitz cost, it gains haste and \"When this creature dies, draw a card.\" Sacrifice it at the beginning of the next end step.)\nWhenever chaos ensues, return target creature card from your graveyard to your hand.",
+  "textFr": "Les sorts de créature que vous lancez depuis votre main ont blitz {3}. (Si vous lancez un sort pour son coût de blitz, il acquiert la célérité et « Quand cette créature meurt, piochez une carte. » Sacrifiez-le au début de la prochaine étape de fin.)\nÀ chaque fois que le chaos s'ensuit, renvoyez une carte de créature ciblée depuis votre cimetière dans votre main.",
+  "type": "plane",
+  "subtype": "Plane — Capenna"
+ },
+ {
+  "id": "6ad7027a-5f13-4833-bb88-879ba8830720",
+  "nameEn": "The Cave of Skulls",
+  "nameFr": "La Caverne aux crânes",
+  "textEn": "Each creature card in your graveyard has scavenge. The scavenge cost is equal to its mana cost. (Exile a creature card from your graveyard and pay its mana cost: Put a number of +1/+1 counters equal to that card's power on target creature. Scavenge only as a sorcery.)\nWhenever chaos ensues, create two 1/1 white Warrior creature tokens.",
+  "textFr": "Chaque carte de créature dans votre cimetière a la récupération. Le coût de récupération est égal à son coût de mana. (Exilez une carte de créature de votre cimetière et payez son coût de mana : Mettez un nombre de marqueurs +1/+1 égal à la force de cette carte sur une créature ciblée. Ne récupérez que lorsque vous pourriez lancer un rituel.)\nÀ chaque fois que le chaos s'ensuit, créez deux jetons de créature 1/1 blanche Guerrier.",
+  "type": "plane",
+  "subtype": "Plane — Earth"
+ },
+ {
+  "id": "0c4679a1-f92f-44a9-9a44-066a137c8cd7",
+  "nameEn": "The Cheetah Planet",
+  "nameFr": "La planète des hommes-guépards",
+  "textEn": "When you planeswalk to The Cheetah Planet and at the beginning of your upkeep, put two +1/+1 counters on target non-Cat creature you control. It becomes a Cat in addition to its other types.\nWhenever chaos ensues, all Cats gain provoke until end of turn. (Whenever a Cat attacks, its controller may have target creature defending player controls untap and block it if able.)",
+  "textFr": "Quand vous vous transplanez vers La planète des hommes-guépards et au début de votre entretien, mettez deux marqueurs +1/+1 sur une créature non-Chat ciblée que vous contrôlez. Elle devient un chat en plus de ses autres types.\nÀ chaque fois que le chaos s'ensuit, tous les chats acquièrent la provocation jusqu'à la fin du tour. (À chaque fois qu'un chat attaque, son contrôleur peut faire qu'une créature ciblée que le joueur défenseur contrôle se dégage et le bloque si possible.)",
+  "type": "plane",
+  "subtype": "Plane — Outside Mutter's Spiral"
+ },
+ {
+  "id": "7099883d-0a4b-47ae-bff8-a96efa7a3a9a",
+  "nameEn": "The Dining Car",
+  "nameFr": "La voiture-restaurant",
+  "textEn": "When you planeswalk to The Dining Car, each player creates a Food token.\nSixty-Six Seconds — At the beginning of your upkeep, sacrifice a creature with the least toughness among creatures you control. Then investigate.\nWhenever chaos ensues, activated abilities of artifact tokens you control cost {2} less to activate this turn.",
+  "textFr": "Quand vous vous transplanez vers La voiture-restaurant, chaque joueur crée un jeton Nourriture.\nSoixante-six secondes — Au début de votre entretien, sacrifiez une créature avec l'endurance la plus faible parmi les créatures que vous contrôlez. Puis enquêtez.\nÀ chaque fois que le chaos s'ensuit, les capacités activées des jetons d'artefact que vous contrôlez coûtent {2} de moins à activer ce tour-ci.",
+  "type": "plane",
+  "subtype": "Plane — Spacecraft"
+ },
+ {
+  "id": "2a21b90a-7ea7-4090-82ec-359ba8ba1aad",
+  "nameEn": "The Doctor's Childhood Barn",
+  "nameFr": "La grange d'enfance du Docteur",
+  "textEn": "Creatures enter tapped.\nWhenever chaos ensues, for each opponent, choose up to one target nonland permanent that opponent controls. Untap those permanents. They phase out. They can't phase in for as long as The Doctor's Childhood Barn remains face up. When a player planeswalks, those permanents phase in.",
+  "textFr": "Les créatures arrivent sur le champ de bataille engagées.\nÀ chaque fois que le chaos s'ensuit, pour chaque adversaire, choisissez jusqu'à un permanent non-terrain ciblé que cet adversaire contrôle. Dégagez ces permanents. Ils passent hors phase. Ils ne peuvent pas passer en phase tant que La grange d'enfance du Docteur reste face visible. Quand un joueur se transplane, ces permanents passent en phase.",
+  "type": "plane",
+  "subtype": "Plane — Gallifrey"
+ },
+ {
+  "id": "fc621e94-e7c7-49ea-9547-4ab041ea39f3",
+  "nameEn": "The Doctor's Tomb",
+  "nameFr": "La tombe du Docteur",
+  "textEn": "If a creature would die, instead exile it and that creature's controller loses 2 life.\nWhenever chaos ensues, redistribute any number of players' life totals. (Each of those players gets one life total back.)",
+  "textFr": "Si une créature devait mourir, à la place, exilez-la et le contrôleur de cette créature perd 2 points de vie.\nÀ chaque fois que le chaos s'ensuit, redistribuez les totaux de points de vie de n'importe quel nombre de joueurs. (Chacun de ces joueurs récupère un total de points de vie.)",
+  "type": "plane",
+  "subtype": "Plane — Trenzalore"
+ },
+ {
+  "id": "9f7e1607-34b5-4332-81e3-391fb49cd6ad",
+  "nameEn": "The Drum, Mining Facility",
+  "nameFr": "Le Drum, complexe minier",
+  "textEn": "Whenever you roll the planar die, creatures you control get +1/+1 and gain haste until end of turn.\nWhenever chaos ensues, end the turn. (Exile all spells and abilities from the stack. The player whose turn it is discards down to their maximum hand size. Damage wears off, and \"this turn\" and \"until end of turn\" effects end.)",
+  "textFr": "À chaque fois que vous lancez le dé planaire, les créatures que vous contrôlez gagnent +1/+1 et acquièrent la célérité jusqu'à la fin du tour.\nÀ chaque fois que le chaos s'ensuit, terminez le tour. (Exilez tous les sorts et toutes les capacités de la pile. Le joueur dont c'est le tour se défausse de ses cartes jusqu'à sa taille de main maximum. Les blessures disparaissent et les effets « ce tour-ci » et « jusqu'à la fin du tour » se terminent.)",
+  "type": "plane",
+  "subtype": "Plane — Earth"
+ },
+ {
+  "id": "2f3e71b6-0fd6-4ac5-a265-faaabe21177b",
+  "nameEn": "The Fertile Lands of Saulvinia",
+  "nameFr": "Les terres fertiles de Saulvinia",
+  "textEn": "Whenever a player taps a land for mana, that player adds one mana of any type that land produced.\nWhenever chaos ensues, reveal cards from the top of your planar deck until you reveal a plane card. Chaos ensues on that plane. Then put all cards revealed this way on the bottom of your planar deck in any order.",
+  "textFr": "À chaque fois qu'un joueur engage un terrain pour du mana, ce joueur ajoute un mana de n'importe quel type que ce terrain a produit.\nÀ chaque fois que le chaos s'ensuit, révélez les cartes du dessus de votre deck planaire jusqu'à ce que vous révéliez une carte de plan. Le chaos s'ensuit sur ce plan. Puis mettez toutes les cartes révélées de cette manière au-dessous de votre deck planaire dans l'ordre de votre choix.",
+  "type": "plane",
+  "subtype": "Plane — Antausia"
+ },
+ {
+  "id": "3c200cc0-02b1-4a32-a910-5cd3c4d716b7",
+  "nameEn": "The Golden City of Orazca",
+  "nameFr": "La cité d'or d'Orazca",
+  "textEn": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nWhenever one or more creatures you control deal combat damage to a player, create a Treasure token. Then draw a card if you have the city's blessing.\nWhenever chaos ensues, you may put a permanent card from your hand onto the battlefield tapped.",
+  "textFr": "Ascension (Si vous contrôlez au moins dix permanents, vous gagnez l'agrément de la cité pour le reste de la partie.)\nÀ chaque fois qu'au moins une créature que vous contrôlez inflige des blessures de combat à un joueur, créez un jeton Trésor. Puis piochez une carte si vous avez l'agrément de la cité.\nÀ chaque fois que le chaos s'ensuit, vous pouvez mettre sur le champ de bataille, engagée, une carte de permanent de votre main.",
+  "type": "plane",
+  "subtype": "Plane — Ixalan"
+ },
+ {
+  "id": "00f00001-bd84-4dbf-a707-f4b1549100d4",
+  "nameEn": "The Great Aerie",
+  "nameFr": "Le Grand aérain",
+  "textEn": "When you planeswalk to The Great Aerie and at the beginning of your upkeep, bolster 3. (Choose a creature with the least toughness among creatures you control and put three +1/+1 counters on it.)\nWhenever chaos ensues, choose up to one target creature you control and up to one target creature an opponent controls. Each of those creatures deals damage equal to its toughness to the other.",
+  "textFr": "Quand vous vous transplanez vers Le Grand aérain et au début de votre entretien, renforcement 3. (Choisissez une créature avec l'endurance la plus faible parmi les créatures que vous contrôlez et mettez trois marqueurs +1/+1 sur elle.)\nÀ chaque fois que le chaos s'ensuit, choisissez jusqu'à une créature ciblée que vous contrôlez et jusqu'à une créature ciblée qu'un adversaire contrôle. Chacune de ces créatures inflige à l'autre un nombre de blessures égal à son endurance.",
+  "type": "plane",
+  "subtype": "Plane — Tarkir"
+ },
+ {
+  "id": "8c56bb41-a8d8-4b0f-bbb7-be8466dc9ed1",
+  "nameEn": "The Great Forest",
+  "nameFr": "La grande forêt",
+  "textEn": "Each creature assigns combat damage equal to its toughness rather than its power.\nWhenever chaos ensues, creatures you control get +0/+2 and gain trample until end of turn.",
+  "textFr": "Chaque créature attribue un nombre de blessures de combat égal à son endurance à la place de sa force.\nÀ chaque fois que le chaos s'ensuit, les créatures que vous contrôlez gagnent +0/+2 et acquièrent le piétinement jusqu'à la fin du tour.",
+  "type": "plane",
+  "subtype": "Plane — Lorwyn"
+ },
+ {
+  "id": "68750b81-1309-4362-84b3-8835b3d71d28",
+  "nameEn": "The Lux Foundation Library",
+  "nameFr": "La Bibliothèque de la Lux Foundation",
+  "textEn": "Players have no maximum hand size.\nWhenever a creature you control deals combat damage to a player, you may draw a card.\nWhenever chaos ensues, put a shadow counter on target creature. (A creature with shadow can block or be blocked by only creatures with shadow.)",
+  "textFr": "Il n'y a pas de limite au nombre de cartes dans la main des joueurs.\nÀ chaque fois qu'une créature que vous contrôlez inflige des blessures de combat à un joueur, vous pouvez piocher une carte.\nÀ chaque fois que le chaos s'ensuit, mettez un marqueur « distorsion » sur une créature ciblée. (Une créature avec la distorsion ne peut bloquer ou être bloquée que par des créatures avec la distorsion.)",
+  "type": "plane",
+  "subtype": "Plane — The Library"
+ },
+ {
+  "id": "ed44d47b-2eea-4cb2-a091-07583bdf390f",
+  "nameEn": "The Matrix of Time",
+  "nameFr": "La Matrice du Temps",
+  "textEn": "When you planeswalk to The Matrix of Time, each player exiles the top card of their library.\nDuring your turn, you may play lands and cast spells from among cards exiled with The Matrix of Time.\nWhenever you play a land or cast a spell from among cards exiled with The Matrix of Time, that card's owner loses 3 life and exiles the top card of their library.\nWhenever chaos ensues, create two Treasure tokens.",
+  "textFr": "Quand vous vous transplanez vers La Matrice du Temps, chaque joueur exile la carte du dessus de sa bibliothèque.\nPendant votre tour, vous pouvez jouer des terrains et lancer des sorts parmi les cartes exilées par La Matrice du Temps.\nÀ chaque fois que vous jouez un terrain ou que vous lancez un sort parmi les cartes exilées par La Matrice du Temps, le propriétaire de cette carte perd 3 points de vie et exile la carte du dessus de sa bibliothèque.\nÀ chaque fois que le chaos s'ensuit, créez deux jetons Trésor.",
+  "type": "plane",
+  "subtype": "Plane — Gallifrey"
+ },
+ {
+  "id": "381f510b-8696-4af1-a6c9-d1175e9f36d0",
+  "nameEn": "The Moonbase",
+  "nameFr": "La base lunaire",
+  "textEn": "Low Gravity — All creatures have \"{2}: This creature gains flying until end of turn. Activate only as a sorcery.\"\nWhenever chaos ensues, for each opponent, choose up to one target creature card in that player's graveyard. Put those cards onto the battlefield face down under your control. They're 2/2 Cyberman artifact creatures.",
+  "textFr": "Faible gravité — Toutes les créatures ont « {2} : Cette créature acquiert le vol jusqu'à la fin du tour. N'activez que lorsque vous pourriez lancer un rituel. »\nÀ chaque fois que le chaos s'ensuit, pour chaque adversaire, choisissez jusqu'à une carte de créature ciblée dans le cimetière de ce joueur. Mettez ces cartes sur le champ de bataille, face cachée et sous votre contrôle. Ce sont des créatures-artefacts 2/2 Cyberman.",
+  "type": "plane",
+  "subtype": "Plane — Moon"
+ },
+ {
+  "id": "b60e8617-fc35-4c8a-beb0-4688b88484c4",
+  "nameEn": "The Pit",
+  "nameFr": "La Fosse",
+  "textEn": "When you planeswalk to The Pit, each player creates their choice of a 3/3 white Angel creature token with flying or a 6/6 black Demon creature token with flying, trample, and \"At the beginning of your upkeep, sacrifice another creature. If you can't, this token deals 6 damage to you.\"\nWhenever chaos ensues, each player sacrifices a nonartifact creature of their choice.",
+  "textFr": "Quand vous vous transplanez vers La Fosse, chaque joueur crée, selon son choix, un jeton de créature 3/3 blanche Ange avec le vol ou un jeton de créature 6/6 noire Démon avec le vol, le piétinement et « Au début de votre entretien, sacrifiez une autre créature. Si vous ne pouvez pas le faire, cette créature vous inflige 6 blessures. »\nÀ chaque fois que le chaos s'ensuit, chaque joueur sacrifie une créature non-artefact.",
+  "type": "plane",
+  "subtype": "Plane — The Abyss"
+ },
+ {
+  "id": "5910ae7e-7a74-4296-9ae1-7fa093b4e640",
+  "nameEn": "The Pyramid of Mars",
+  "nameFr": "La pyramide de Mars",
+  "textEn": "When you planeswalk to The Pyramid of Mars and at the beginning of your upkeep, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\nWhenever chaos ensues, return target creature card from your graveyard to the battlefield.",
+  "textFr": "Quand vous vous transplanez vers La pyramide de Mars et au début de votre entretien, surveillez 2. (Regardez les deux cartes du dessus de votre bibliothèque, puis mettez n'importe quel nombre d'entre elles dans votre cimetière et le reste au-dessus de votre bibliothèque dans l'ordre de votre choix.)\nÀ chaque fois que le chaos s'ensuit, renvoyez sur le champ de bataille une carte de créature ciblée depuis votre cimetière.",
+  "type": "plane",
+  "subtype": "Plane — Mars"
+ },
+ {
+  "id": "4abae901-eb47-4318-bf64-322a893c2833",
+  "nameEn": "The Western Cloud",
+  "nameFr": "La Nuée Occidentale",
+  "textEn": "Prevent all damage that would be dealt to creatures and planeswalkers you control.\nWhenever chaos ensues, create three tapped Treasure tokens. They each deal 1 damage to each creature and each planeswalker.",
+  "textFr": "Prévenez toutes les blessures qui devraient être infligées aux créatures et aux planeswalkers que vous contrôlez.\nÀ chaque fois que le chaos s'ensuit, créez trois jetons Trésor engagés. Chacun d'eux inflige 1 blessure à chaque créature et à chaque planeswalker.",
+  "type": "plane",
+  "subtype": "Plane — Gobakhan"
+ },
+ {
+  "id": "cb7ae16a-9982-4782-9e20-07bb771d0601",
+  "nameEn": "The Wilds",
+  "nameFr": "Les friches",
+  "textEn": "When you planeswalk to The Wilds and at the beginning of your upkeep, create a Food token.\nWhenever chaos ensues, target player sacrifices a creature of their choice. If they do, you create a Food token. You create two Food tokens instead if the sacrificed creature's toughness was 4 or greater.",
+  "textFr": "Quand vous vous transplanez vers Les friches et au début de votre entretien, créez un jeton Nourriture.\nÀ chaque fois que le chaos s'ensuit, un joueur ciblé sacrifie une créature. S'il fait ainsi, vous créez un jeton Nourriture. Vous créez deux jetons Nourriture à la place si l'endurance de la créature sacrifiée était supérieure ou égale à 4.",
+  "type": "plane",
+  "subtype": "Plane — Eldraine"
+ },
+ {
+  "id": "2d84be6d-49a5-4200-8cd3-d8653dfd0899",
+  "nameEn": "The Zephyr Maze",
+  "nameFr": "Le Labyrinthe du Zéphir",
+  "textEn": "Creatures with flying get +2/+0.\nCreatures without flying get -2/-0.\nWhenever chaos ensues, target creature gains flying until end of turn.",
+  "textFr": "Les créatures avec le vol gagnent +2/+0.\nLes créatures sans le vol gagnent -2/-0.\nÀ chaque fois que vous obtenez chaos, la créature ciblée acquiert le vol jusqu'à la fin du tour.",
+  "type": "plane",
+  "subtype": "Plane — Kyneth"
+ },
+ {
+  "id": "e19e8895-f8a4-4995-8dd4-2821c6469126",
+  "nameEn": "Time Distortion",
+  "nameFr": "Déformation temporelle",
+  "textEn": "When you encounter Time Distortion, reverse the game's turn order. (For example, if play had proceeded clockwise around the table, it now goes counterclockwise. Then planeswalk away from this phenomenon.)",
+  "textFr": "Quand vous rencontrez la Déformation temporelle, inversez l'ordre du tour de la partie. (Par exemple, si la partie s'est déroulée dans le sens des aiguilles d'une montre autour de la table, elle se déroule maintenant dans le sens inverse des aiguilles d'une montre. Puis transplanez-vous depuis ce phénomène.)",
+  "type": "phenomenon",
+  "subtype": "Phenomenon"
+ },
+ {
+  "id": "0c1cb8e2-8ed4-4a0e-926b-4df5466c607c",
+  "nameEn": "Towashi",
+  "nameFr": "Towashi",
+  "textEn": "Modified creatures you control have trample and \"Whenever this creature deals combat damage to a player or planeswalker, draw a card.\" (Equipment, Auras you control, and counters are modifications.)\nWhenever chaos ensues, distribute three +1/+1 counters among one, two, or three target creatures you control.",
+  "textFr": "Les créatures modifiées que vous contrôlez ont le piétinement et « À chaque fois que cette créature inflige des blessures de combat à un joueur ou à un planeswalker, piochez une carte. » (Les équipements, les auras que vous contrôlez et les marqueurs sont des modifications.)\nÀ chaque fois que le chaos s'ensuit, répartissez trois marqueurs +1/+1 entre une, deux ou trois créatures ciblées que vous contrôlez.",
+  "type": "plane",
+  "subtype": "Plane — Kamigawa"
+ },
+ {
+  "id": "b2c95c7a-a04c-46ef-a879-6eb08e444093",
+  "nameEn": "Trail of the Mage-Rings",
+  "nameFr": "Piste des Anneaux du Mage",
+  "textEn": "Instant and sorcery spells have rebound. (The spell's controller exiles the spell as it resolves if they cast it from their hand. At the beginning of that player's next upkeep, they may cast that card from exile without paying its mana cost.)\nWhenever chaos ensues, you may search your library for an instant or sorcery card, reveal it, put it into your hand, then shuffle.",
+  "textFr": "Les sorts d'éphémère et de rituel ont le rebond. (Le contrôleur du sort exile le sort au moment où il se résout s'il l'a lancé depuis sa main. Au début du prochain entretien de ce joueur, il peut lancer cette carte depuis l'exil sans payer son coût de mana.)\nÀ chaque fois que vous obtenez chaos, vous pouvez chercher dans votre bibliothèque une carte d'éphémère ou de rituel, la révéler, la mettre dans votre main et mélanger ensuite votre bibliothèque.",
+  "type": "plane",
+  "subtype": "Plane — Vryn"
+ },
+ {
+  "id": "d858e6db-9842-41d1-8006-574c8dcd98ed",
+  "nameEn": "Truga Jungle",
+  "nameFr": "Jungle de Truga",
+  "textEn": "All lands have \"{T}: Add one mana of any color.\"\nWhenever chaos ensues, reveal the top three cards of your library. Put all land cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+  "textFr": "Tous les terrains ont « {T} : Ajoutez un mana de la couleur de votre choix. »\nÀ chaque fois que le chaos s'ensuit, révélez les trois cartes du dessus de votre bibliothèque. Mettez toutes les cartes de terrain révélées de cette manière dans votre main et le reste au-dessous de votre bibliothèque dans l'ordre de votre choix.",
+  "type": "plane",
+  "subtype": "Plane — Ergamon"
+ },
+ {
+  "id": "1300b5e7-d741-4723-bb15-dabd04cb0c11",
+  "nameEn": "Turri Island",
+  "nameFr": "Île de Turri",
+  "textEn": "Creature spells cost {2} less to cast.\nWhenever chaos ensues, reveal the top three cards of your library. Put all creature cards revealed this way into your hand and the rest into your graveyard.",
+  "textFr": "Les sorts de créature coûtent {2} de moins à lancer.\nÀ chaque fois que le chaos s'ensuit, révélez les trois cartes du dessus de votre bibliothèque. Mettez toutes les cartes de créature révélées de cette manière dans votre main et le reste dans votre cimetière.",
+  "type": "plane",
+  "subtype": "Plane — Ir"
+ },
+ {
+  "id": "f3f5a033-d063-4250-9cfe-4c3c1a2725f1",
+  "nameEn": "Undercity Reaches",
+  "nameFr": "Étendues de la Citerraine",
+  "textEn": "Whenever a creature deals combat damage to a player, its controller may draw a card.\nWhenever chaos ensues, you have no maximum hand size for the rest of the game.",
+  "textFr": "À chaque fois qu'une créature inflige des blessures de combat à un joueur, son contrôleur peut piocher une carte.\nÀ chaque fois que le chaos s'ensuit, vous n'avez pas de limite au nombre de cartes dans votre main pour le restant de la partie.",
+  "type": "plane",
+  "subtype": "Plane — Ravnica"
+ },
+ {
+  "id": "503fcc43-dafd-484b-a97f-bbd11eed66de",
+  "nameEn": "Unyaro",
+  "nameFr": "Unyaro",
+  "textEn": "At the beginning of your end step, if you planeswalked to Unyaro this turn, untap all creatures. They phase out until a player planeswalks. (Treat them and anything attached to them as though they didn't exist.)\nWhenever chaos ensues, create two 2/2 white and blue Knight creature tokens with vigilance.",
+  "textFr": "Au début de votre étape de fin, si vous vous êtes transplané vers Unyaro ce tour-ci, dégagez toutes les créatures. Elles passent hors phase jusqu'à ce qu'un joueur se transplane. (Traitez-les et tout ce qui leur est attaché comme si elles n'existaient pas.)\nÀ chaque fois que le chaos s'ensuit, créez deux jetons de créature 2/2 blanche et bleue Chevalier avec la vigilance.",
+  "type": "plane",
+  "subtype": "Plane — Zhalfir"
+ },
+ {
+  "id": "61b5984a-de6a-4d5a-8b20-e2fb3b553a34",
+  "nameEn": "Valor's Reach",
+  "nameFr": "Lice de la Bravoure",
+  "textEn": "Whenever your team attacks with exactly two creatures, those creatures gain double strike until end of turn.\nWhenever chaos ensues, untap up to two target creatures your team controls. If it's a main phase, there is an additional combat phase after this phase, followed by an additional main phase.",
+  "textFr": "À chaque fois que votre équipe attaque avec exactement deux créatures, ces créatures acquièrent la double initiative jusqu'à la fin du tour.\nÀ chaque fois que le chaos s'ensuit, dégagez jusqu'à deux créatures ciblées que votre équipe contrôle. Si c'est une phase principale, il y a une phase de combat supplémentaire après cette phase, suivie d'une phase principale supplémentaire.",
+  "type": "plane",
+  "subtype": "Plane — Kylem"
+ },
+ {
+  "id": "e4b941d1-60cb-4e14-89a4-62a9785f6eda",
+  "nameEn": "Windriddle Palaces",
+  "nameFr": "Palais de Venténigme",
+  "textEn": "Players play with the top card of their libraries revealed.\nYou may play lands and cast spells from the top of any player's library.\nWhenever chaos ensues, each player mills a card.",
+  "textFr": "Les joueurs jouent avec la carte du dessus de leurs bibliothèques révélée.\nVous pouvez jouer la carte du dessus de la bibliothèque de n'importe quel joueur.\nÀ chaque fois que vous obtenez chaos, chaque joueur met la carte du dessus de sa bibliothèque dans son cimetière.",
+  "type": "plane",
+  "subtype": "Plane — Belenon"
+ }
+]

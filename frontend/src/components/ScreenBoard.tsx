@@ -6,6 +6,9 @@ import { roman } from '../roman'
 import { CommanderBackdrop } from './CommanderBackdrop'
 import { FinishCountdown } from './FinishCountdown'
 import { IconDrop } from './Icons'
+import { PlaneCard } from './PlaneCard'
+import { PlanarDieOverlay } from './PlanarDieOverlay'
+import { cardName as planeName, planarCard } from '../planechase/cards'
 import { cardName } from './IdentityPeek'
 import { HiddenRoles } from './TreacheryResult'
 import { cardById } from '../treachery/cards'
@@ -68,28 +71,49 @@ export function ScreenBoard({ game }: { game: GameState }) {
       {judged && clock && turn ? (
         <Judged game={game} player={judged} recent={recent} clock={clock} turnState={turnState} judge={judgeFor(judged.playerId, turn.round)} />
       ) : (
-        <div
-          className="grid min-h-0 flex-1 gap-4"
-          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
-        >
-          {game.players.map((p, i) => (
-            <Tile
-              key={p.playerId}
-              player={p}
-              recent={recent[p.playerId]}
-              names={names}
-              cell={cells[i]}
-              clock={turn?.activePlayerId === p.playerId ? clock : null}
-              limitSeconds={turn?.limitSeconds ?? null}
-              stage={turn?.activePlayerId === p.playerId ? stage : 'idle'}
-              turnState={turnState}
-              isHost={p.playerId === game.hostPlayerId}
-              identity={game.identities?.find((i) => i.playerId === p.playerId)}
-            />
-          ))}
+        <div className="flex min-h-0 flex-1 gap-4">
+          <div
+            className="grid min-h-0 flex-1 gap-4"
+            style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
+          >
+            {game.players.map((p, i) => (
+              <Tile
+                key={p.playerId}
+                player={p}
+                recent={recent[p.playerId]}
+                names={names}
+                cell={cells[i]}
+                clock={turn?.activePlayerId === p.playerId ? clock : null}
+                limitSeconds={turn?.limitSeconds ?? null}
+                stage={turn?.activePlayerId === p.playerId ? stage : 'idle'}
+                turnState={turnState}
+                isHost={p.playerId === game.hostPlayerId}
+                identity={game.identities?.find((i) => i.playerId === p.playerId)}
+              />
+            ))}
+          </div>
+          {game.planar && <CurrentPlane game={game} />}
         </div>
       )}
+      <PlanarDieOverlay game={game} />
     </div>
+  )
+}
+
+/** Planechase: the plane the table is on, large, beside the players. */
+function CurrentPlane({ game }: { game: GameState }) {
+  const { t, i18n } = useTranslation()
+  const planar = game.planar!
+  const card = planarCard(planar.currentCardId)
+  const name = card ? planeName(card, i18n.language) : ''
+  return (
+    <aside className="flex w-[38%] shrink-0 flex-col justify-center gap-3" data-testid="screen-plane">
+      <span className="text-[clamp(0.8rem,1.8vh,1.2rem)] uppercase tracking-[0.2em] text-muted">
+        {card?.type === 'phenomenon' ? t('planechase.phenomenon') : t('planechase.current')}
+      </span>
+      <PlaneCard id={planar.currentCardId} alt={name} className="shadow-2xl" />
+      <span className="font-display text-[clamp(1.2rem,3.4vh,2.4rem)] font-bold">{name}</span>
+    </aside>
   )
 }
 

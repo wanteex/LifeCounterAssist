@@ -51,6 +51,8 @@ public static partial class GameRules
     public static void Redact(GameState copy)
     {
         copy.Identities.RemoveAll(i => !i.Revealed);
+        // The order of the planes to come stays secret.
+        copy.Planar?.Library.Clear();
         // A pending result names its whole side, hidden members included: only the side may leave the server.
         if (copy.PendingOutcome is { } pending) copy.PendingOutcome = pending with { Winners = [] };
         if (copy.SuppressedOutcome is { } suppressed) copy.SuppressedOutcome = suppressed with { Winners = [] };

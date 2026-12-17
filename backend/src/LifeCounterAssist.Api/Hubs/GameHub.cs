@@ -190,6 +190,20 @@ public sealed class GameHub(GameService games, TimeProvider clock) : Hub
     public Task ToggleCombat(string gameId, string seatToken) =>
         games.ActAsync(gameId, seatToken, (s, p) => GameRules.ToggleCombat(s, p, clock.GetUtcNow()));
 
+    /// <summary>Rolls the planar die (active player or host, Planechase).</summary>
+    /// <param name="gameId">Game identifier.</param>
+    /// <param name="seatToken">Caller's seat token.</param>
+    /// <returns>A task that completes when the change is applied.</returns>
+    public Task RollPlanarDie(string gameId, string seatToken) =>
+        games.ActAsync(gameId, seatToken, (s, p) => GameRules.RollPlanarDie(s, p, clock.GetUtcNow(), Random.Shared));
+
+    /// <summary>Moves the table to the next plane (active player or host, Planechase).</summary>
+    /// <param name="gameId">Game identifier.</param>
+    /// <param name="seatToken">Caller's seat token.</param>
+    /// <returns>A task that completes when the change is applied.</returns>
+    public Task Planeswalk(string gameId, string seatToken) =>
+        games.ActAsync(gameId, seatToken, (s, p) => GameRules.Planeswalk(s, p, clock.GetUtcNow(), Random.Shared));
+
     /// <summary>Pauses or resumes the Blitz clock (host only).</summary>
     /// <param name="gameId">Game identifier.</param>
     /// <param name="seatToken">Caller's seat token.</param>

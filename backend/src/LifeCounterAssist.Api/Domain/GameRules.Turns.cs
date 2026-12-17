@@ -94,6 +94,7 @@ public static partial class GameRules
         turn.PenaltySeconds = 0;
         turn.Combat = false;
         turn.SkipAt = null;
+        if (state.Planar is { } planar) planar.RollsThisTurn = 0;
         turn.RunningSince = turn.Paused ? null : now;
         turn.LimitSeconds = state.Blitz is { } b ? TurnLimitSeconds(b.BaseSeconds, turn.Round) : null;
         AddLog(state, new GameLogEntry(now, actor, logMessage, turn.ActivePlayerId), now);
